@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Patterns to Conclusions: Lecture</title>
+<meta name="description" content="EDUC6530 Week 2: from patterns to conclusions. Pattern codes, assertions and propositions, cross-case analysis, tactics for generating and testing meaning, and quality standards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --paper:#FFFFFF; --plate:#FFFFFF; --ink:#1C1F2B; --ink2:#464B5C; --rule:#D7D9E2;
+  --panel:#EFF0F5; --accent:#3B4A86; --accent-d:#252F5C; --tint:#E0E4F3; --sea:#D3D9EE;
+  --rust:#A4472E; --rust-d:#7D321E; --rust-t:#F5E3DC; --gold:#8F6A12; --gold-t:#F4E9CF; --slate:#5E6476; --slate-t:#E5E6EC;
+  --on-dark:#C9CFEA; --on-dark2:#AAB3DD; --dark-rule:#3D487A; --pink-l:#F0B49F; --pink-t:#F5E3DC;
+  --hl-a:#DCE3FA; --hl-b:#F8DCCF; --hl-c:#F5E8C4; --hl-d:#DDEDE3;
+  --serif:"Newsreader", Georgia, serif; --sans:"Public Sans", "Segoe UI", sans-serif; --hand:"Patrick Hand","Comic Sans MS",cursive;
+  /* type scale for a 1280×720 slide projected in a lecture theatre */
+  --t-title:42px; --t-lead:24.5px; --t-body:21.5px; --t-sub:19.5px; --t-note:17px; --t-src:15px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#11131C;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+.deck{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.present,.present body{height:100%;overflow:hidden}
+.present .deck{display:block;padding:0;height:100%;position:relative}
+.present .frame{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:none}
+.present .frame.cur{display:block;animation:fadein .28s cubic-bezier(.16,1,.3,1)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.present.idle,.present.idle *{cursor:none!important}
+.frame{width:calc(1280px*var(--s,1));height:calc(720px*var(--s,1));flex:none;box-shadow:0 6px 30px rgba(0,0,0,.35);overflow:hidden}
+.slide{width:1280px;height:720px;transform:scale(var(--s,1));transform-origin:0 0;position:relative;overflow:hidden;
+  background:var(--paper);padding:44px 60px 56px;display:flex;flex-direction:column}
+.slide::after{content:attr(data-n);position:absolute;right:28px;bottom:18px;font:500 15px/1 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
+.slide.dark::after{color:var(--on-dark2)}
+/* navigation controller */
+.nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;opacity:0;transition:opacity .25s;z-index:20}
+.navshow .nav,.nav:hover,.nav:focus-within{opacity:1}
+.nav button{width:46px;height:40px;border:0;border-radius:3px;background:rgba(17,19,28,.86);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.nav button:hover{background:var(--accent)}
+.nav button:focus-visible{outline:2px solid var(--on-dark2);outline-offset:2px}
+.nav button:disabled{opacity:.35;cursor:default;background:rgba(17,19,28,.86)}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav .sp{min-width:86px;padding:0 12px;border-radius:3px;display:grid;place-items:center;background:rgba(17,19,28,.86);color:#CDD1DE;font:600 15px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.present.idle .nav:not(:hover){opacity:0}
+.ov .deck{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:22px;padding:36px 28px 90px}
+.ov .frame{cursor:pointer;box-shadow:0 0 0 1px #3A3F55}
+.ov .frame:hover{box-shadow:0 0 0 2px var(--on-dark2)}
+.ov .frame.cur{box-shadow:0 0 0 4px var(--pink-l)}
+.hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:500 13px var(--sans);color:#E9EBF2;background:rgba(17,19,28,.82);padding:8px 14px;border-radius:4px;transition:opacity .6s;pointer-events:none;z-index:5;white-space:nowrap}
+.hint.off{opacity:0}
+/* speaker notes */
+.notes{display:none}
+#spk{position:fixed;left:0;right:0;top:0;max-height:34vh;overflow:auto;background:rgba(17,19,28,.94);color:#E9EBF2;font:17px/1.55 var(--sans);padding:16px 28px 18px;z-index:30;display:none;border-bottom:2px solid var(--rust)}
+#spk.on{display:block}
+#spk b{display:block;font:700 12px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--pink-l);margin-bottom:8px}
+/* incremental reveal */
+.js [data-s]{opacity:0;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
+.js [data-s].on{opacity:1}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:var(--paper)}
+  .deck,.present .deck{display:block;padding:0;height:auto}
+  .frame,.present .frame,.present .frame.cur{display:block!important;position:static;transform:none;animation:none;width:1280px;height:720px;box-shadow:none;break-after:page;page-break-after:always}
+  .present,.present body{height:auto;overflow:visible}
+  .slide{transform:none}
+  .hint,.nav,#spk{display:none!important}
+  .js [data-s]{opacity:1!important;transition:none}
+}
+
+/* ---------- type ---------- */
+h1.t{font:600 var(--t-title)/1.12 var(--serif);letter-spacing:-.014em;margin:0 0 26px;text-wrap:balance;max-width:1140px;color:var(--ink)}
+p{margin:0}
+.src{position:absolute;left:60px;right:110px;bottom:18px;font-size:var(--t-src);line-height:1.35;color:var(--ink2)}
+.dense{font-size:var(--t-body);line-height:1.5;color:var(--ink2)}
+.dense b{font-weight:650;color:var(--ink)}
+ul.b{margin:0;padding:0;list-style:none;font-size:var(--t-body)}
+ul.b li{position:relative;padding-left:22px;margin:0 0 14px;line-height:1.45}
+ul.b li::before{content:"";position:absolute;left:3px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--dot,var(--accent))}
+ul.b li:last-child{margin-bottom:0}
+ul.b b{font-weight:650;color:var(--ink)}
+ul.b.sp li{margin-bottom:20px}
+.row{display:flex;gap:40px}
+.ctx{font-size:var(--t-sub);line-height:1.5;color:var(--ink2);max-width:1150px;margin:-14px 0 24px;text-wrap:pretty}
+.ctx b{color:var(--ink);font-weight:650}
+.vc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--vc-gap,34px);margin-bottom:var(--vc-mb,30px)}
+.colh{font:600 25px/1.25 var(--serif);color:var(--accent-d);margin:0 0 14px;text-wrap:balance}
+.colh.r{color:var(--rust-d)} .colh.g{color:#6B500E}
+.pnl{background:var(--panel);border-radius:4px;padding:26px 30px 28px}
+.pnl.t{background:var(--tint)} .pnl.r{background:var(--rust-t)} .pnl.g{background:var(--gold-t)}
+.pnl.w{background:#fff;border:1px solid var(--rule)}
+.pnl p{font-size:var(--t-body);line-height:1.48;color:var(--ink2)}
+.pnl p b{color:var(--ink);font-weight:650}
+.pnl p.colh{font:600 25px/1.25 var(--serif);color:var(--accent-d)}
+.pnl p.colh.r{color:var(--rust-d)} .pnl p.colh.g{color:#6B500E}
+table.tb td:first-child{white-space:nowrap}
+.band{background:var(--accent);color:#fff;font:600 22px/1.42 var(--sans);padding:18px 26px;border-radius:4px;text-wrap:pretty}
+.num{font:600 34px/1 var(--serif);color:var(--accent)}
+.qbox{margin:0;background:var(--tint);border-radius:4px;padding:28px 38px 26px}
+.qbox p{font:italic 400 31px/1.36 var(--serif);color:var(--accent-d);margin:0 0 12px;max-width:1080px;text-wrap:pretty}
+.qbox cite{font-style:normal;font-size:18px;color:var(--ink2)}
+/* defs */
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin:0}
+.defs dt{font:600 31px/1.1 var(--serif);margin:0 0 10px}
+.defs dd{margin:0;font-size:22px;line-height:1.45;color:var(--ink2)}
+.defs dd b{color:var(--ink);font-weight:650}
+.defs.d3{grid-template-columns:repeat(3,1fr);gap:40px}
+.tlist{display:grid;grid-template-columns:250px 1fr;gap:22px 36px;align-items:baseline;margin:0}
+.tlist dt{font:650 22px/1.3 var(--sans);color:var(--accent-d)}
+.tlist dd{margin:0;font-size:21.5px;line-height:1.45;color:var(--ink2)}
+.tlist dd b{color:var(--ink);font-weight:650}
+/* 2 × 2 */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.quad .pnl{padding:24px 30px 26px}
+.quad h2{font:600 25px/1.25 var(--serif);margin:0 0 8px;color:var(--accent-d)}
+.quad .r h2{color:var(--rust-d)} .quad .g h2{color:#6B500E}
+.quad p{font-size:21px;line-height:1.45;color:var(--ink2)}
+.trio3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.trio3 .pnl{padding:28px 30px 30px}
+.trio3 h2{font:600 30px/1.1 var(--serif);margin:0 0 14px;letter-spacing:-.01em;color:var(--accent-d)}
+.trio3 .r h2{color:var(--rust-d)} .trio3 .g h2{color:#6B500E}
+.trio3 p{font-size:21.5px;line-height:1.45;color:var(--ink2)}
+.trio3 p b{color:var(--ink);font-weight:650}
+/* steps */
+.steps{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:stretch}
+.steps.s4{grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr}
+.stp{border-radius:4px;padding:26px 28px 28px;background:var(--tint)}
+.stp.r{background:var(--rust-t)} .stp.g{background:var(--gold-t)}
+.stp .sn{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;font:500 31px/1 var(--serif);margin-bottom:18px;font-variant-numeric:lining-nums}
+.stp.r .sn{background:var(--rust)} .stp.g .sn{background:var(--gold)}
+.stp h2{font:600 26px/1.2 var(--serif);margin:0 0 10px;color:var(--accent-d)}
+.stp.r h2{color:var(--rust-d)} .stp.g h2{color:#6B500E}
+.stp p{font-size:20.5px;line-height:1.45;color:var(--ink2)}
+.stp p b{color:var(--ink);font-weight:650}
+.s4 .stp{padding:22px 22px 24px}
+.s4 .stp h2{font-size:24px}
+.s4 .stp p{font-size:19.5px}
+.sa{display:grid;place-items:center;color:#9AA0B4}
+.sa svg{width:34px;height:34px}
+/* tables */
+table.tb{border-collapse:collapse;width:100%}
+table.tb th{font:700 15px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:0 12px 11px;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+table.tb td{font-size:20px;line-height:1.38;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
+table.tb td:first-child{font-weight:650;color:var(--ink)}
+table.tb td i{font-style:normal;color:var(--ink)}
+/* activity slides */
+.slide.dark{background:var(--accent-d);color:#F3F2F7}
+.act{padding:72px 104px 76px}
+.act .qs{margin:auto 0}
+.act .q{font:500 41px/1.28 var(--serif);text-wrap:pretty}
+.act .qs.sp{display:flex;flex-direction:column;gap:44px}
+.act .qs.sp .q+.q{color:var(--on-dark)}
+.act .q.sm{font-size:34px}
+.ahead{display:flex;align-items:center;gap:28px}
+.ahead .an{font:500 36px/1 var(--serif);color:var(--pink-t);padding-right:28px;border-right:1px solid var(--dark-rule)}
+.ahead .am{display:inline-flex;align-items:center;gap:9px;font:500 20px/1 var(--sans);color:var(--on-dark)}
+.ahead .am svg{width:22px;height:22px;color:var(--on-dark2)}
+.act .exd{background:rgba(255,255,255,.08);border-radius:6px;padding:24px 30px 26px;font:400 25px/1.5 var(--serif);color:#F3F2F7}
+.act .exd cite{display:block;font:400 16px/1.3 var(--sans);color:var(--on-dark2);font-style:normal;margin-top:12px}
+/* section transition */
+.part{padding:0;flex-direction:row}
+.part .side{width:620px;background:var(--accent-d);color:#F3F2F7;padding:0 64px 0 76px;display:flex;flex-direction:column;justify-content:center}
+.part h1{font:500 60px/1.05 var(--serif);letter-spacing:-.018em;margin:0 0 26px;text-wrap:balance}
+.part .side p{font-size:23px;line-height:1.48;color:var(--on-dark);max-width:470px}
+.part .side .pn{font:500 88px/1 var(--serif);color:var(--on-dark2);margin:0 0 16px;max-width:none;font-variant-numeric:lining-nums}
+.part .pic{flex:1;background:var(--tint);position:relative;display:grid;place-items:center;overflow:hidden}
+.part::after{color:var(--ink2)}
+/* title */
+.tt{flex:1;padding:0 60px 0 96px;display:flex;flex-direction:column;justify-content:center}
+.tt h1{font:500 86px/1.0 var(--serif);letter-spacing:-.026em;margin:0 0 30px;text-wrap:balance}
+.tt .sub{font:italic 400 35px/1.28 var(--serif);color:var(--on-dark);margin:0 0 46px;max-width:620px;text-wrap:balance}
+.tt .byl{display:flex;gap:22px;align-items:baseline;font-size:24px;color:var(--on-dark);padding-top:30px;border-top:1px solid var(--dark-rule);max-width:620px}
+.tt .byl b{font-weight:600;color:#F3F2F7}
+/* outline */
+.ol4{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-template-columns:1fr 1fr;gap:64px 72px}
+.ol4 li{display:grid;grid-template-columns:76px 1fr;align-items:baseline}
+.ol4 .num{font-size:66px}
+.ol4 span+span{font:500 33px/1.25 var(--serif);color:var(--ink);text-wrap:balance}
+/* key takeaways */
+.kt{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.kt li{display:grid;grid-template-columns:64px 1fr;align-items:baseline}
+.kt .num{font-size:44px}
+.kt b{font:600 27px/1.25 var(--serif);color:var(--accent-d)}
+.kt p{display:inline;font-size:22px;line-height:1.45;color:var(--ink2);margin-left:10px}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.ql li{display:grid;grid-template-columns:52px 1fr;align-items:baseline}
+.ql .num{font-size:38px}
+.ql p{font-size:23px;line-height:1.42;color:var(--ink)}
+.ql p span{color:var(--ink2)}
+/* timer */
+.timer{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:999px;padding:7px 8px 7px 24px}
+.timer .tv{font:500 38px/1 var(--serif);color:#F3F2F7;font-variant-numeric:tabular-nums lining-nums;min-width:92px}
+.timer .tb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#F3F2F7;display:grid;place-items:center;cursor:pointer;padding:0}
+.timer .tb:hover{background:var(--accent)}
+.timer .tb:focus-visible{outline:2px solid var(--on-dark2);outline-offset:2px}
+.timer .tb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.timer .ip{display:block} .timer .pp{display:none}
+.timer.run .ip{display:none} .timer.run .pp{display:block}
+.timer.done .tv{color:var(--pink-l)}
+.timer.done{animation:tflash 1s ease-in-out 3}
+@keyframes tflash{50%{background:rgba(240,180,159,.35)}}
+.present.idle .timer,.present.idle .timer *{cursor:default!important}
+@media print{.timer .tb{display:none}.timer{padding-right:24px}}
+
+/* ---------- W1 QDA: coded excerpts ---------- */
+/* a transcript excerpt with a jotting margin (left) and a code margin (right) */
+.ex{display:grid;grid-template-columns:var(--jw,0px) 1fr var(--cw,300px);gap:0 26px;align-items:start}
+.ex .jm{font:400 20px/1.3 var(--hand);color:#5B4A12}
+.ex .jm .stk{background:#FBF1C8;padding:12px 14px 14px;border-radius:2px;box-shadow:0 3px 10px rgba(0,0,0,.09);transform:rotate(-1.2deg)}
+.ex .tx{font:400 23px/1.62 var(--serif);color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:4px;padding:20px 26px 22px;box-shadow:0 6px 20px rgba(28,31,43,.05)}
+.ex .tx .who{display:block;font:650 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.ex .cm{display:grid;gap:10px;padding-top:6px}
+.h{border-radius:3px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .4s}
+.h sup,.cd sup{font:700 12px/1 var(--sans);color:#fff;border-radius:50%;display:inline-grid;place-items:center;width:20px;height:20px;vertical-align:4px;margin-right:4px}
+.h1{background:var(--hl-a)} .h1 sup{background:var(--accent)}
+.h2{background:var(--hl-b)} .h2 sup{background:var(--rust)}
+.h3{background:var(--hl-c)} .h3 sup{background:var(--gold)}
+.h4{background:var(--hl-d)} .h4 sup{background:#3C7A5A}
+.cd{font:650 17.5px/1.3 var(--sans);letter-spacing:.03em;color:var(--ink);display:flex;align-items:flex-start;gap:4px}
+.cd sup{flex:none;margin-top:1px;vertical-align:0}
+.cd.c1 sup{background:var(--accent)} .cd.c2 sup{background:var(--rust)} .cd.c3 sup{background:var(--gold)} .cd.c4 sup{background:#3C7A5A}
+.cd small{display:block;font:400 15px/1.3 var(--sans);letter-spacing:0;color:var(--ink2);margin-top:2px}
+/* code chips */
+.chip{display:inline-block;font:650 15.5px/1 var(--sans);letter-spacing:.04em;padding:7px 10px;border-radius:3px;background:var(--tint);color:var(--accent-d);margin:0 6px 6px 0}
+.chip.r{background:var(--rust-t);color:var(--rust-d)} .chip.g{background:var(--gold-t);color:#6B500E} .chip.s{background:var(--slate-t);color:var(--slate)}
+.chip.iv{font-style:italic}
+/* method grid */
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mg>div{background:var(--panel);border-radius:4px;padding:18px 22px 20px}
+.mg h2{font:600 23px/1.2 var(--serif);margin:0 0 4px;color:var(--accent-d)}
+.mg p{font-size:17px;line-height:1.35;color:var(--ink2);margin-bottom:10px}
+.mg .on2{background:var(--tint)} .mg .on3{background:var(--rust-t)} .mg .on3 h2{color:var(--rust-d)}
+/* coding-method comparison rows */
+.cmp{display:grid;grid-template-columns:190px 1fr 1fr;gap:0 26px}
+.cmp>div{padding:13px 0;border-top:1px solid var(--rule)}
+.cmp .k{font:650 20px/1.3 var(--sans);color:var(--accent-d)}
+.cmp .k small{display:block;font:400 15.5px/1.3 var(--sans);color:var(--ink2);margin-top:3px}
+.cmp .d{font-size:18.5px;line-height:1.4;color:var(--ink2)}
+.cmp .hd2{font:700 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);border-top:0;padding-top:0}
+/* the interactive model */
+.cyc text{font-family:var(--sans)}
+/* memo card */
+.memo{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--rust);border-radius:3px;padding:22px 30px 24px;box-shadow:0 8px 24px rgba(28,31,43,.07)}
+.memo .md{font:600 15px/1 var(--sans);color:var(--ink2);letter-spacing:.04em}
+.memo .mt{font:700 19px/1.2 var(--sans);letter-spacing:.06em;color:var(--rust-d);margin:10px 0 4px}
+.memo .ms{font:600 16px/1.2 var(--sans);letter-spacing:.06em;color:var(--ink2);margin-bottom:14px}
+.memo p{font:400 21px/1.5 var(--serif);color:var(--ink)}
+.memo p+p{margin-top:10px}
+/* codebook entry */
+.cb{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.cb dt{background:var(--panel);font:650 17px/1.3 var(--sans);letter-spacing:.04em;color:var(--accent-d);padding:13px 18px;border-top:1px solid var(--rule)}
+.cb dd{margin:0;font-size:20px;line-height:1.42;color:var(--ink2);padding:12px 20px;border-top:1px solid var(--rule)}
+.cb dt:first-of-type,.cb dd:first-of-type{border-top:0}
+.cb dd b{color:var(--ink);font-weight:650}
+/* code tree */
+.tree{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tree>div{border-radius:4px;padding:16px 18px 18px;background:var(--panel)}
+.tree .rq{font:600 14px/1.35 var(--sans);color:var(--ink2);margin-bottom:10px;min-height:56px}
+.tree .mc{font:700 19px/1.2 var(--sans);letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:3px;padding:8px 10px;margin-bottom:10px}
+.tree ul{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid var(--sea)}
+.tree li{font:600 16.5px/1.25 var(--sans);letter-spacing:.02em;color:var(--ink);padding:6px 0 6px 10px}
+.tree .t2 .mc{background:var(--rust)} .tree .t2 ul{border-color:#EBC3B5}
+.tree .t3 .mc{background:var(--gold)} .tree .t3 ul{border-color:#E3CF9B}
+.tree .t4 .mc{background:var(--slate)} .tree .t4 ul{border-color:#C9CBD6}
+/* transcription levels */
+.lvl{font:400 23px/1.6 var(--serif);color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:4px;padding:20px 26px 22px;min-height:178px}
+.lvl .mk{font:600 16px/1 var(--sans);color:var(--rust);background:var(--rust-t);padding:2px 5px;border-radius:2px}
+.lvl em{font-style:normal;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lvl-h{font:700 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+/* formatted file mock-up */
+.file{background:#fff;border:1px solid var(--rule);border-radius:4px;box-shadow:0 10px 28px rgba(28,31,43,.10);font:400 17px/1.5 var(--sans);color:var(--ink);overflow:hidden}
+.file .fh{background:var(--panel);padding:12px 18px;font:600 15px/1.55 ui-monospace,"SFMono-Regular",Menlo,monospace;color:var(--ink2);border-bottom:1px solid var(--rule)}
+.file .fl{display:grid;grid-template-columns:44px 1fr 150px;border-top:1px solid #EEF0F4}
+.file .fl:first-of-type{border-top:0}
+.file .ln{font:500 14px/1.5 ui-monospace,Menlo,monospace;color:#9AA0B4;text-align:right;padding:7px 10px 7px 0;background:#FAFAFC}
+.file .lt{padding:7px 14px;font:400 17px/1.5 var(--serif)}
+.file .lt b{font:650 14px/1 var(--sans);letter-spacing:.06em;color:var(--ink2);margin-right:6px}
+.file .lc{border-left:1px dashed var(--rule);background:#FCFCFE}
+/* divider visuals */
+.paper{width:520px;background:#fff;border-radius:4px;box-shadow:0 18px 44px rgba(37,47,92,.18);padding:30px 34px 34px;transform:rotate(1.4deg)}
+.paper .who{font:650 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.paper p{font:400 22px/1.65 var(--serif);color:var(--ink)}
+.paper .codes{margin-top:18px}
+.sticky{position:absolute;width:250px;background:#FBF1C8;padding:18px 20px 22px;font:400 23px/1.3 var(--hand);color:#4F400F;box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.layers{position:relative;width:520px;height:420px}
+.layers>div{position:absolute;width:400px;background:#fff;border-radius:4px;box-shadow:0 10px 26px rgba(37,47,92,.16);padding:18px 22px}
+.layers .lb{font:700 13px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.layers .ln2{height:9px;border-radius:5px;background:#E6E8EF;margin:9px 0}
+/* seminar steps (small) */
+.sem{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sem>div{background:var(--panel);border-radius:4px;padding:22px 22px 24px}
+.sem .mn{font:500 40px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums}
+.sem .mn span{font:600 15px/1 var(--sans);color:var(--ink2);margin-left:4px}
+.sem h2{font:600 23px/1.2 var(--serif);color:var(--accent-d);margin:14px 0 8px}
+.sem p{font-size:18.5px;line-height:1.42;color:var(--ink2)}
+.note{background:var(--tint);border-radius:4px;padding:16px 22px;font-size:20px;line-height:1.45;color:var(--accent-d)}
+.note b{font-weight:650}
+/* ---------- W2 additions ---------- */
+.tm5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tm5>div{background:var(--tint);border-radius:4px;padding:20px 20px 22px}
+.tm5 .sc{font:500 44px/1 var(--serif);color:var(--accent)}
+.tm5 .nm{font:600 25px/1.2 var(--serif);color:var(--ink);margin-top:10px}
+.tm5 .ds{font-size:16.5px;line-height:1.35;color:var(--ink2);margin-top:4px}
+.tm5 .st2{display:inline-block;margin-top:14px;font:650 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);padding:6px 9px;border-radius:3px}
+.tm5 .hold{background:var(--rust-t)} .tm5 .hold .sc{color:var(--rust)} .tm5 .hold .st2{background:var(--rust)}
+.cl3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl3>div{background:var(--panel);border-radius:4px;padding:18px 18px 20px;display:flex;flex-direction:column}
+.cl3 .cc{flex:1}
+.cl3 .arr{text-align:center;font:400 28px/1 var(--serif);color:#9AA0B4;margin:4px 0 8px}
+.cl3 .pc{font:700 18px/1.2 var(--sans);letter-spacing:.05em;color:#fff;background:var(--rust);border-radius:3px;padding:11px 12px;text-align:center}
+.cl3 .pc.b{background:var(--accent)} .cl3 .pc.g{background:var(--gold)}
+.tgrid{display:flex;flex-wrap:wrap;gap:10px;width:520px;justify-content:center}
+.tgrid span{font:600 17px/1 var(--sans);color:var(--accent-d);background:#fff;border-radius:3px;padding:11px 14px;box-shadow:0 4px 12px rgba(37,47,92,.10)}
+.tgrid .r{color:var(--rust-d)} .tgrid .g{color:#6B500E} .tgrid .s{color:var(--slate)}
+.tac4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.tac4>div{background:var(--tint);border-radius:4px;padding:22px 22px 24px}
+.tac4>div.r{background:var(--rust-t)} .tac4>div.g{background:var(--gold-t)} .tac4>div.s{background:var(--slate-t)}
+.tac4 .tg{font:600 23px/1.2 var(--serif);color:var(--accent-d);margin-bottom:14px;min-height:56px}
+.tac4 .r .tg{color:var(--rust-d)} .tac4 .g .tg{color:#6B500E} .tac4 .s .tg{color:var(--slate)}
+.tac4 ol{margin:0;padding-left:30px}
+.tac4 li{font-size:19.5px;line-height:1.35;color:var(--ink);margin-bottom:9px;padding-left:2px}
+.tac4 li::marker{font:600 19px var(--serif);color:var(--ink2)}
+.tt3{display:grid;gap:22px}
+.tt3>div{display:grid;grid-template-columns:58px 1fr;align-items:baseline}
+.tt3 .num{font-size:36px}
+.tt3 p{font-size:22px;line-height:1.42;color:var(--ink2)}
+.tt3 p b{color:var(--ink);font-weight:650}
+.tt3 p i{color:var(--accent-d)}
+.chain{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.chain span{font:650 19px/1.2 var(--sans);color:#fff;background:var(--accent);border-radius:3px;padding:11px 14px}
+.chain span.r{background:var(--rust)}
+.chain i{font-style:normal;color:#9AA0B4;font-size:22px;line-height:1;padding-left:18px;transform:rotate(90deg);display:inline-block}
+.map5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.map5>div{background:var(--panel);border-radius:4px;padding:18px 16px 14px}
+.map5 .chip{white-space:nowrap;font-size:14px;padding:7px 8px}
+.map5 .sh{font:600 22px/1.2 var(--serif);color:var(--accent-d);margin-bottom:12px}
+table.tb.mx td{font-size:17.5px}
+table.tb.mx td b{font:700 18px var(--sans);color:var(--accent);margin-right:4px}
+table.tb.mx tr.grp td{font:700 13.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--rust);padding:12px 12px 6px;border-bottom:0}
+table.tb.std5 td{font-size:18.5px}
+table.tb.ev td{font-size:19px}
+/* ---------- seminar run sheet ---------- */
+.rs{padding:56px 96px 64px}
+.rs .st{font:500 50px/1.1 var(--serif);margin:36px 0 26px;color:#F3F2F7}
+.rs .st small{font:500 22px/1 var(--sans);color:var(--on-dark2);margin-left:14px;letter-spacing:.02em}
+.rs .rsg{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;flex:1;min-height:0;align-items:start}
+.rs ul.b li{font-size:22px;color:#E9EBF2;margin-bottom:16px}
+.rs ul.b li::before{background:var(--pink-l)}
+.rs ul.b b{color:#fff}
+.rs .dbf{background:rgba(255,255,255,.08);border-radius:6px;padding:22px 26px 24px}
+.rs .dbf .lb{font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pink-l);margin-bottom:14px}
+.rs .dbf p{font:400 21px/1.42 var(--serif);color:#F3F2F7}
+.rs .dbf p+p{margin-top:12px}
+table.tb.plan td{font-size:19px;padding:9px 12px}
+table.tb.plan td.ck{font:600 19px var(--serif);color:var(--accent);white-space:nowrap}
+table.tb.plan td.id{font:700 16px/1.4 var(--sans);color:var(--rust)}
+table.tb.plan td.mn{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tb.plan th.mn{text-align:right}
+table.tb.plan td:first-child{font-weight:600}
+.rsl{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:460px}
+.rsl li{display:grid;grid-template-columns:70px 1fr 56px;align-items:center;background:#fff;border-radius:4px;padding:12px 16px;box-shadow:0 4px 12px rgba(37,47,92,.08);font:600 18px/1.2 var(--sans);color:var(--ink)}
+.rsl li b{font:700 16px var(--sans);color:var(--rust)}
+.rsl li span:last-child{text-align:right;font:500 17px var(--serif);color:var(--accent)}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<!-- 1 Title -->
+<section class="frame cur"><div data-n="1" class="slide dark" style="padding:0;flex-direction:row">
+  <div class="tt">
+    <h1>From patterns to conclusions</h1>
+    <p class="sub">How do we turn codes into claims we can defend?</p>
+    <p class="byl"><b>Dr Wonyong Park</b><span>EDUC6530 Week 2 · Lecture</span></p>
+  </div>
+  <div style="width:500px;background:var(--tint);display:grid;place-items:center;position:relative;overflow:hidden">
+    <div class="paper" style="width:400px;padding:24px 26px 26px">
+      <p class="who">Pattern map · draft</p>
+      <div style="display:grid;gap:8px;margin-bottom:14px"><div><span class="chip iv">“FLICK STRAIGHT TO THE GRADE”</span><span class="chip">WITHHOLDING GRADES</span></div><div><span class="chip">REQUIRING A RESPONSE</span></div></div>
+      <svg viewBox="0 0 340 26" width="340" height="26" aria-hidden="true"><path d="M170 2V22" stroke="#9AA0B4" stroke-width="2"/><path d="M163 15l7 8 7-8" fill="none" stroke="#9AA0B4" stroke-width="2"/></svg>
+      <p style="font:700 21px/1.2 var(--sans);letter-spacing:.05em;color:#fff;background:var(--rust);border-radius:3px;padding:10px 14px;margin-top:6px">REDESIGNING FOR UPTAKE</p>
+    </div>
+  </div>
+  <aside class="notes">Last week we went from raw data to codes, a codebook and memos. This week we go from codes to patterns, then to claims we can test and defend. The seminar puts everyone's codes from Scripts A to D together and then tests the claims against Script E.</aside>
+</div></section>
+
+<!-- 2 Outline -->
+<section class="frame"><div data-n="2" class="slide">
+  <h1 class="t">Session outline</h1>
+  <div class="vc" style="--vc-mb:24px">
+    <ol class="ol4">
+      <li data-s="1"><span class="num">1</span><span>Second-cycle coding: pattern codes</span></li>
+      <li data-s="2"><span class="num">2</span><span>Assertions, propositions and cross-case analysis</span></li>
+      <li data-s="3"><span class="num">3</span><span>Tactics for generating meaning</span></li>
+      <li data-s="4"><span class="num">4</span><span>Testing findings and judging quality</span></li>
+    </ol>
+  </div>
+  <p class="src">Based on Miles, Huberman &amp; Saldaña (2014), <i>Qualitative Data Analysis: A Methods Sourcebook</i> (3rd ed.), chapters 4 and 11.</p>
+  <aside class="notes">By the end students should be able to: group first-cycle codes into pattern codes; turn patterns into assertions and propositions; explain case-oriented and variable-oriented cross-case analysis; use tactics for generating meaning; test a finding with tactics for confirming it; and judge conclusions against five quality standards. Rough timing: part 1, 20 min; part 2, 30 min; part 3, 20 min; part 4, 20 min.</aside>
+</div></section>
+
+<!-- 3 Where we are -->
+<section class="frame"><div data-n="3" class="slide">
+  <h1 class="t">Where we are in the study</h1>
+  <p class="ctx">Last week was mostly <b>condensation</b>. This week moves to <b>display</b> and <b>conclusions</b>, and keeps looping back.</p>
+  <div class="vc" style="--vc-gap:22px">
+  <div class="tm5">
+    <div data-s="1"><p class="sc">A</p><p class="nm">Helen</p><p class="ds">English · 14 yrs</p><p class="st2">Coded</p></div>
+    <div data-s="1"><p class="sc">B</p><p class="nm">Marcus</p><p class="ds">Maths · 2 yrs</p><p class="st2">Coded</p></div>
+    <div data-s="1"><p class="sc">C</p><p class="nm">Aisha</p><p class="ds">Chemistry · 9 yrs</p><p class="st2">Coded</p></div>
+    <div data-s="1"><p class="sc">D</p><p class="nm">Peter</p><p class="ds">History · 22 yrs</p><p class="st2">Coded</p></div>
+    <div class="hold" data-s="2"><p class="sc">E</p><p class="nm">Sofia</p><p class="ds">Art and Design · 7 yrs</p><p class="st2">Held back</p></div>
+  </div>
+  <p class="note" data-s="3">You bring: a revised codebook, coded Scripts A–D, two memos, categories and two or three <b>draft pattern codes</b>.</p>
+  </div>
+  <p class="src">Workbook Parts 2 and 3. As last week, the teachers quoted on these slides are invented and are not the five in the scripts.</p>
+  <aside class="notes">Check who has done the between-session work (steps 3.1 to 3.5). Those who have not can still take part in the group work today, since the group pools codes. Script E is deliberately held back: we test our claims against a case we have not yet used.</aside>
+</div></section>
+
+<!-- 4 Activity 1 -->
+<section class="frame"><div data-n="4" class="slide dark act">
+  <div class="ahead"><span class="an">Activity 1</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>In pairs</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 minutes</span><span class="timer" data-sec="180"><span class="tv" aria-live="off">3:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <div class="qs sp">
+    <p class="q">Share one draft pattern code with your partner.</p>
+    <p class="q" data-s="1">Which first-cycle codes feed into it? Would your partner have grouped them the same way?</p>
+  </div>
+  <aside class="notes">Start the 3-minute timer. Collect two or three pattern codes and write them up with their component codes. Expect some to be just renamed first-cycle codes (for example WORKLOAD again). That is the most common problem, and the next slides address it: a pattern code should explain or integrate, not just repeat a topic.</aside>
+</div></section>
+
+<!-- 5 Part 1 -->
+<section class="frame"><div data-n="5" class="slide part">
+  <div class="side">
+    <p class="pn">1</p>
+    <h1>Second-cycle coding: pattern codes</h1>
+    <p>Grouping first-cycle codes into a smaller number of categories, themes, explanations and constructs.</p>
+  </div>
+  <div class="pic">
+    <svg viewBox="0 0 560 420" width="560" height="420" aria-hidden="true" font-family="Public Sans, sans-serif" font-weight="650" font-size="13.5">
+      <g fill="#fff" stroke="#C9CFEA"><rect x="10" y="30" width="190" height="34" rx="3"/><rect x="10" y="80" width="190" height="34" rx="3"/><rect x="10" y="130" width="190" height="34" rx="3"/><rect x="10" y="230" width="190" height="34" rx="3"/><rect x="10" y="280" width="190" height="34" rx="3"/><rect x="10" y="330" width="190" height="34" rx="3"/></g>
+      <g fill="#252F5C"><text x="22" y="52">WITHHOLDING GRADES</text><text x="22" y="102">“FLICK…TO THE GRADE”</text><text x="22" y="152">REQUIRING A RESPONSE</text><text x="22" y="252">“NOTHING TO SHOW”</text><text x="22" y="302">GREEN PEN RESPONSES</text><text x="22" y="352">JUSTIFYING TO HoD</text></g>
+      <g fill="none" stroke="#9AA0B4" stroke-width="2"><path d="M200 47C260 47 260 97 300 97"/><path d="M200 97H300"/><path d="M200 147C260 147 260 97 300 97"/><path d="M200 247C260 247 260 297 300 297"/><path d="M200 297H300"/><path d="M200 347C260 347 260 297 300 297"/></g>
+      <rect x="300" y="72" width="250" height="50" rx="4" fill="#A4472E"/><text x="425" y="102" fill="#fff" text-anchor="middle" font-size="15">REDESIGNING FOR UPTAKE</text>
+      <rect x="300" y="272" width="250" height="50" rx="4" fill="#3B4A86"/><text x="425" y="302" fill="#fff" text-anchor="middle" font-size="15">FEEDBACK FOR AN AUDIENCE</text>
+    </svg>
+  </div>
+  <aside class="notes">About 20 minutes. This part follows the second half of chapter 4 of Miles, Huberman and Saldaña on pattern codes.</aside>
+</div></section>
+
+<!-- 6 What is a pattern code -->
+<section class="frame"><div data-n="6" class="slide">
+  <h1 class="t">What is a pattern code?</h1>
+  <p class="ctx">First-cycle codes <b>summarise</b> chunks of data. Pattern codes <b>group those summaries</b> into a smaller number of categories, themes or constructs. They are a kind of meta-code: explanatory or inferential, not just descriptive.</p>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="quad">
+    <div class="pnl t" data-s="1"><h2>Condense</h2><p>Large amounts of data become a <b>smaller number of analytic units</b>.</p></div>
+    <div class="pnl t" data-s="2"><h2>Focus</h2><p>They get you into analysis <b>during</b> data collection, so later fieldwork can be targeted.</p></div>
+    <div class="pnl r" data-s="3"><h2>Map</h2><p>They build a <b>cognitive map</b>: an evolving, integrated schema of what is going on.</p></div>
+    <div class="pnl r" data-s="4"><h2>Compare</h2><p>In multi-case studies, they lay the ground for <b>cross-case analysis</b> by surfacing common themes.</p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 86–87.</p>
+  <aside class="notes">Miles et al. compare pattern coding to cluster analysis and factor analysis in statistics. Their example: if two or three participants independently say they resent a decision by their boss, that might point to a conflict, an organisational climate factor, or a disgruntled subgroup. Each reading is a possible pattern, and each suggests what to check next.</aside>
+</div></section>
+
+<!-- 7 Four kinds -->
+<section class="frame"><div data-n="7" class="slide">
+  <h1 class="t">Four kinds of pattern code</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="cmp" style="grid-template-columns:250px 1fr 1.15fr">
+    <div class="hd2"></div><div class="hd2">What it pulls together</div><div class="hd2">Illustrative pattern code</div>
+    <div class="k" data-s="1">Categories or themes</div><div class="d" data-s="1">Recurring topics, norms, routines</div><div data-s="1"><span class="chip r">GRADE GRAVITY</span><p class="d" style="margin-top:2px">Grades pull students’ attention away from comments.</p></div>
+    <div class="k" data-s="2">Causes or explanations</div><div class="d" data-s="2">Why things happen as they do</div><div data-s="2"><span class="chip r">SCRUTINY SHAPES FORM</span><p class="d" style="margin-top:2px">Book checks decide what feedback looks like.</p></div>
+    <div class="k" data-s="3">Relationships among people</div><div class="d" data-s="3">Networks, alliances, generations</div><div data-s="3"><span class="chip r">TRUST BEFORE CRITIQUE</span><p class="d" style="margin-top:2px">Feedback lands where a relationship exists.</p></div>
+    <div class="k" data-s="4">Theoretical constructs</div><div class="d" data-s="4">More abstract concepts</div><div data-s="4"><span class="chip r">FEEDBACK AS PERFORMANCE</span><p class="d" style="margin-top:2px">Feedback produced for audiences other than the student.</p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 87–88. Feedback-study examples illustrative.</p>
+  <aside class="notes">Miles et al.'s own examples include RULES (no shop talk in the staff lounge), DYSFUNCTIONAL DIRECTION, the NEW GUARD of young faculty, and SURVIVAL as a theoretical construct. Pattern codes can come from repeated behaviours, norms and routines, from local and commonsense explanations, from metaphors, and from single-case or cross-case observations. Ask students which kind their own draft pattern code is. Most will be categories; push them towards one explanation.</aside>
+</div></section>
+
+<!-- 8 From codes to patterns -->
+<section class="frame"><div data-n="8" class="slide">
+  <h1 class="t">From codes to patterns: a worked example</h1>
+  <p class="ctx">First-cycle codes from two invented teachers, clustered by asking <b>what these codes have in common</b>.</p>
+  <div class="vc" style="--vc-gap:16px">
+  <div class="cl3">
+    <div data-s="1"><div class="cc"><span class="chip">WITHHOLDING GRADES</span><span class="chip">REQUIRING A RESPONSE</span><span class="chip iv">“FLICK STRAIGHT TO THE GRADE”</span><span class="chip">REDRAFTING</span></div><p class="arr">↓</p><p class="pc">REDESIGNING FOR UPTAKE</p></div>
+    <div data-s="2"><div class="cc"><span class="chip iv">“EVIDENCE OF FEEDBACK”</span><span class="chip iv">“NOTHING TO SHOW”</span><span class="chip">GREEN PEN RESPONSES</span><span class="chip">JUSTIFYING TO MANAGEMENT</span></div><p class="arr">↓</p><p class="pc b">FEEDBACK FOR AN AUDIENCE</p></div>
+    <div data-s="3"><div class="cc"><span class="chip iv">“SUNDAY EVENINGS”</span><span class="chip">MARKING WORKLOAD</span><span class="chip r">GUILT</span><span class="chip">DOING IT LIVE</span></div><p class="arr">↓</p><p class="pc g">INVISIBLE LABOUR</p></div>
+  </div>
+  <div class="band" data-s="4">Pattern coding is an interpretive act. Another analyst could cluster the same codes differently, so say why yours go together.</div>
+  </div>
+  <p class="src">After the worked example in Miles, Huberman &amp; Saldaña (2014), pp. 89–91. Codes illustrative.</p>
+  <aside class="notes">Miles et al. use a smoking-cessation example: thirteen first-cycle codes become NEGATIVE EMOTIONS, PHYSICAL CHANGES, RESTLESS JOURNEY and REGRETFUL LOSS. They note that grouping simply by code type (all the emotion codes, all the process codes) often lacks "oomph". Notice that DOING IT LIVE (verbal feedback that leaves no trace) sits in INVISIBLE LABOUR here, but it could equally go in FEEDBACK FOR AN AUDIENCE. Ask students where they would put it and why. That choice is the analysis.</aside>
+</div></section>
+
+<!-- 9 Working with pattern codes -->
+<section class="frame"><div data-n="9" class="slide">
+  <h1 class="t">Working with pattern codes</h1>
+  <div class="row" style="gap:44px;flex:1;min-height:0;align-items:center;margin-bottom:30px">
+    <ul class="b sp" style="flex:1;color:var(--ink2)">
+      <li data-s="1"><b>Map them</b>: lay out the component codes and data segments in a network to see how they connect</li>
+      <li data-s="2"><b>Memo them</b>: write up the most promising ones and what they mean</li>
+      <li data-s="3"><b>Qualify, don’t discard</b>: state the conditions under which a pattern holds</li>
+      <li data-s="4"><b>Check them</b> in new data: if-then tests, rival explanations</li>
+    </ul>
+    <div class="pnl r" style="flex:.9" data-s="5">
+      <p class="colh r">The main danger</p>
+      <p>Patterning happens fast. The risk is <b>naming a pattern too early</b> and forcing it onto data that fit poorly.</p>
+      <p style="margin-top:14px">Hold patterns loosely, cross-check the most compelling ones hard, and set aside the weak ones until more data support them.</p>
+    </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 87–89.</p>
+  <aside class="notes">Qualifying example from Miles et al.: the RULE of no shop talk in the staff lounge can be bent in a crisis or when socialising new staff. Specifying the conditions strengthens the pattern. Feedback example: GRADE GRAVITY may hold for Year 11 near exams but not for Year 7. If patterns do not emerge, go back to the research questions, or look for repeated In Vivo phrases and for differences between participants. The workbook's pattern map (step 4.1) is the network display here.</aside>
+</div></section>
+
+<!-- 10 Part 2 -->
+<section class="frame"><div data-n="10" class="slide part">
+  <div class="side">
+    <p class="pn">2</p>
+    <h1 class="lg2">Assertions, propositions and cross-case analysis</h1>
+    <p>Turning patterns into claims, and comparing cases without flattening them.</p>
+  </div>
+  <div class="pic">
+    <div class="paper" style="width:470px">
+      <p class="who">Running list of claims</p>
+      <p style="font-size:20px;line-height:1.5">• Teachers describe written feedback as produced partly for managers. <span class="chip g" style="margin:0 0 0 4px">QUALIFIED</span></p>
+      <p style="font-size:20px;line-height:1.5;margin-top:10px">• When grades are withheld, students engage more with comments. <span class="chip" style="margin:0 0 0 4px">STRONG</span></p>
+      <p style="font-size:20px;line-height:1.5;margin-top:10px;color:#9AA0B4;text-decoration:line-through">• Experienced teachers give less feedback.</p>
+    </div>
+  </div>
+  <aside class="notes">About 30 minutes, with one activity. This part follows the end of chapter 4: assertions and propositions, then within-case and cross-case analysis.</aside>
+</div></section>
+
+<!-- 11 Assertions vs propositions -->
+<section class="frame"><div data-n="11" class="slide">
+  <h1 class="t">Assertions and propositions</h1>
+  <div class="vc" style="--vc-gap:24px">
+  <dl class="defs">
+    <div data-s="1"><dt style="color:var(--accent-d)">Assertion</dt><dd>A <b>declarative statement</b> that sums up a finding. It is supported by confirming evidence and revised when disconfirming evidence appears.</dd></div>
+    <div data-s="2"><dt style="color:var(--rust-d)">Proposition</dt><dd>A <b>conditional statement</b>, if-then or why-because. It gets closer to prediction or theory.</dd></div>
+  </dl>
+  <div class="row" style="gap:28px;align-items:stretch">
+    <div class="pnl t" style="flex:1" data-s="3"><p><b>Assertion:</b> Teachers in schools with regular book scrutiny describe written feedback as written partly for managers.</p></div>
+    <div class="pnl r" style="flex:1" data-s="4"><p><b>Proposition:</b> When feedback is checked through book scrutiny, teachers shift effort from dialogue towards visible written comments.</p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 99–100. Examples illustrative.</p>
+  <aside class="notes">Assertions and propositions are like bullet points of the findings you can confidently put forward. They range from broad descriptive facts to higher-level interpretations. Keep a running list from early on, revise it as evidence comes in, and eventually turn it into the outline of your findings section. A good test: could a piece of data show this to be wrong? If not, the claim is too vague.</aside>
+</div></section>
+
+<!-- 12 Evidence for claims -->
+<section class="frame"><div data-n="12" class="slide">
+  <h1 class="t">Rating the support for each claim, case by case</h1>
+  <p class="ctx">In Kell’s (1990) study of computers in classrooms, researchers rated each proposition in each case as <b>strong, qualified, neutral or contradictory</b>, then went back for missing data.</p>
+  <div class="vc" style="--vc-gap:0px">
+  <table class="tb ev">
+    <thead><tr><th>Proposition: scrutiny shifts effort to written comments</th><th>Support</th><th>Evidence (line refs)</th></tr></thead>
+    <tbody>
+      <tr data-s="1"><td>Teacher K (English)</td><td><span class="chip">STRONG</span></td><td>Green-pen policy; “they write ‘ok’” (17–18)</td></tr>
+      <tr data-s="2"><td>Teacher L (Maths)</td><td><span class="chip g">QUALIFIED</span></td><td>Resists: keeps live feedback, but anxious about “evidence” (22–26)</td></tr>
+      <tr data-s="3"><td>Teacher M (Science)</td><td><span class="chip s">NEUTRAL</span></td><td>No scrutiny mentioned</td></tr>
+      <tr data-s="4"><td>Teacher N (Geography)</td><td><span class="chip r">CONTRADICTORY</span></td><td>Heavy written comments in a school with no scrutiny (8–15)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 100–101, describing Kell (1990). Teachers and evidence illustrative.</p>
+  <aside class="notes">This is the kind of table students build in step 4.2. Note what Teacher N does to the proposition: it does not necessarily kill it, but it shows scrutiny is not the only driver of written comments. In Kell's study one of the propositions turned out not to be supported after the next wave of data. Cases that do not fit get re-examined, which leads into the testing tactics in part 4.</aside>
+</div></section>
+
+<!-- 13 Within and cross-case -->
+<section class="frame"><div data-n="13" class="slide">
+  <h1 class="t">Within-case and cross-case analysis</h1>
+  <div class="vc" style="--vc-gap:24px">
+  <div class="row" style="gap:28px;align-items:stretch">
+    <div class="pnl t" style="flex:1" data-s="1">
+      <p class="colh">Within-case</p>
+      <p>Describe, understand and explain what has happened in <b>one bounded case</b>: a teacher, a classroom, a school. Each case is understood in its own terms first.</p>
+    </div>
+    <div class="pnl r" style="flex:1.2" data-s="2">
+      <p class="colh r">Why go across cases?</p>
+      <p><b>Transferability:</b> do the findings apply beyond one case?</p>
+      <p style="margin-top:12px"><b>Understanding and explanation:</b> find negative cases, pin down the conditions under which a finding holds, and build more general explanations.</p>
+    </div>
+  </div>
+  <div class="band" data-s="3">But simply adding up variables across cases can destroy each case’s local web of causes and leave generalisations that fit no case.</div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 101–102.</p>
+  <aside class="notes">Miles et al.'s point: just adding cases is brute force. Multiple cases help only if they are sampled for a reason (typical? diverse? unusually effective?) and analysed carefully. Our five teachers were chosen to vary by subject, career stage and school type, so that comparisons are meaningful.</aside>
+</div></section>
+
+<!-- 14 Variables vs cases -->
+<section class="frame"><div data-n="14" class="slide">
+  <h1 class="t">A key distinction: variables versus cases</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="cmp" style="grid-template-columns:200px 1fr 1fr">
+    <div class="hd2"></div><div class="hd2" style="color:var(--accent-d)">Case-oriented</div><div class="hd2" style="color:var(--rust-d)">Variable-oriented</div>
+    <div class="k" data-s="1">Starts from</div><div class="d" data-s="1">Each case as a <b>whole</b>, its configurations and causes</div><div class="d" data-s="1">Concepts and theory; <b>variables</b> and their relationships</div>
+    <div class="k" data-s="2">Number of cases</div><div class="d" data-s="2">Usually few</div><div class="d" data-s="2">Usually many</div>
+    <div class="k" data-s="3">Good at</div><div class="d" data-s="3">Specific, concrete, grounded patterns in small sets of cases</div><div class="d" data-s="3">Probabilistic relationships across a large population</div>
+    <div class="k" data-s="4">Weak at</div><div class="d" data-s="4">Generalising; findings can stay particular</div><div class="d" data-s="4">Real complexity of causes; findings can be very general</div>
+    <div class="k" data-s="5">Feedback study</div><div class="d" data-s="5">How Sofia’s whole situation shapes her feedback</div><div class="d" data-s="5">How “scrutiny” relates to “written volume” across all five teachers</div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 102–103, drawing on Ragin (1987).</p>
+  <aside class="notes">Neither approach is better. Miles et al. recommend making deliberate choices, and alternating or combining the two as a study proceeds. Our matrix next week does both: rows are cases, columns are pattern codes (variables).</aside>
+</div></section>
+
+<!-- 15 Strategies -->
+<section class="frame"><div data-n="15" class="slide">
+  <h1 class="t">Strategies for cross-case analysis</h1>
+  <div class="vc" style="--vc-gap:22px">
+  <div class="trio3">
+    <div class="pnl t" data-s="1"><h2>Case-oriented</h2><p><b>Replication</b> (Yin): study one case in depth, then test whether the pattern recurs. <b>Types or families</b>: sort cases into clusters that share a configuration.</p></div>
+    <div class="pnl r" data-s="2"><h2>Variable-oriented</h2><p>Look for <b>themes that cut across cases</b>; case dynamics are set aside. Cases can later be sorted into types by their themes.</p></div>
+    <div class="pnl g" data-s="3"><h2>Mixed</h2><p><b>Stacking comparable cases</b>: analyse each case with a similar display, then stack them into a <b>meta-matrix</b> and condense it.</p></div>
+  </div>
+  <p class="note" data-s="4"><b>Caution:</b> displays help comparison but can become straitjackets, forcing different things into cells that only look comparable.</p>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 102–103; Yin (2009); Denzin (2001); Ragin (1987).</p>
+  <aside class="notes">Other approaches mentioned: Denzin's multiple exemplars (interpretive synthesis), and metasummary, metasynthesis and meta-ethnography across separate studies. Pearsol (1985) coded 25 teachers' interviews on gender equity programmes, found cross-cutting themes, and then sorted the teachers into six types: a variable-oriented start that ends in case types. The seminar matrix is a simple stacked display.</aside>
+</div></section>
+
+<!-- 16 Matrix example -->
+<section class="frame"><div data-n="16" class="slide">
+  <h1 class="t">A case-by-pattern matrix</h1>
+  <p class="ctx">Rows are cases, columns are pattern codes. Cells hold <b>short summaries and a strength rating</b>, not just ticks. Words stay with the numbers.</p>
+  <div class="vc" style="--vc-gap:0px">
+  <table class="tb mx">
+    <thead><tr><th>Teacher</th><th>Grade gravity</th><th>Feedback for an audience</th><th>Invisible labour</th><th>Trust before critique</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="5">Early career</td></tr>
+      <tr data-s="1"><td>M · Science, 2 yrs</td><td><b>++</b> Rubric + grade; “only look at the number”</td><td><b>+</b> Follows policy closely</td><td><b>++</b> Marks till late</td><td><b>−</b> Not mentioned</td></tr>
+      <tr data-s="1"><td>K · English, 6 yrs</td><td><b>++</b> Withholds grades</td><td><b>+</b> Green pen</td><td><b>++</b> “Sunday evenings”</td><td><b>±</b> Some mention</td></tr>
+      <tr class="grp"><td colspan="5">Experienced</td></tr>
+      <tr data-s="2"><td>L · Maths, 15 yrs</td><td><b>−</b> Little written grading</td><td><b>++</b> “Nothing to show”</td><td><b>+</b> Unrecorded live feedback</td><td><b>++</b> Knows class well</td></tr>
+      <tr data-s="2"><td>N · Geography, 25 yrs</td><td><b>±</b> Mixed</td><td><b>−</b> No scrutiny</td><td><b>+</b> Long comments by choice</td><td><b>++</b> “They know I care”</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">Format after Miles, Huberman &amp; Saldaña (2014), ch. 4 and Display 4.3. Rows invented. ++ strong, + present, ± mixed, − absent.</p>
+  <aside class="notes">This matrix is partitioned by career stage, which is a choice about rows and is already analysis. The magnitude symbols follow Miles et al.'s magnitude coding, but each cell keeps a phrase so the words are not thrown away. Step 4.3 in the workbook builds the teachers-by-patterns matrix from each student's own coding and lets them split it by career stage.</aside>
+</div></section>
+
+<!-- 17 Activity 2 -->
+<section class="frame"><div data-n="17" class="slide dark act">
+  <div class="ahead"><span class="an">Activity 2</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>In pairs</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4 minutes</span><span class="timer" data-sec="240"><span class="tv" aria-live="off">4:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <div class="qs sp">
+    <p class="q">Look at the matrix on the previous slide. Write one assertion it seems to support.</p>
+    <p class="q" data-s="1">Which cell would you check first to see if you are wrong?</p>
+  </div>
+  <aside class="notes">Go back one slide if needed (press left arrow, then A to show all). Likely assertions: early-career teachers experience more grade gravity and more invisible labour; trust matters more to experienced teachers. Push on the second question: Teacher N is the obvious check for any claim about scrutiny. Also the career-stage split may be hiding something else, such as subject: maths and geography versus science and English. That is a spurious-relation question, which comes up in part 4.</aside>
+</div></section>
+
+<!-- 18 Part 3 -->
+<section class="frame"><div data-n="18" class="slide part">
+  <div class="side">
+    <p class="pn">3</p>
+    <h1>Tactics for generating meaning</h1>
+    <p>Thirteen ways of drawing meaning from data in a display, from the descriptive to the explanatory.</p>
+  </div>
+  <div class="pic">
+    <div class="tgrid">
+      <span>Noting patterns</span><span>Plausibility</span><span>Clustering</span><span>Metaphors</span><span>Counting</span><span class="r">Contrasts</span><span class="r">Partitioning</span><span class="g">Subsuming</span><span class="g">Factoring</span><span class="g">Relations</span><span class="g">Intervening variables</span><span class="s">Chain of evidence</span><span class="s">Theoretical coherence</span>
+    </div>
+  </div>
+  <aside class="notes">About 20 minutes. Chapter 11 is the core of the book: Miles et al. call it a "substantial chapter, at the core of the book". The tactics run roughly from descriptive to explanatory and from concrete to abstract.</aside>
+</div></section>
+
+<!-- 19 Overview of generating tactics -->
+<section class="frame"><div data-n="19" class="slide">
+  <h1 class="t">Thirteen tactics for generating meaning</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="tac4">
+    <div data-s="1"><p class="tg">Seeing what goes with what</p><ol start="1"><li>Noting patterns, themes</li><li>Seeing plausibility</li><li>Clustering</li><li>Making metaphors</li><li>Counting</li></ol></div>
+    <div class="r" data-s="2"><p class="tg">Sharpening by comparison</p><ol start="6"><li>Making contrasts and comparisons</li><li>Partitioning variables</li></ol></div>
+    <div class="g" data-s="3"><p class="tg">Seeing things more abstractly</p><ol start="8"><li>Subsuming particulars into the general</li><li>Factoring</li><li>Noting relations between variables</li><li>Finding intervening variables</li></ol></div>
+    <div class="s" data-s="4"><p class="tg">Building a coherent understanding</p><ol start="12"><li>Building a logical chain of evidence</li><li>Making conceptual and theoretical coherence</li></ol></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), p. 277.</p>
+  <aside class="notes">The grouping follows Miles et al.'s own overview at the start of the section. In step 4.4 students pick three of the thirteen and apply them to their matrix or pattern map, writing what each tactic showed them.</aside>
+</div></section>
+
+<!-- 20 Tactics 1-5 -->
+<section class="frame"><div data-n="20" class="slide">
+  <h1 class="t">Seeing what goes with what (tactics 1–5)</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="tt3">
+    <div data-s="1"><span class="num">1</span><p><b>Noting patterns, themes.</b> Something recurs and pulls separate data together. <i>Several teachers talk about “evidence”.</i></p></div>
+    <div data-s="2"><span class="num">2</span><p><b>Seeing plausibility.</b> A conclusion “just makes sense”. Use it as a pointer, then check it.</p></div>
+    <div data-s="3"><span class="num">3</span><p><b>Clustering.</b> Inductively form categories and sort codes, people or events into them. <i>Teachers who redesign vs. those who comply.</i></p></div>
+    <div data-s="4"><span class="num">4</span><p><b>Making metaphors.</b> A figurative label that integrates many data. <i>Feedback as “a message in a bottle”.</i></p></div>
+    <div data-s="5"><span class="num">5</span><p><b>Counting.</b> See what is there, test a hunch and guard against bias. <i>In how many cases does scrutiny actually appear?</i></p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 277–284. Examples illustrative.</p>
+  <aside class="notes">Plausibility: Miles et al. warn that plausibility can be the last refuge of the analyst who has not checked; treat it as an intuition to test. Metaphors are data-reducing and pattern-making devices, but do not push them too far; know when to stop. Counting: when we say something is "important" or "recurring", we are already counting. Counting keeps you honest against the vivid quote.</aside>
+</div></section>
+
+<!-- 21 Tactics 6-9 -->
+<section class="frame"><div data-n="21" class="slide">
+  <h1 class="t">Comparing and abstracting (tactics 6–9)</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="tt3">
+    <div data-s="1"><span class="num">6</span><p><b>Making contrasts and comparisons.</b> Compare cases, groups or times, and ask whether the difference <b>matters</b>. <i>Early career vs. experienced.</i></p></div>
+    <div data-s="2"><span class="num">7</span><p><b>Partitioning variables.</b> Split a variable that lumps different things. <i>“Feedback” becomes written, verbal and peer.</i></p></div>
+    <div data-s="3"><span class="num">8</span><p><b>Subsuming particulars into the general.</b> Ask what larger class an instance belongs to. <i>Green pen, highlighting and stamps are all visible traces.</i></p></div>
+    <div data-s="4"><span class="num">9</span><p><b>Factoring.</b> Find a smaller number of underlying factors behind many observations. <i>Workload, scrutiny and guilt may all reflect accountability.</i></p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 284–287. Examples illustrative.</p>
+  <aside class="notes">Contrasts: Miles et al. advise checking whether a difference is large enough to matter, for example by comparing it with the range within each group. Partitioning is the reverse of clustering: sometimes integration is premature and you need to differentiate. Factoring borrows from factor analysis in statistics, but is done by thinking rather than computing.</aside>
+</div></section>
+
+<!-- 22 Tactics 10-13 -->
+<section class="frame"><div data-n="22" class="slide">
+  <h1 class="t">Relations and explanation (tactics 10–13)</h1>
+  <div class="row" style="gap:44px;flex:1;min-height:0;align-items:center;margin-bottom:30px">
+    <div class="tt3" style="flex:1.1;gap:18px">
+      <div data-s="1"><span class="num">10</span><p><b>Noting relations between variables.</b> Do two things rise together, or does one rise as the other falls?</p></div>
+      <div data-s="2"><span class="num">11</span><p><b>Finding intervening variables.</b> A third factor that links two others.</p></div>
+      <div data-s="3"><span class="num">12</span><p><b>Building a logical chain of evidence.</b> Link steps from data to explanation.</p></div>
+      <div data-s="4"><span class="num">13</span><p><b>Making conceptual and theoretical coherence.</b> Connect findings to concepts and theory.</p></div>
+    </div>
+    <div style="flex:1" data-s="3">
+      <p class="colh">An illustrative chain</p>
+      <div class="chain"><span>Book scrutiny</span><i>→</i><span>More written comments</span><i>→</i><span class="r">Less time for dialogue</span><i>→</i><span class="r">Lower uptake</span></div>
+      <p class="dense" style="font-size:18.5px;margin-top:16px" data-s="4">Theory link: feedback research that stresses students acting on feedback, not just receiving it.</p>
+    </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 287–293. Chain illustrative.</p>
+  <aside class="notes">Intervening variable example: the link between scrutiny and lower uptake may run through time (workload) rather than directly. Each arrow in a chain is a claim that needs evidence; Miles et al. stress that the chain must be checked at each link, which is what the testing tactics are for. Theoretical coherence comes last: move from metaphors and patterns to constructs, then to theory, without losing the data.</aside>
+</div></section>
+
+<!-- 23 Part 4 -->
+<section class="frame"><div data-n="23" class="slide part">
+  <div class="side">
+    <p class="pn">4</p>
+    <h1>Testing findings and judging quality</h1>
+    <p>Thirteen tactics for testing what we think we have found, and five standards for judging conclusions.</p>
+  </div>
+  <div class="pic">
+    <div class="paper" style="width:470px;transform:rotate(-1deg)">
+      <p class="who">Assertion 2 · tested against Script E</p>
+      <p style="font-size:21px">Students ignore written comments.</p>
+      <div class="codes" style="margin-top:16px"><span class="chip r">NEGATIVE EVIDENCE</span><span class="chip r">RIVAL EXPLANATION</span></div>
+      <p style="margin-top:14px;font:700 18px/1 var(--sans);letter-spacing:.06em;color:var(--gold)">→ REVISED</p>
+    </div>
+  </div>
+  <aside class="notes">About 20 minutes, ending with the quality standards. Miles et al. open the testing section by noting that qualitative analyses can be evocative and illuminating, and still wrong.</aside>
+</div></section>
+
+<!-- 24 Why test -->
+<section class="frame"><div data-n="24" class="slide">
+  <h1 class="t">Why test? Four common biases</h1>
+  <p class="ctx">Most qualitative researchers work alone and report the <b>what</b> more than the <b>how</b>. Testing tactics guard against biases such as these.</p>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="quad">
+    <div class="pnl r" data-s="1"><h2>Holistic fallacy</h2><p>Seeing events as more patterned and consistent than they are, cutting off the loose ends.</p></div>
+    <div class="pnl r" data-s="2"><h2>Elite bias</h2><p>Overweighting articulate, high-status participants. <i>The head of department’s view becomes “the school’s” view.</i></p></div>
+    <div class="pnl r" data-s="3"><h2>Personal bias</h2><p>The researcher’s own agenda or axe to grind. <i>Your own experience of marking.</i></p></div>
+    <div class="pnl r" data-s="4"><h2>Going native</h2><p>Losing your analytic distance and adopting participants’ explanations as your own.</p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 293–294.</p>
+  <aside class="notes">Personal bias is especially relevant here: most students are or were teachers and have strong views about marking policy. That is not a problem in itself, but it needs to be visible, for example in a memo, and checked with the tactics that follow.</aside>
+</div></section>
+
+<!-- 25 Testing tactics overview -->
+<section class="frame"><div data-n="25" class="slide">
+  <h1 class="t">Thirteen tactics for testing or confirming findings</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="tac4">
+    <div data-s="1"><p class="tg">Checking data quality</p><ol start="1"><li>Checking for representativeness</li><li>Checking for researcher effects</li><li>Triangulating</li><li>Weighting the evidence</li></ol></div>
+    <div class="r" data-s="2"><p class="tg">Looking at the unpatterns</p><ol start="5"><li>Checking the meaning of outliers</li><li>Using extreme cases</li><li>Following up surprises</li><li>Looking for negative evidence</li></ol></div>
+    <div class="g" data-s="3"><p class="tg">Testing explanations</p><ol start="9"><li>Making if-then tests</li><li>Ruling out spurious relations</li><li>Replicating a finding</li><li>Checking out rival explanations</li></ol></div>
+    <div class="s" data-s="4"><p class="tg">Asking participants</p><ol start="13"><li>Getting feedback from participants</li></ol></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 294–295.</p>
+  <aside class="notes">The order follows Miles et al.: first tactics that check the basic quality of the data, then those that examine exceptions to the early patterns, then those that take a sceptical, demanding approach to emerging explanations, and finally feedback from participants. Step 4.5 asks students to use at least three of these on Script E.</aside>
+</div></section>
+
+<!-- 26 Data quality -->
+<section class="frame"><div data-n="26" class="slide">
+  <h1 class="t">Checking data quality (tactics 1–4)</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="tt3">
+    <div data-s="1"><span class="num">1</span><p><b>Representativeness.</b> Are these people and events typical, or only the accessible and articulate ones? <i>Five volunteers who chose to talk about feedback.</i></p></div>
+    <div data-s="2"><span class="num">2</span><p><b>Researcher effects.</b> How did the researcher affect the case, and the case the researcher? <i>A university interviewer may invite “good practice” talk.</i></p></div>
+    <div data-s="3"><span class="num">3</span><p><b>Triangulating.</b> Do different sources, methods or analysts agree? <i>Interviews alone vs. interviews plus marked books.</i></p></div>
+    <div data-s="4"><span class="num">4</span><p><b>Weighting the evidence.</b> Some data are stronger: first-hand, repeated, volunteered, or from trusted participants.</p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 295–301. Examples illustrative.</p>
+  <aside class="notes">Researcher effects run both ways: participants may perform for the researcher, and researchers can be co-opted by participants. Our study has only interviews, so triangulation across methods is not possible; students can still triangulate across participants and across analysts (their group). Weighting: a story told spontaneously counts for more than an answer to a leading question.</aside>
+</div></section>
+
+<!-- 27 Unpatterns -->
+<section class="frame"><div data-n="27" class="slide">
+  <h1 class="t">Looking at the unpatterns (tactics 5–8)</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="tt3">
+    <div data-s="1"><span class="num">5</span><p><b>Outliers.</b> An exception can test and qualify a pattern. Ask what makes this case different.</p></div>
+    <div data-s="2"><span class="num">6</span><p><b>Extreme cases.</b> Cases at the far end of a dimension show whether the pattern holds where it should be strongest or weakest.</p></div>
+    <div data-s="3"><span class="num">7</span><p><b>Surprises.</b> Something unexpected shows what you assumed. Follow it up rather than explain it away.</p></div>
+    <div data-s="4"><span class="num">8</span><p><b>Negative evidence.</b> Actively look for data that would disconfirm the claim.</p></div>
+  </div>
+  <p class="note" data-s="5" style="margin-top:26px"><b>In the seminar:</b> one script has been held back. Treat it as the case most likely to prove you wrong.</p>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 301–304.</p>
+  <aside class="notes">Do not reveal what Script E contains. The point to land: a negative case is a gift. Analysts tend to explain away outliers; Miles et al. argue they often hold the key to the conditions under which a pattern holds. Looking for negative evidence is different from waiting for it: you search the data for it on purpose.</aside>
+</div></section>
+
+<!-- 28 Testing explanations -->
+<section class="frame"><div data-n="28" class="slide">
+  <h1 class="t">Testing explanations (tactics 9–13)</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="tt3">
+    <div data-s="1"><span class="num">9</span><p><b>If-then tests.</b> If the claim is true, what else should we find? <i>If scrutiny drives written comments, a school without scrutiny should show fewer.</i></p></div>
+    <div data-s="2"><span class="num">10</span><p><b>Spurious relations.</b> Could a third factor explain both? <i>School size, not career stage.</i></p></div>
+    <div data-s="3"><span class="num">11</span><p><b>Replicating.</b> Does the finding hold in another case or data set?</p></div>
+    <div data-s="4"><span class="num">12</span><p><b>Rival explanations.</b> What else could account for it? Keep the rival alive until the evidence decides.</p></div>
+    <div data-s="5"><span class="num">13</span><p><b>Feedback from participants.</b> Do participants recognise the account? Their reactions are more data, not a veto.</p></div>
+  </div>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 304–310. Examples illustrative.</p>
+  <aside class="notes">If-then tests are the bridge between assertions and propositions: writing a proposition as if-then tells you what to look for. Spurious relations: in the matrix earlier, career stage and subject were tangled. Replication within a study: does the pattern found in Helen and Marcus recur in Aisha and Peter? Participant feedback: participants may disagree for good reasons, or for reasons of self-presentation; either way it is informative.</aside>
+</div></section>
+
+<!-- 29 Worked example -->
+<section class="frame"><div data-n="29" class="slide">
+  <h1 class="t">Testing one assertion: a worked example</h1>
+  <p class="ctx">Assertion: <b>“Students ignore written comments.”</b> Then a new case: Teacher N writes long comments, and her students ask for them.</p>
+  <div class="vc" style="--vc-gap:0px">
+  <div class="steps">
+    <div class="stp r" data-s="1"><span class="sn">1</span><h2>Negative evidence</h2><p>N’s students read and request comments, so the claim is <b>not universal</b>.</p></div>
+    <div class="sa" aria-hidden="true" data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="stp g" data-s="2"><span class="sn">2</span><h2>Rival explanation</h2><p>Maybe it is not students but <b>grades next to comments</b>. N gives no grades.</p></div>
+    <div class="sa" aria-hidden="true" data-s="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="stp" data-s="3"><span class="sn">3</span><h2>Revise</h2><p>“Students tend to <b>bypass comments when a grade is given</b> with them.” Now an if-then test is possible.</p></div>
+  </div>
+  </div>
+  <p class="src">Illustrative. Step 4.5 asks you to mark each assertion kept, revised or dropped, with the tactics used and a reason.</p>
+  <aside class="notes">This mirrors what students do with Script E, without giving away its content. Note that the revised claim is narrower and more useful, and it fits Teacher K's comments-only redesign from Week 1. Usually a pattern is qualified rather than thrown away. Dropping is also a legitimate outcome if the evidence was thin.</aside>
+</div></section>
+
+<!-- 30 Standards -->
+<section class="frame"><div data-n="30" class="slide">
+  <h1 class="t">Five standards for the quality of conclusions</h1>
+  <div class="vc" style="--vc-gap:0px">
+  <table class="tb std5">
+    <thead><tr><th>Standard</th><th>The question it asks</th><th>What you can show from the workbook</th></tr></thead>
+    <tbody>
+      <tr data-s="1"><td>Objectivity / confirmability</td><td>Are we reasonably free of unacknowledged bias, and explicit about it?</td><td>Memos on your own position; methods described</td></tr>
+      <tr data-s="2"><td>Reliability / dependability / auditability</td><td>Was the process consistent and done with care?</td><td>Codebook change log; partner comparison</td></tr>
+      <tr data-s="3"><td>Internal validity / credibility / authenticity</td><td>Do the findings make sense, to participants and readers?</td><td>Evidence for each assertion; Script E test</td></tr>
+      <tr data-s="4"><td>External validity / transferability / fittingness</td><td>Do the conclusions have larger import? Where might they fit?</td><td>Description of cases and their contexts</td></tr>
+      <tr data-s="5"><td>Utilisation / application / action orientation</td><td>What does the study do for participants and users?</td><td>Implications for schools’ feedback policy</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 310–315. Third column: course mapping.</p>
+  <aside class="notes">Miles et al. pair traditional and naturalistic terms for each standard and give checklists of useful points under each. Dependability includes clear research questions, explicit researcher role, and parallel findings across sources. Credibility asks whether the account is rich, makes sense, and is coherent. Transferability depends on thick description so readers can judge fit. Utilisation matters most for evaluation and policy studies. In step 4.6 students rate their own analysis on each standard and point to evidence.</aside>
+</div></section>
+
+<!-- 31 Tactics to standards -->
+<section class="frame"><div data-n="31" class="slide">
+  <h1 class="t">Which tactics support which standard?</h1>
+  <div class="vc" style="--vc-gap:16px">
+  <div class="map5" style="--x:0">
+    <div data-s="1"><p class="sh">Confirmability</p><span class="chip">Researcher effects</span><span class="chip">Weighting evidence</span></div>
+    <div data-s="2"><p class="sh">Dependability</p><span class="chip">Replicating</span><span class="chip">Triangulating</span></div>
+    <div data-s="3"><p class="sh">Credibility</p><span class="chip r">Negative evidence</span><span class="chip r">Rival explanations</span><span class="chip r">If-then tests</span><span class="chip r">Participant feedback</span></div>
+    <div data-s="4"><p class="sh">Transferability</p><span class="chip g">Representativeness</span><span class="chip g">Extreme cases</span></div>
+    <div data-s="5"><p class="sh">Utilisation</p><span class="chip s">Participant feedback</span></div>
+  </div>
+  <p class="note" data-s="6">This is a teaching heuristic, not Miles et al.’s table. Most tactics support more than one standard.</p>
+  </div>
+  <p class="src">Course mapping, drawing on Miles, Huberman &amp; Saldaña (2014), ch. 11.</p>
+  <aside class="notes">Use this to help students in step 4.6 decide what evidence to point to. Invite disagreement: for example, triangulating clearly supports credibility as well, and outliers can support transferability by showing where a finding stops.</aside>
+</div></section>
+
+<!-- 32 Key takeaways -->
+<section class="frame"><div data-n="32" class="slide">
+  <h1 class="t">Key takeaways</h1>
+  <div class="vc" style="--vc-mb:28px">
+  <ol class="kt">
+    <li data-s="1"><span class="num">1</span><div><b>Pattern codes explain, not just sort.</b><p>Group codes by what they have in common, and say why.</p></div></li>
+    <li data-s="2"><span class="num">2</span><div><b>Claims should be able to fail.</b><p>Assertions and propositions name what evidence would count against them.</p></div></li>
+    <li data-s="3"><span class="num">3</span><div><b>Compare cases without flattening them.</b><p>Combine case- and variable-oriented views; keep words in the cells.</p></div></li>
+    <li data-s="4"><span class="num">4</span><div><b>Generate, then test.</b><p>Thirteen tactics find meaning; thirteen more check it, especially the unpatterns.</p></div></li>
+    <li data-s="5"><span class="num">5</span><div><b>Show your working.</b><p>Quality standards are met through an audit trail others can follow.</p></div></li>
+  </ol>
+  </div>
+  <aside class="notes">Five points to carry into the seminar.</aside>
+</div></section>
+<section class="frame"><div data-n="33" class="slide part">
+  <div class="side">
+    <p class="pn" style="font-size:40px;letter-spacing:.04em;margin-bottom:22px">SEMINAR</p>
+    <h1>From patterns to conclusions</h1>
+    <p>Six workbook steps in groups, pairs and on your own. Your Part 3 work is the starting point.</p>
+  </div>
+  <div class="pic"><ol class="rsl"><li><b>4.1</b><span>Pattern map</span><span>15</span></li><li><b>4.2</b><span>Assertions</span><span>15</span></li><li><b>4.3</b><span>Cross-case matrix</span><span>10</span></li><li><b>4.4</b><span>Tactics for meaning</span><span>10</span></li><li><b>4.5</b><span>Testing with Script E</span><span>25</span></li><li><b>4.6</b><span>Quality standards</span><span>10</span></li><li><b></b><span>Plenary</span><span>5</span></li></ol></div>
+  <aside class="notes">Run sheet for the Week 2 seminar. Students need the workbook open and signed in with the class code and the same name as last week, on the same browser, so their Part 2 and 3 work is there. Unlock Part 4 from the tutor page before the seminar.</aside>
+</div></section>
+<section class="frame"><div data-n="34" class="slide">
+  <h1 class="t">Seminar plan: 90 minutes</h1>
+  <p class="ctx">Times are trimmed from the workbook’s suggested 100 minutes. If you fall behind, <b>shorten 4.4</b>; never cut 4.5.</p>
+  <div class="vc" style="--vc-gap:0px">
+  <table class="tb plan"><thead><tr><th>Clock</th><th>Step</th><th>Task</th><th>Grouping</th><th class="mn">Min</th></tr></thead><tbody><tr><td class="ck">0:00</td><td class="id">4.1</td><td>Pattern map: compare pattern codes and merge into a group map</td><td>Groups of 3–4</td><td class="mn">15</td></tr><tr><td class="ck">0:15</td><td class="id">4.2</td><td>Assertions and propositions, then swap and challenge</td><td>Alone, then pairs</td><td class="mn">15</td></tr><tr><td class="ck">0:30</td><td class="id">4.3</td><td>Cross-case matrix: teachers × patterns, split by career stage</td><td>Alone</td><td class="mn">10</td></tr><tr><td class="ck">0:40</td><td class="id">4.4</td><td>Tactics for generating meaning: pick 3 of 13</td><td>Alone</td><td class="mn">10</td></tr><tr><td class="ck">0:50</td><td class="id">4.5</td><td>Testing with Script E: code Sofia, then keep, revise or drop each assertion</td><td>Alone, then group</td><td class="mn">25</td></tr><tr><td class="ck">1:15</td><td class="id">4.6</td><td>Quality standards: rate and point to evidence</td><td>Alone</td><td class="mn">10</td></tr><tr><td class="ck">1:25</td><td class="id"></td><td>Plenary: projected work, class code overlay and combined matrix</td><td>Whole class</td><td class="mn">5</td></tr></tbody></table>
+  </div>
+  <p class="src">Workbook Part 4, steps 4.1–4.6. Script E unlocks once a student has written at least one assertion.</p>
+  <aside class="notes">Form groups of 3 or 4 at the start, mixing people who sat with different partners last week. Each group should have at least one person who has completed Part 3; if someone has not, they can work from the group map. Keep groups together for the debrief of 4.5.</aside>
+</div></section>
+<section class="frame"><div data-n="35" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 4.1</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Groups of 3–4</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15 minutes</span><span class="timer" data-sec="900"><span class="tv" aria-live="off">15:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Pattern map</p>
+  <div class="rsg"><ul class="b"><li>Each person shares their <b>draft pattern codes</b> (step 3.5) and the codes behind them.</li><li data-s="2">Merge, rename or split them into <b>one group map</b> of three to five pattern codes.</li><li data-s="3">For each pattern, note its kind: <b>theme, explanation, relationship or construct</b>.</li></ul><div class="dbf" data-s="3"><p class="lb">Debrief prompts</p><p>Which pattern did your group argue about most?</p><p>Is any pattern just a first-cycle code with a new name?</p></div></div>
+  <aside class="notes">Circulate and look for patterns that only rename a topic (WORKLOAD, POLICY). Ask: what does this pattern explain? Encourage at least one explanation-type pattern per group. Each student records the group map in their own workbook.</aside>
+</div></section>
+<section class="frame"><div data-n="36" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 4.2</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alone, then pairs</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15 minutes</span><span class="timer" data-sec="900"><span class="tv" aria-live="off">15:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Assertions and propositions</p>
+  <div class="rsg"><ul class="b"><li>Write <b>two or three assertions</b> from your pattern map, and turn one into a <b>proposition</b> (if-then).</li><li data-s="2">Link each claim to coded segments as evidence.</li><li data-s="3">Swap with a partner. They ask: <b>what evidence would show this is wrong?</b></li></ul><div class="dbf" data-s="3"><p class="lb">Debrief prompts</p><p>Read out one claim that your partner improved.</p><p>Which claims could not fail? How did you sharpen them?</p></div></div>
+  <aside class="notes">Spend about 8 minutes writing and 7 swapping. Script E unlocks in the workbook once a student has saved at least one assertion, so make sure everyone saves one before moving on. Likely claims include that policy or scrutiny drives feedback and that students ignore written comments; do not discourage them, as they are what 4.5 tests.</aside>
+</div></section>
+<section class="frame"><div data-n="37" class="slide dark act rs">
+  <div class="ahead"><span class="an">Steps 4.3–4.4</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alone</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>20 minutes</span><span class="timer" data-sec="1200"><span class="tv" aria-live="off">20:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Matrix, then tactics</p>
+  <div class="rsg"><ul class="b"><li><b>4.3</b> Open the teachers × patterns matrix the workbook builds from your coding. Split it by <b>career stage</b> and write what you notice.</li><li data-s="2"><b>4.4</b> Pick <b>3 of the 13 tactics</b> for generating meaning and apply each to your matrix or map.</li><li data-s="3">For each tactic, write one sentence on what it showed you.</li></ul><div class="dbf" data-s="3"><p class="lb">Debrief prompts</p><p>Did splitting by career stage change anything?</p><p>Which tactic was most useful, and which was hardest to use?</p></div></div>
+  <aside class="notes">Ten minutes each. Suggest contrasts (6), counting (5) and noting relations between variables (10) to anyone stuck. If time is short, set 4.4 as homework and move on at 0:50: the testing step matters more.</aside>
+</div></section>
+<section class="frame"><div data-n="38" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 4.5</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alone, then group</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>25 minutes</span><span class="timer" data-sec="1500"><span class="tv" aria-live="off">25:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Testing with Script E</p>
+  <div class="rsg"><ul class="b"><li>Read and code <b>Sofia’s interview</b> (Script E) with your codebook.</li><li data-s="2">For each assertion, use <b>at least three testing tactics</b>: negative evidence, outliers, if-then, rival explanations…</li><li data-s="3">Mark each assertion <b>kept, revised or dropped</b>, with a reason.</li><li data-s="4">In your group, compare decisions for the same assertion.</li></ul><div class="dbf" data-s="4"><p class="lb">Debrief prompts</p><p>Which assertion did Sofia’s case change most?</p><p>Is Sofia an outlier to explain, or a sign that the pattern was wrong?</p><p>What would you want to know about her school?</p></div></div>
+  <aside class="notes">About 15 minutes alone and 10 in groups. Script E is the disconfirming case: a small rural school with no marking policy, where Sofia still writes long comments and students want them. It challenges claims that policy or scrutiny drives feedback and that students ignore written comments. Do not reveal this beforehand. Push groups to revise, not just drop: what conditions does Sofia show?</aside>
+</div></section>
+<section class="frame"><div data-n="39" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 4.6 and plenary</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alone, then whole class</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15 minutes</span><span class="timer" data-sec="900"><span class="tv" aria-live="off">15:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Quality standards</p>
+  <div class="rsg"><ul class="b"><li>Rate your analysis against the <b>five quality standards</b>.</li><li data-s="2">For each, point to <b>evidence in your workbook</b>: change log, partner comparison, the Script E test, memos.</li><li data-s="3"><b>Plenary:</b> one anonymised workbook on screen, the class code overlay and the combined matrix.</li></ul><div class="dbf" data-s="3"><p class="lb">Debrief prompts</p><p>What is your strongest claim, and what makes it strong?</p><p>Which standard is your analysis weakest on?</p><p>What would you do next with more time or data?</p></div></div>
+  <aside class="notes">Ten minutes on 4.6 and five for the plenary. From the tutor page, project one student's work (anonymised), then the class code overlay and the combined matrix. Use them to show how much analysts agree and differ, and link back to dependability and confirmability.</aside>
+</div></section>
+<section class="frame"><div data-n="40" class="slide">
+  <h1 class="t">After the session</h1>
+  <div class="row" style="gap:44px;flex:1;min-height:0;align-items:center;margin-bottom:30px">
+    <div class="pnl t" style="flex:1.2" data-s="1"><p class="colh">In the workbook (Part 5)</p><ul class="b sp"><li><b>5.1 Analytic summary</b>: about 500 words on what the five teachers’ accounts show, with evidence (about 45 minutes)</li><li><b>5.2 Audit trail</b>: generated from your codebook changes, memos and tests; check it and add notes</li><li><b>Print or save as PDF</b> to keep a copy of your portfolio</li></ul></div>
+    <div class="pnl" style="flex:1" data-s="2"><p class="colh">Reading and next steps</p><ul class="b sp" style="color:var(--ink2)"><li>Miles, Huberman &amp; Saldaña (2014), ch. 11: re-read the tactics you used</li><li>Ch. 12 on writing about qualitative research, if you use this in an assessment</li></ul></div>
+  </div>
+  <p class="src">Workbook Part 5, steps 5.1–5.2.</p>
+  <aside class="notes">The analytic summary should read as audit-ready: claims, evidence and the tests each claim survived. Remind students that work is stored in their browser, so the printed or PDF copy is their record.</aside>
+</div></section>
+
+</main>
+<div class="nav" role="group" aria-label="Slide controls">
+  <button type="button" id="nprev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="sp" id="npos" aria-live="polite">1 / 40</span>
+  <button type="button" id="ngrid" aria-label="Slide overview"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
+  <button type="button" id="nnext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="hint">→ / Space / click: next · ← back · F full screen · O overview · S speaker notes · T timer · move the mouse for controls</div>
+<div id="spk" aria-live="polite"><b>Speaker notes</b><div id="spkt"></div></div>
+
+<script>
+(function(){
+  var root=document.documentElement, deck=document.getElementById('deck');
+  var frames=[].slice.call(document.querySelectorAll('.frame'));
+  var hint=document.querySelector('.hint'), spk=document.getElementById('spk'), spkt=document.getElementById('spkt');
+  frames.forEach(function(f){var m=0;f.querySelectorAll('[data-s]').forEach(function(el){m=Math.max(m,+el.getAttribute('data-s'));});f._max=m;f._n=0;});
+  function show(f,n){f._n=n;f.querySelectorAll('[data-s]').forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-s')<=n);});}
+  var present=true, idx=0;
+  function fit(){
+    var s=present?Math.min(innerWidth/1280,innerHeight/720):Math.max(.16,Math.min(.24,(innerWidth-120)/(1280*4.4)));
+    root.style.setProperty('--s',s);
+  }
+  function setPresent(p){
+    present=p; root.classList.toggle('present',p); root.classList.toggle('ov',!p); fit();
+    if(!p){frames.forEach(function(f){show(f,f._max);f.classList.remove('cur');});frames[idx].classList.add('cur');frames[idx].scrollIntoView({block:'center'});}
+    else{frames.forEach(function(f){f.classList.remove('cur');});goto(idx,false);}
+    updNav();
+  }
+  function notes(){var a=frames[idx].querySelector('.notes');spkt.textContent=a?a.textContent:'';}
+  function goto(i,full){
+    i=Math.max(0,Math.min(frames.length-1,i));
+    frames[idx].classList.remove('cur');
+    idx=i; var f=frames[idx];
+    show(f,full?f._max:0);
+    f.classList.add('cur');
+    if(history.replaceState)history.replaceState(null,'','#'+(idx+1));
+    notes(); updNav();
+  }
+  function next(){var f=frames[idx];if(f._n<f._max)show(f,f._n+1);else if(idx<frames.length-1)goto(idx+1,false);updNav();}
+  function prev(){var f=frames[idx];if(f._n>0)show(f,f._n-1);else if(idx>0)goto(idx-1,true);updNav();}
+  var npos=document.getElementById('npos'),nprev=document.getElementById('nprev'),nnext=document.getElementById('nnext');
+  function updNav(){
+    var f=frames[idx];
+    npos.textContent=(idx+1)+' / '+frames.length;
+    nprev.disabled=present&&idx===0&&f._n===0;
+    nnext.disabled=present&&idx===frames.length-1&&f._n>=f._max;
+  }
+  function btn(id,fn){document.getElementById(id).addEventListener('click',function(ev){ev.stopPropagation();fn();this.blur();});}
+  btn('nprev',function(){if(!present)setPresent(true);else prev();});
+  btn('nnext',function(){if(!present)setPresent(true);else next();});
+  btn('ngrid',function(){setPresent(!present);});
+  addEventListener('keydown',function(ev){
+    if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+    var k=ev.key;
+    if(k==='o'||k==='O'||k==='Escape'&&!document.fullscreenElement&&present===false){setPresent(!present);return;}
+    if(k==='f'||k==='F'){if(!document.fullscreenElement){root.requestFullscreen&&root.requestFullscreen();}else{document.exitFullscreen();}return;}
+    if(k==='s'||k==='S'){spk.classList.toggle('on');return;}
+    if((k==='t'||k==='T')&&present){var tm=frames[idx].querySelector('.timer');if(tm&&tm._toggle){tm._toggle();}return;}
+    if(!present)return;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'||k==='n'||k==='N'){ev.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'||k==='p'||k==='P'){ev.preventDefault();prev();}
+    else if(k==='Home'){ev.preventDefault();goto(0,false);}
+    else if(k==='End'){ev.preventDefault();goto(frames.length-1,true);}
+    else if(k==='a'||k==='A'){show(frames[idx],frames[idx]._max);}
+  });
+  deck.addEventListener('click',function(ev){
+    if(ev.target.closest('a')||ev.target.closest('.timer'))return;
+    if(!present){var f=ev.target.closest('.frame');if(f){frames[idx].classList.remove('cur');idx=frames.indexOf(f);setPresent(true);}return;}
+    if(ev.clientX<innerWidth*0.15)prev();else next();
+  });
+  var lastWheel=0;
+  addEventListener('wheel',function(ev){
+    if(!present||ev.target.closest('#spk'))return; ev.preventDefault();
+    var now=Date.now(); if(now-lastWheel<450||Math.abs(ev.deltaY)<12)return; lastWheel=now;
+    if(ev.deltaY>0)next();else prev();
+  },{passive:false});
+  var tx=null;
+  addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  addEventListener('touchend',function(e){if(tx===null||!present)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40){dx<0?next():prev();}},{passive:true});
+  var idleT;
+  function wake(){root.classList.remove('idle');root.classList.add('navshow');clearTimeout(idleT);idleT=setTimeout(function(){root.classList.add('idle');root.classList.remove('navshow');},2200);}
+  addEventListener('mousemove',wake);
+  setTimeout(function(){hint.classList.add('off');},4000);
+  addEventListener('resize',fit);
+  addEventListener('beforeprint',function(){root.style.setProperty('--s',1);frames.forEach(function(f){show(f,f._max);});});
+  addEventListener('afterprint',function(){fit();if(present)show(frames[idx],frames[idx]._n);});
+  var start=parseInt((location.hash||'').slice(1),10);
+  idx=(start>0&&start<=frames.length)?start-1:0;
+  frames.forEach(function(f){f.classList.remove('cur');});
+  root.classList.add('present'); fit(); frames[idx].classList.add('cur'); show(frames[idx],0); notes(); updNav();
+  if(history.replaceState)history.replaceState(null,'','#'+(idx+1));
+})();
+
+/* countdown timer for activity slides: <span class="timer" data-sec="120" data-sound="soft|loud"> */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext, ctx=null;
+  function audio(){try{if(!ctx&&AC)ctx=new AC();if(ctx&&ctx.state==='suspended')ctx.resume();}catch(e){}return ctx;}
+  function chime(){
+    var c=audio(); if(!c)return;
+    var t0=c.currentTime+0.05;
+    [[660,0],[880,0.45],[660,0.9]].forEach(function(n){
+      var o=c.createOscillator(), g=c.createGain(), t=t0+n[1];
+      o.type='sine'; o.frequency.value=n[0];
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.3,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.7);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.75);
+    });
+  }
+  function beep(){
+    var c=audio(); if(!c)return;
+    var comp=c.createDynamicsCompressor(); comp.threshold.value=-6; comp.ratio.value=4;
+    var master=c.createGain(); master.gain.value=1; master.connect(comp); comp.connect(c.destination);
+    var t0=c.currentTime+0.05;
+    for(var i=0;i<4;i++){
+      var t=t0+i*0.62;
+      [[880,0.7],[1320,0.45]].forEach(function(f){
+        var o=c.createOscillator(), g=c.createGain();
+        o.type='square'; o.frequency.value=f[0];
+        g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(f[1],t+0.015);
+        g.gain.setValueAtTime(f[1],t+0.38); g.gain.exponentialRampToValueAtTime(0.0001,t+0.46);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t+0.5);
+      });
+    }
+  }
+  function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  document.querySelectorAll('.timer').forEach(function(el){
+    var total=+el.getAttribute('data-sec')||120, left=total, end=0, iv=null;
+    var tv=el.querySelector('.tv'), bs=el.querySelector('.ts'), br=el.querySelector('.tr');
+    function draw(){tv.textContent=fmt(left);}
+    function stop(){clearInterval(iv);iv=null;el.classList.remove('run');bs.setAttribute('aria-label','Start timer');}
+    function tick(){left=(end-Date.now())/1000;if(left<=0){left=0;stop();el.classList.add('done');if(el.getAttribute('data-sound')==='soft')chime();else beep();}draw();}
+    function start(){audio();if(left<=0)left=total;el.classList.remove('done');end=Date.now()+left*1000;iv=setInterval(tick,200);el.classList.add('run');bs.setAttribute('aria-label','Pause timer');}
+    function toggle(){if(iv)stop();else start();}
+    function reset(){stop();left=total;el.classList.remove('done');draw();}
+    el._toggle=toggle;
+    bs.addEventListener('click',function(e){e.stopPropagation();toggle();this.blur();});
+    br.addEventListener('click',function(e){e.stopPropagation();reset();this.blur();});
+    draw();
+  });
+})();
+</script>
+</body>
+</html>
