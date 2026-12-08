@@ -1,69 +1,61 @@
 {
-  "intro": "A starter list to get you going. It is deliberately imperfect: some codes overlap, one is too broad, and some things in the data have no code yet. Revising it is part of the task.",
-  "palette": ["#2f7fb5", "#c2552d", "#3c8d5a", "#a8478f", "#b88a12", "#5d5fc4", "#1f8f8a", "#b23a4b", "#6b7a2a", "#8a5a3c", "#4a6b8a", "#c06d9b"],
+  "intro": "A starter list to get you going. It is deliberately imperfect: one code is very broad, one is doing two jobs, and some things in the transcripts have no code yet. Improving it is part of the task.",
+  "palette": [
+    "#2f7fb5",
+    "#c2552d",
+    "#3c8d5a",
+    "#a8478f",
+    "#b88a12",
+    "#5d5fc4",
+    "#1f8f8a",
+    "#b23a4b",
+    "#6b7a2a",
+    "#8a5a3c",
+    "#4a6b8a",
+    "#c06d9b"
+  ],
   "codes": [
     {
-      "id": "workload",
-      "label": "WORKLOAD",
-      "type": "Descriptive",
-      "color": "#c2552d",
-      "definition": "The time, effort and competing demands involved in producing feedback."
-    },
-    {
-      "id": "policy",
-      "label": "POLICY",
-      "type": "Descriptive",
-      "color": "#5d5fc4",
-      "definition": "School or department rules and expectations about marking and feedback, including how they are checked."
-    },
-    {
-      "id": "uptake",
-      "label": "STUDENT UPTAKE",
-      "type": "Process",
-      "color": "#3c8d5a",
-      "definition": "Whether and how students read, respond to or act on the feedback they receive."
-    },
-    {
-      "id": "dialogue",
-      "label": "DIALOGUE",
+      "id": "rehearsing",
+      "label": "REHEARSING",
       "type": "Process",
       "color": "#2f7fb5",
-      "definition": "Feedback as a two-way exchange: conversation, questioning, students talking back."
+      "definition": "Preparing what to say in your head before speaking: building the sentence, checking the grammar, waiting for a gap."
     },
     {
-      "id": "format",
-      "label": "FORMAT",
-      "type": "Descriptive",
-      "color": "#1f8f8a",
-      "definition": "The form feedback takes: written comments, verbal, whole-class, codes or symbols, digital."
-    },
-    {
-      "id": "emotion-teacher",
-      "label": "TEACHER FEELINGS",
+      "id": "worry-mistakes",
+      "label": "WORRY ABOUT MISTAKES",
       "type": "Emotion",
       "color": "#b23a4b",
-      "definition": "How the teacher feels about giving feedback: guilt, satisfaction, frustration, anxiety."
+      "definition": "Fear of getting the English wrong, or of looking less able, in front of others."
     },
     {
-      "id": "emotion-student",
-      "label": "STUDENT FEELINGS",
-      "type": "Emotion",
-      "color": "#a8478f",
-      "definition": "The emotional response the teacher sees or expects in students."
-    },
-    {
-      "id": "relationship",
-      "label": "RELATIONSHIP",
+      "id": "fast-talk",
+      "label": "FAST DISCUSSION",
       "type": "Descriptive",
-      "color": "#b88a12",
-      "definition": "Trust, knowing the student, and the teacher–student relationship as it bears on feedback."
+      "color": "#c2552d",
+      "definition": "The speed and turn-taking of seminar talk: how quickly it moves, interruptions, gaps."
     },
     {
-      "id": "for-the-scrutiny",
-      "label": "“FOR THE SCRUTINY”",
+      "id": "tutor",
+      "label": "WHAT THE TUTOR DOES",
+      "type": "Descriptive",
+      "color": "#3c8d5a",
+      "definition": "Anything the tutor does that affects whether students speak."
+    },
+    {
+      "id": "smaller-me",
+      "label": "“A SMALLER VERSION OF ME”",
       "type": "In vivo",
-      "color": "#6b7a2a",
-      "definition": "Feedback produced mainly so that it can be seen by others (book looks, observers, inspectors) rather than for the student."
+      "color": "#a8478f",
+      "definition": "Feeling that, in English, others see a reduced version of who you are."
+    },
+    {
+      "id": "staying-quiet",
+      "label": "STAYING QUIET",
+      "type": "Process",
+      "color": "#b88a12",
+      "definition": "Not speaking in the seminar."
     }
   ]
 }

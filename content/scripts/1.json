@@ -1,0 +1,60 @@
+{
+  "id": "1",
+  "title": "Transcript 1: Mina",
+  "participant": "Mina",
+  "meta": "MA Education, first term. First language Korean. Short extract from a longer interview, about 3 minutes of talk.",
+  "speakers": {
+    "I": "Interviewer",
+    "P": "Mina"
+  },
+  "turns": [
+    {
+      "s": "I",
+      "t": "Can you tell me what it is like for you when you have to speak in English in seminars?"
+    },
+    {
+      "s": "P",
+      "t": "Honestly, it is the most stressful part of my week. Before the seminar I read everything, I make notes, I even write down questions. But when the discussion starts, everything moves so fast. Someone makes a point, someone else answers, and I am still trying to understand the first point. By the time my sentence is ready, they are already talking about something else."
+    },
+    {
+      "s": "I",
+      "t": "What happens while you are getting your sentence ready?"
+    },
+    {
+      "s": "P",
+      "t": "I build it in my head, word by word. I check the grammar. Is it “a” or “the”, is this the right tense? Sometimes I change one word three or four times. So I am not really listening any more, I am just rehearsing. It is a bit silly, because what I am rehearsing is usually quite simple."
+    },
+    {
+      "s": "I",
+      "t": "You said it is stressful. Can you say more about that feeling?"
+    },
+    {
+      "s": "P",
+      "t": "My heart beats fast and my face goes hot. I worry that if I say something wrong, everyone will think I did not understand the reading, or that I am not clever. In Korea I was a good student. Teachers asked for my opinion. Here I feel like a smaller version of me. People only see the quiet girl in the corner, and that is not who I am."
+    },
+    {
+      "s": "I",
+      "t": "Is there anything that makes it easier?"
+    },
+    {
+      "s": "P",
+      "t": "Yes, when the tutor puts us in pairs first. With one person I can try my idea, and if it sounds okay, I feel brave enough to say it to the whole group. Also, one tutor writes the question on the screen, so I do not have to hold it in my memory and think of my answer at the same time. That helps a lot."
+    },
+    {
+      "s": "I",
+      "t": "And what makes it harder?"
+    },
+    {
+      "s": "P",
+      "t": "When the tutor asks me directly, with no warning. “Mina, what do you think?” Then my mind goes completely white. Also when the home students make jokes or use expressions I don’t know. Everyone laughs and I smile, but I did not get it, and then I feel even more outside."
+    },
+    {
+      "s": "I",
+      "t": "How do you usually feel after a seminar?"
+    },
+    {
+      "s": "P",
+      "t": "Tired, and a little bit disappointed with myself. On the bus home I think of the perfect answer. In my head it is very fluent! [laughs] But it is too late. Sometimes I email the tutor with my idea afterwards, so at least she knows I was thinking."
+    }
+  ]
+}

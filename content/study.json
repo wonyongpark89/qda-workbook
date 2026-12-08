@@ -1,109 +1,66 @@
 {
-  "title": "Giving feedback: secondary teachers’ experiences",
-  "researchQuestion": "How do secondary school teachers experience the work of giving feedback to their students, and what shapes the way they do it?",
-  "subQuestions": [
-    "What do teachers say feedback is for?",
-    "What forms does their feedback take, and why those forms?",
-    "How do school expectations, time and relationships enter into their feedback practice?"
+  "title": "Speaking up in seminars: international students’ experiences",
+  "researchQuestions": [
+    "How do international students experience speaking English in university seminars?",
+    "What makes it easier or harder for them to speak?"
   ],
-  "design": "A small fictional interview study. Five teachers in different subjects and career stages were interviewed once, for about 40 minutes each. The interviews were semi-structured and have been transcribed and lightly cleaned. Names, schools and places are pseudonyms. Everything here is invented for teaching purposes.",
-  "note": "You will not collect any data in this module. Treat these transcripts as if a colleague handed them to you and asked: what is going on here?",
+  "design": "A small, made-up interview study. Two international students on an MA in Education were each interviewed about speaking in seminars. You get a short extract from each interview: about three minutes of talk. Names are pseudonyms, and everything here is invented for teaching.",
+  "note": "You will not collect any data in this module. Treat these two transcripts as if a colleague handed them to you and asked: what is going on here?",
   "participants": [
     {
-      "script": "A",
-      "name": "Helen",
-      "subject": "English",
-      "experience": "14 years",
-      "role": "Classroom teacher, Key Stage 4 coordinator",
-      "school": "Large 11–18 comprehensive, town centre",
-      "phase": "Experienced"
+      "script": "1",
+      "name": "Mina",
+      "firstLanguage": "Korean",
+      "programme": "MA Education",
+      "time": "First term (2 months in the UK)"
     },
     {
-      "script": "B",
-      "name": "Marcus",
-      "subject": "Mathematics",
-      "experience": "2 years",
-      "role": "Early career teacher",
-      "school": "11–16 academy in a multi-academy trust",
-      "phase": "Early career"
-    },
-    {
-      "script": "C",
-      "name": "Aisha",
-      "subject": "Science (Chemistry)",
-      "experience": "9 years",
-      "role": "Head of Science",
-      "school": "11–18 comprehensive, suburban",
-      "phase": "Mid-career, leader"
-    },
-    {
-      "script": "D",
-      "name": "Peter",
-      "subject": "History",
-      "experience": "22 years",
-      "role": "Classroom teacher",
-      "school": "11–18 voluntary-aided school",
-      "phase": "Experienced"
-    },
-    {
-      "script": "E",
-      "name": "Sofia",
-      "subject": "Art and Design",
-      "experience": "7 years",
-      "role": "Classroom teacher",
-      "school": "Small 11–16 rural school",
-      "phase": "Mid-career"
+      "script": "2",
+      "name": "Karim",
+      "firstLanguage": "Arabic",
+      "programme": "MA Education",
+      "time": "Second term (6 months in the UK)"
     }
   ],
   "model": {
-    "caption": "Components of data analysis: an interactive model (after Miles, Huberman & Saldaña, Ch. 1)",
+    "caption": "The parts of qualitative analysis (after Miles, Huberman & Saldaña, Ch. 1)",
     "nodes": [
       {
         "id": "collection",
         "label": "Data collection",
-        "summary": "Gathering interviews, observations and documents. Covered in your other module: here the transcripts are already collected.",
+        "summary": "Gathering interviews, observations and documents. Here the data are already collected: you start with the transcripts.",
         "steps": [
-          "0",
-          "1.2"
+          "0"
         ]
       },
       {
         "id": "condensation",
         "label": "Data condensation",
-        "summary": "Selecting, focusing, simplifying and abstracting the data. Coding, jottings and memos are all condensation. It is analysis, not a step before analysis.",
+        "summary": "Picking out what matters and labelling it. Coding is the main way you do this. It is already analysis, not a step before it.",
         "steps": [
+          "1.1",
           "1.2",
-          "2.1",
-          "2.2",
-          "2.4",
-          "2.5",
-          "3.1",
-          "3.2",
-          "3.4"
+          "1.4",
+          "1.5"
         ]
       },
       {
         "id": "display",
         "label": "Data display",
-        "summary": "Organised, compressed assemblies of information that let you see what is happening and draw conclusions: matrices, networks, charts.",
+        "summary": "Putting what you found into a table or diagram so you can see it at a glance, such as a table of students and themes.",
         "steps": [
-          "2.3",
-          "4.1",
-          "4.3"
+          "1.3",
+          "2.2"
         ]
       },
       {
         "id": "conclusions",
-        "label": "Drawing and verifying conclusions",
-        "summary": "Noting regularities, patterns and explanations, held lightly at first, then tested for plausibility and confirmability.",
+        "label": "Drawing and checking conclusions",
+        "summary": "Saying what you think is going on, then checking it against the data before you trust it.",
         "steps": [
-          "2.6",
-          "3.5",
-          "4.2",
-          "4.4",
-          "4.5",
-          "4.6",
-          "5.1"
+          "2.1",
+          "2.3",
+          "2.4"
         ]
       }
     ]

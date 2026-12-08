@@ -2,7 +2,7 @@
 import * as store from './store.js';
 import { getScript, getContent } from './app.js';
 
-export const SCRIPT_IDS = ['A', 'B', 'C', 'D', 'E'];
+export const SCRIPT_IDS = ['1', '2'];
 
 export async function allScripts() {
   return Object.fromEntries(await Promise.all(SCRIPT_IDS.map(async (id) => [id, await getScript(id)])));
@@ -26,12 +26,5 @@ export function patternSupport(s, p, scriptIds = SCRIPT_IDS) {
   const codes = patternCodes(s, p);
   return Object.fromEntries(scriptIds.map((sid) => [sid, segsForCodes(s, codes, sid)]));
 }
-
-export const kindsOfPattern = [
-  { id: 'theme', label: 'Category or theme' },
-  { id: 'cause', label: 'Cause or explanation' },
-  { id: 'relationship', label: 'Relationship among people' },
-  { id: 'construct', label: 'Theoretical construct' },
-];
 
 export const isScriptCoded = (s, sid) => s.segments.some((g) => g.scriptId === sid);

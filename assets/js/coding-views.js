@@ -7,7 +7,7 @@ import * as ops from './ops.js';
 
 const chip = (c, extra = '') => `<span class="chip" style="--c:${c.color}" ${extra}>${esc(c.label)}</span>`;
 
-// ===== 2.2 / 2.5 Coding ====================================================================
+// ===== 1.2 / 1.5 Coding ====================================================================
 
 export async function coding(body, st) {
   const script = await getScript(st.script);
@@ -121,7 +121,7 @@ export async function coding(body, st) {
           <label for="qa" class="small">New code</label>
           <div class="row"><input id="qa" class="input input-sm" placeholder="e.g. AUTOMATED FEEDBACK" autocomplete="off"><button class="btn btn-sm">${icon('plus')} Add</button></div>
         </form>
-        <p class="small muted">To rename, merge or retire codes, use <a href="#/step/2.4">2.4 Revise the codebook</a>.</p>`;
+        <p class="small muted">To rename, merge or retire codes, use <a href="#/step/1.4">1.4 Improve your codes</a>.</p>`;
     }
   }
 
@@ -152,7 +152,7 @@ export async function coding(body, st) {
         const id = ops.applyCode(script.id, sel, cid);
         window.getSelection().removeAllRanges();
         selectSegs([id], 'none');
-        hint(`New code ${label.toUpperCase()} added to your codebook. Give it a definition in 2.4.`, 'ok');
+        hint(`New code ${label.toUpperCase()} added to your codebook. Give it a definition in 1.4.`, 'ok');
       },
       onFlag: () => { const id = ops.flagSelection(script.id, sel); window.getSelection().removeAllRanges(); selectSegs([id], 'none'); },
     });
@@ -210,7 +210,7 @@ export async function coding(body, st) {
   return () => closePicker();
 }
 
-// ===== 2.3 Compare ===========================================================================
+// ===== 1.3 Compare ===========================================================================
 
 export async function compare(body, st) {
   const script = await getScript(st.script);
@@ -260,7 +260,7 @@ export async function compare(body, st) {
     body.innerHTML = `
       <section class="cmp-partner">
         <h2>With your partner</h2>
-        <p class="hint">Sit side by side with both of your Script A codings open. Pick two or three paragraphs where you coded differently and record each one here. Your own codes fill in automatically.</p>
+        <p class="hint">Sit side by side with both of your codings of Transcript 1 open. Pick two or three paragraphs where you coded differently and record each one here. Your own codes fill in automatically.</p>
         <div class="table-scroll">
           <table class="table cmp-rows">
             <thead><tr><th scope="col">Para</th><th scope="col">Your codes</th><th scope="col">Partner’s codes</th><th scope="col">Agreement</th><th scope="col">Why the difference?</th><th scope="col">What you’ll change in 2.4</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
@@ -278,7 +278,7 @@ export async function compare(body, st) {
         <div class="cmp-sample-head">
           <div>
             <h2>Against a sample coding</h2>
-            <p class="hint">See your coding of Script A next to one possible coding made by your tutor. Useful if you have no partner, or to widen the conversation.</p>
+            <p class="hint">See your coding of Transcript 1 next to one possible coding made by your tutor. Useful if you have no partner, or to widen the conversation.</p>
           </div>
           <button class="btn${c.sampleOn ? ' is-on' : ''}" data-sample aria-pressed="${!!c.sampleOn}">${c.sampleOn ? 'Hide the sample' : 'Show the sample'}</button>
         </div>
@@ -287,7 +287,7 @@ export async function compare(body, st) {
 
       <section class="cmp-notes">
         <h2><label for="cmpnotes">What did you decide overall?</label></h2>
-        <p class="hint">Was most disagreement about reading the data, or about codes that need sharper definitions? What will you change in 2.4?</p>
+        <p class="hint">Was most disagreement about reading the data, or about codes that need sharper definitions? What will you change in 1.4?</p>
         <textarea id="cmpnotes" class="input" rows="5">${esc(c.notes || '')}</textarea>
       </section>`;
     $$('textarea', body).forEach(autosizeLocal);
@@ -296,7 +296,7 @@ export async function compare(body, st) {
 
   async function drawSample() {
     const host = $('.cmp-sample-body', body);
-    const data = await getJSON('content/samples/partner-A.json');
+    const data = await getJSON('content/samples/partner-1.json');
     const s = store.getState();
     const pState = { codebook: { codes: data.codebook.codes } };
     const resolveP = (id) => store.resolveCode(id, pState);
