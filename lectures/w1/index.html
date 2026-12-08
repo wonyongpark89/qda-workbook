@@ -298,6 +298,72 @@ table.tb td i{font-style:normal;color:var(--ink)}
 .sem p{font-size:18.5px;line-height:1.42;color:var(--ink2)}
 .note{background:var(--tint);border-radius:4px;padding:16px 22px;font-size:20px;line-height:1.45;color:var(--accent-d)}
 .note b{font-weight:650}
+/* ---------- W2 additions ---------- */
+.tm5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tm5>div{background:var(--tint);border-radius:4px;padding:20px 20px 22px}
+.tm5 .sc{font:500 44px/1 var(--serif);color:var(--accent)}
+.tm5 .nm{font:600 25px/1.2 var(--serif);color:var(--ink);margin-top:10px}
+.tm5 .ds{font-size:16.5px;line-height:1.35;color:var(--ink2);margin-top:4px}
+.tm5 .st2{display:inline-block;margin-top:14px;font:650 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);padding:6px 9px;border-radius:3px}
+.tm5 .hold{background:var(--rust-t)} .tm5 .hold .sc{color:var(--rust)} .tm5 .hold .st2{background:var(--rust)}
+.cl3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl3>div{background:var(--panel);border-radius:4px;padding:18px 18px 20px;display:flex;flex-direction:column}
+.cl3 .cc{flex:1}
+.cl3 .arr{text-align:center;font:400 28px/1 var(--serif);color:#9AA0B4;margin:4px 0 8px}
+.cl3 .pc{font:700 18px/1.2 var(--sans);letter-spacing:.05em;color:#fff;background:var(--rust);border-radius:3px;padding:11px 12px;text-align:center}
+.cl3 .pc.b{background:var(--accent)} .cl3 .pc.g{background:var(--gold)}
+.tgrid{display:flex;flex-wrap:wrap;gap:10px;width:520px;justify-content:center}
+.tgrid span{font:600 17px/1 var(--sans);color:var(--accent-d);background:#fff;border-radius:3px;padding:11px 14px;box-shadow:0 4px 12px rgba(37,47,92,.10)}
+.tgrid .r{color:var(--rust-d)} .tgrid .g{color:#6B500E} .tgrid .s{color:var(--slate)}
+.tac4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.tac4>div{background:var(--tint);border-radius:4px;padding:22px 22px 24px}
+.tac4>div.r{background:var(--rust-t)} .tac4>div.g{background:var(--gold-t)} .tac4>div.s{background:var(--slate-t)}
+.tac4 .tg{font:600 23px/1.2 var(--serif);color:var(--accent-d);margin-bottom:14px;min-height:56px}
+.tac4 .r .tg{color:var(--rust-d)} .tac4 .g .tg{color:#6B500E} .tac4 .s .tg{color:var(--slate)}
+.tac4 ol{margin:0;padding-left:30px}
+.tac4 li{font-size:19.5px;line-height:1.35;color:var(--ink);margin-bottom:9px;padding-left:2px}
+.tac4 li::marker{font:600 19px var(--serif);color:var(--ink2)}
+.tt3{display:grid;gap:22px}
+.tt3>div{display:grid;grid-template-columns:58px 1fr;align-items:baseline}
+.tt3 .num{font-size:36px}
+.tt3 p{font-size:22px;line-height:1.42;color:var(--ink2)}
+.tt3 p b{color:var(--ink);font-weight:650}
+.tt3 p i{color:var(--accent-d)}
+.chain{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.chain span{font:650 19px/1.2 var(--sans);color:#fff;background:var(--accent);border-radius:3px;padding:11px 14px}
+.chain span.r{background:var(--rust)}
+.chain i{font-style:normal;color:#9AA0B4;font-size:22px;line-height:1;padding-left:18px;transform:rotate(90deg);display:inline-block}
+.map5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.map5>div{background:var(--panel);border-radius:4px;padding:18px 16px 14px}
+.map5 .chip{white-space:nowrap;font-size:14px;padding:7px 8px}
+.map5 .sh{font:600 22px/1.2 var(--serif);color:var(--accent-d);margin-bottom:12px}
+table.tb.mx td{font-size:17.5px}
+table.tb.mx td b{font:700 18px var(--sans);color:var(--accent);margin-right:4px}
+table.tb.mx tr.grp td{font:700 13.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--rust);padding:12px 12px 6px;border-bottom:0}
+table.tb.std5 td{font-size:18.5px}
+table.tb.ev td{font-size:19px}
+/* ---------- seminar run sheet ---------- */
+.rs{padding:56px 96px 64px}
+.rs .st{font:500 50px/1.1 var(--serif);margin:36px 0 26px;color:#F3F2F7}
+.rs .st small{font:500 22px/1 var(--sans);color:var(--on-dark2);margin-left:14px;letter-spacing:.02em}
+.rs .rsg{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;flex:1;min-height:0;align-items:start}
+.rs ul.b li{font-size:22px;color:#E9EBF2;margin-bottom:16px}
+.rs ul.b li::before{background:var(--pink-l)}
+.rs ul.b b{color:#fff}
+.rs .dbf{background:rgba(255,255,255,.08);border-radius:6px;padding:22px 26px 24px}
+.rs .dbf .lb{font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pink-l);margin-bottom:14px}
+.rs .dbf p{font:400 21px/1.42 var(--serif);color:#F3F2F7}
+.rs .dbf p+p{margin-top:12px}
+table.tb.plan td{font-size:19px;padding:9px 12px}
+table.tb.plan td.ck{font:600 19px var(--serif);color:var(--accent);white-space:nowrap}
+table.tb.plan td.id{font:700 16px/1.4 var(--sans);color:var(--rust)}
+table.tb.plan td.mn{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tb.plan th.mn{text-align:right}
+table.tb.plan td:first-child{font-weight:600}
+.rsl{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:460px}
+.rsl li{display:grid;grid-template-columns:70px 1fr 56px;align-items:center;background:#fff;border-radius:4px;padding:12px 16px;box-shadow:0 4px 12px rgba(37,47,92,.08);font:600 18px/1.2 var(--sans);color:var(--ink)}
+.rsl li b{font:700 16px var(--sans);color:var(--rust)}
+.rsl li span:last-child{text-align:right;font:500 17px var(--serif);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -907,24 +973,8 @@ table.tb td i{font-style:normal;color:var(--ink)}
   <aside class="notes">Points 1 to 4 are from Miles et al.'s memoing advice; they also say not to standardise memo formats too much and that memos give "little conceptual epiphanies". On visual data: interpreting a still image is described as more holistic than systematic, so analytic memoing about impressions suits it better than breaking down colour and composition. Moving images and long digital streams may need content-analytic counts and categories. Images don't speak for themselves: the researcher interprets them. The workbook's memo panel asks for a type and a title to make point 3 easy.</aside>
 </div></section>
 
-<!-- 33 Seminar -->
-<section class="frame"><div data-n="33" class="slide">
-  <h1 class="t">In the seminar: code, compare, revise, memo</h1>
-  <p class="ctx">Open the <b>workbook</b> and sign in with the class code and your name. Your codes and memos carry over to next week.</p>
-  <div class="vc" style="--vc-gap:22px">
-  <div class="sem">
-    <div data-s="1"><p class="mn">25<span>min</span></p><h2>Code Script A</h2><p>Helen’s interview, on your own, with the nine-code starter list. Add codes where it doesn’t fit.</p></div>
-    <div data-s="2"><p class="mn">25<span>min</span></p><h2>Build a codebook</h2><p>In pairs, compare, merge and revise codes, and write a definition for each.</p></div>
-    <div data-s="3"><p class="mn">25<span>min</span></p><h2>Code Script B</h2><p>Marcus’s interview, with the shared codebook. Jot where codes don’t fit.</p></div>
-    <div data-s="4"><p class="mn">15<span>min</span></p><h2>Memo and debrief</h2><p>A five-minute analytic memo, then a group discussion.</p></div>
-  </div>
-  </div>
-  <p class="src">EDUC6530 seminar workbook, Week 1: wonyongpark89.github.io/qda-workbook</p>
-  <aside class="notes">Remind students that the first-cycle methods are a menu: they can use In Vivo, Process, Emotion or Values codes alongside the starter list. Ask pairs to record which codes they revised and why; that becomes evidence for dependability next week.</aside>
-</div></section>
-
 <!-- 34 Key takeaways -->
-<section class="frame"><div data-n="34" class="slide">
+<section class="frame"><div data-n="33" class="slide">
   <h1 class="t">Key takeaways</h1>
   <div class="vc" style="--vc-mb:28px">
   <ol class="kt">
@@ -938,34 +988,68 @@ table.tb td i{font-style:normal;color:var(--ink)}
   <aside class="notes">Five points to carry into the seminar.</aside>
 </div></section>
 
-<!-- 35 Before next week -->
+<section class="frame"><div data-n="34" class="slide part">
+  <div class="side">
+    <p class="pn" style="font-size:40px;letter-spacing:.04em;margin-bottom:22px">SEMINAR</p>
+    <h1>From data to codes</h1>
+    <p>Six workbook steps on your own and in pairs. Your quick check and jottings on Script A are the starting point.</p>
+  </div>
+  <div class="pic"><ol class="rsl"><li><b>1.1–1.2</b><span>Opening</span><span>5</span></li><li><b>2.1</b><span>Meet the codebook</span><span>10</span></li><li><b>2.2</b><span>Code Script A</span><span>30</span></li><li><b>2.3</b><span>Compare with a partner</span><span>15</span></li><li><b>2.4</b><span>Revise the codebook</span><span>15</span></li><li><b>2.5</b><span>Start Script B</span><span>10</span></li><li><b></b><span>Wrap-up</span><span>5</span></li></ol></div>
+  <aside class="notes">Run sheet for the Week 1 seminar. Students sign in with the class code and their name and must use the same browser next week, because work is saved in the browser.</aside>
+</div></section>
 <section class="frame"><div data-n="35" class="slide">
+  <h1 class="t">Seminar plan: 90 minutes</h1>
+  <p class="ctx">Steps 1.1 and 1.2 were done before the session. Steps 2.5 and 2.6 continue at home.</p>
+  <div class="vc" style="--vc-gap:0px">
+  <table class="tb plan"><thead><tr><th>Clock</th><th>Step</th><th>Task</th><th>Grouping</th><th class="mn">Min</th></tr></thead><tbody><tr><td class="ck">0:00</td><td class="id">1.1–1.2</td><td>Opening: a few quick-check answers and jottings on Script A</td><td>Whole class</td><td class="mn">5</td></tr><tr><td class="ck">0:05</td><td class="id">2.1</td><td>Meet the codebook: nine starter codes, their kinds and definitions</td><td>Alone</td><td class="mn">10</td></tr><tr><td class="ck">0:15</td><td class="id">2.2</td><td>Code Script A (Helen)</td><td>Alone</td><td class="mn">30</td></tr><tr><td class="ck">0:45</td><td class="id">2.3</td><td>Compare with a partner: two or three paragraphs coded differently</td><td>Pairs</td><td class="mn">15</td></tr><tr><td class="ck">1:00</td><td class="id">2.4</td><td>Revise the codebook: define, merge, split, retire, with reasons</td><td>Alone or pairs</td><td class="mn">15</td></tr><tr><td class="ck">1:15</td><td class="id">2.5</td><td>Start coding Script B (Marcus); flag what doesn’t fit</td><td>Alone</td><td class="mn">10</td></tr><tr><td class="ck">1:25</td><td class="id"></td><td>Wrap-up and what to do before next week</td><td>Whole class</td><td class="mn">5</td></tr></tbody></table>
+  </div>
+  <p class="src">Workbook Parts 1 and 2, steps 1.1–2.6.</p>
+  <aside class="notes">Pair students for 2.3 at the start of 2.2 so that partners sit together. Anyone without a partner uses the sample coding built into step 2.3. The codebook change log started in 2.1 becomes the audit trail next week.</aside>
+</div></section>
+<section class="frame"><div data-n="36" class="slide dark act rs">
+  <div class="ahead"><span class="an">Steps 1.1–2.1</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Whole class, then alone</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15 minutes</span><span class="timer" data-sec="900"><span class="tv" aria-live="off">15:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Opening and the codebook</p>
+  <div class="rsg"><ul class="b"><li>Share a few <b>quick-check answers</b> (1.1) and one <b>jotting</b> from Script A (1.2).</li><li data-s="2"><b>2.1</b> Read the nine starter codes and their definitions. Notice the kinds: <b>descriptive, process, emotion, in vivo</b>.</li><li data-s="3">Add a code now only if you are sure; otherwise wait for the data.</li></ul><div class="dbf" data-s="3"><p class="lb">Debrief prompts</p><p>Which jotting would you turn into a code?</p><p>Which starter code looks too broad already?</p></div></div>
+  <aside class="notes">Five minutes on the opening, then ten on 2.1. The starter codebook is deliberately imperfect: some codes overlap, one is too broad, and some things in the data have no code yet. Let students find this for themselves rather than pointing it out.</aside>
+</div></section>
+<section class="frame"><div data-n="37" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 2.2</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alone</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>30 minutes</span><span class="timer" data-sec="1800"><span class="tv" aria-live="off">30:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Code Script A</p>
+  <div class="rsg"><ul class="b"><li>Select a stretch of <b>Helen’s</b> words and apply one or more codes.</li><li data-s="2">If nothing fits, <b>create a new code</b> and define it.</li><li data-s="3">Decide your <b>chunk size</b> and keep it consistent.</li><li data-s="4">Try at least one <b>In Vivo</b> or <b>Process</b> code from the lecture menu.</li></ul><div class="dbf" data-s="4"><p class="lb">Debrief prompts</p><p>What chunk size did you settle on, and why?</p><p>Where did you want a code that did not exist?</p></div></div>
+  <aside class="notes">Circulate. Common problems: highlighting single words, coding every line, or using only the starter codes. Point students back to the lecture slides on levels of detail and the menu of methods. At 0:40 tell pairs to get ready for 2.3.</aside>
+</div></section>
+<section class="frame"><div data-n="38" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 2.3</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Pairs</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15 minutes</span><span class="timer" data-sec="900"><span class="tv" aria-live="off">15:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Compare with a partner</p>
+  <div class="rsg"><ul class="b"><li>Put both Script A codings <b>side by side</b>.</li><li data-s="2">Find two or three paragraphs you coded differently and record them in the table.</li><li data-s="3">For each: is it a <b>different reading</b> of the data, or a code that needs a <b>sharper definition</b>?</li><li data-s="4">No partner? Use the <b>sample coding</b> instead.</li></ul><div class="dbf" data-s="4"><p class="lb">Debrief prompts</p><p>Show one disagreement. Which was it: reading or definition?</p><p>Did you agree on chunk size?</p></div></div>
+  <aside class="notes">This step links to the lecture slide on definitions: disagreements show where a definition needs work. Ask one or two pairs to share a disagreement with the class.</aside>
+</div></section>
+<section class="frame"><div data-n="39" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 2.4</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alone or pairs</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15 minutes</span><span class="timer" data-sec="900"><span class="tv" aria-live="off">15:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Revise the codebook</p>
+  <div class="rsg"><ul class="b"><li>Write a fuller <b>definition</b> for each code you used: what it covers, when to use it, when not to, and an example.</li><li data-s="2"><b>Merge</b> overlapping codes, <b>split</b> codes doing two jobs, <b>retire</b> unused ones.</li><li data-s="3">Give a <b>reason</b> for every change. It goes in your audit trail.</li></ul><div class="dbf" data-s="3"><p class="lb">Debrief prompts</p><p>Which change are you least sure about?</p><p>Which code now has a clear “do not use when”?</p></div></div>
+  <aside class="notes">Use the codebook entry slide from the lecture as the model. Encourage students to keep a shared codebook with their partner where possible, but each records it in their own workbook.</aside>
+</div></section>
+<section class="frame"><div data-n="40" class="slide dark act rs">
+  <div class="ahead"><span class="an">Step 2.5 and wrap-up</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Alone, then whole class</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15 minutes</span><span class="timer" data-sec="900"><span class="tv" aria-live="off">15:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
+  <p class="st">Start Script B</p>
+  <div class="rsg"><ul class="b"><li>Code <b>Marcus’s</b> interview with your revised codebook.</li><li data-s="2">When a passage matters but fits no code, <b>flag it as “doesn’t fit”</b> rather than forcing a code.</li><li data-s="3">Finish at home, then write <b>Memo 1</b> (2.6).</li></ul><div class="dbf" data-s="3"><p class="lb">Debrief prompts</p><p>What did you flag as “doesn’t fit” so far?</p><p>What surprised you about how Marcus talks compared with Helen?</p></div></div>
+  <aside class="notes">Ten minutes coding, five for the wrap-up. Flags are where interesting analysis often starts and will feed pattern codes next week. Then show the next slide with the between-session tasks.</aside>
+</div></section>
+<section class="frame"><div data-n="41" class="slide">
   <h1 class="t">Before next week</h1>
   <div class="row" style="gap:44px;flex:1;min-height:0;align-items:center;margin-bottom:30px">
-    <div class="pnl t" style="flex:1.2" data-s="1">
-      <p class="colh">In the workbook</p>
-      <ul class="b sp">
-        <li>Code <b>Scripts C and D</b> (Aisha and Peter) with your codebook; Script E (Sofia) is optional</li>
-        <li>Write <b>one analytic memo</b> per script</li>
-        <li>Draft <b>two or three pattern codes</b>: groups of codes that seem to belong together</li>
-      </ul>
-    </div>
-    <div class="pnl" style="flex:1" data-s="2">
-      <p class="colh">Reading</p>
-      <ul class="b sp" style="color:var(--ink2)">
-        <li>Miles, Huberman &amp; Saldaña (2014), ch. 4: <b>pattern codes</b>, assertions and propositions, within- and cross-case analysis</li>
-        <li>Ch. 11: tactics for <b>generating and testing</b> meaning</li>
-      </ul>
-    </div>
+    <div class="pnl t" style="flex:1.2" data-s="1"><p class="colh">In the workbook</p><ul class="b sp"><li><b>2.5</b> Finish Script B and <b>2.6</b> write Memo 1 (200–400 words)</li><li><b>3.1–3.2</b> Code Scripts C (Aisha) and D (Peter); <b>3.3</b> write Memo 2</li><li><b>3.4–3.5</b> Cluster codes into categories and draft <b>two or three pattern codes</b></li></ul></div>
+    <div class="pnl" style="flex:1" data-s="2"><p class="colh">Reading</p><ul class="b sp" style="color:var(--ink2)"><li>Miles, Huberman &amp; Saldaña (2014), ch. 4: <b>pattern codes</b>, assertions and propositions, within- and cross-case analysis</li><li>Ch. 11: tactics for <b>generating and testing</b> meaning</li></ul></div>
   </div>
-  <p class="src">Next week: from patterns to conclusions.</p>
-  <aside class="notes">Pattern codes are next week's starting point. Students do not need to be confident about them; a rough memo grouping codes is enough. Skim chapter 11 for the list of tactics rather than reading every section.</aside>
+  <p class="src">Workbook steps 2.5–3.5, about 2.5 hours in total. Next week: from patterns to conclusions.</p>
+  <aside class="notes">Pattern codes are next week's starting point. Students do not need to be confident about them; a rough grouping is enough. Script E (Sofia) is held back for testing in Session 2, so students should not code it yet. Skim chapter 11 for the list of tactics rather than reading every section.</aside>
 </div></section>
 
 </main>
 <div class="nav" role="group" aria-label="Slide controls">
   <button type="button" id="nprev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <span class="sp" id="npos" aria-live="polite">1 / 35</span>
+  <span class="sp" id="npos" aria-live="polite">1 / 41</span>
   <button type="button" id="ngrid" aria-label="Slide overview"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
   <button type="button" id="nnext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
