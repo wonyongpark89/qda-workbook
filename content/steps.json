@@ -139,7 +139,7 @@
           "id": "2.4",
           "title": "Check your claim",
           "phase": "in2",
-          "minutes": 20,
+          "minutes": 25,
           "kind": "testing",
           "reading": "Ch. 11: Tactics for Testing or Confirming Findings",
           "instructions": [
