@@ -3,6 +3,7 @@ import { esc, $, $$, fmtTime } from './util.js';
 import { icon } from './icons.js';
 import { getContent, getScript } from './app.js';
 import * as ops from './ops.js';
+import { allScripts } from './analysis.js';
 import { autosize } from './views.js';
 
 const KIND_NOTES = {
@@ -110,7 +111,7 @@ export function codebookView(body) {
 // ===== 2.4 Revise the codebook ==================================================================
 
 export async function reviseView(body) {
-  const scripts = Object.fromEntries(await Promise.all(['A', 'B'].map(async (id) => [id, await getScript(id)])));
+  const scripts = await allScripts();
   let open = null;
 
   function draw() {

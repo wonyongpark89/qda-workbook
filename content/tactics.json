@@ -1,0 +1,39 @@
+{
+  "generating": [
+    { "id": "g1", "title": "Noting patterns, themes", "desc": "Look for things that recur across cases, or that hang together within one case." },
+    { "id": "g2", "title": "Seeing plausibility", "desc": "Notice when a conclusion simply feels right, then ask what that feeling rests on before trusting it." },
+    { "id": "g3", "title": "Clustering", "desc": "Group things (codes, people, events) that share characteristics, and name the groups." },
+    { "id": "g4", "title": "Making metaphors", "desc": "Find a figure of speech that captures what is going on, and check what it explains and what it hides." },
+    { "id": "g5", "title": "Counting", "desc": "Count how often something happens, to see what is there and to keep yourself honest about it." },
+    { "id": "g6", "title": "Making contrasts and comparisons", "desc": "Set cases or groups side by side and ask what makes the difference." },
+    { "id": "g7", "title": "Partitioning variables", "desc": "Split a code or category that turns out to be doing more than one job." },
+    { "id": "g8", "title": "Subsuming particulars into the general", "desc": "Ask what more general idea a specific instance is a case of." },
+    { "id": "g9", "title": "Factoring", "desc": "Look for a small number of underlying factors that account for many observed items." },
+    { "id": "g10", "title": "Noting relations between variables", "desc": "See whether two things tend to go together, and in which direction." },
+    { "id": "g11", "title": "Finding intervening variables", "desc": "When two things seem connected, look for a third thing in between that links them." },
+    { "id": "g12", "title": "Building a logical chain of evidence", "desc": "Link observations step by step into an argument that someone else could follow." },
+    { "id": "g13", "title": "Making conceptual or theoretical coherence", "desc": "Connect your findings to concepts and theories beyond this study." }
+  ],
+  "testing": [
+    { "id": "t1", "title": "Checking for representativeness", "desc": "Are you generalising from the most vivid or most available cases?" },
+    { "id": "t2", "title": "Checking for researcher effects", "desc": "How might the interviewer, or you as the analyst, have shaped what was said or seen?" },
+    { "id": "t3", "title": "Triangulating", "desc": "Does the finding hold across different sources, methods or people?" },
+    { "id": "t4", "title": "Weighting the evidence", "desc": "Some data are stronger than others: first-hand, repeated, volunteered rather than prompted." },
+    { "id": "t5", "title": "Checking the meaning of outliers", "desc": "What does the case that does not fit tell you about the rule?" },
+    { "id": "t6", "title": "Using extreme cases", "desc": "Test the finding where it should be strongest or weakest." },
+    { "id": "t7", "title": "Following up surprises", "desc": "Treat a surprise as a clue: what assumption did it break?" },
+    { "id": "t8", "title": "Looking for negative evidence", "desc": "Actively search for data that would contradict your claim." },
+    { "id": "t9", "title": "Making if-then tests", "desc": "If your claim is true, what else should you expect to find? Is it there?" },
+    { "id": "t10", "title": "Ruling out spurious relations", "desc": "Could a third factor explain why two things appear linked?" },
+    { "id": "t11", "title": "Replicating a finding", "desc": "Does it hold in a new case you did not use to build it?" },
+    { "id": "t12", "title": "Checking out rival explanations", "desc": "What else could account for the pattern? Which explanation fits better?" },
+    { "id": "t13", "title": "Getting feedback from participants", "desc": "Would the teachers recognise your account? What might they correct?" }
+  ],
+  "quality": [
+    { "id": "q1", "title": "Objectivity / confirmability", "question": "Could someone else follow your route from data to conclusions? Have you been explicit about your own assumptions?" },
+    { "id": "q2", "title": "Reliability / dependability / auditability", "question": "Were your methods consistent across the five scripts? Is there a clear record of how your codes changed and why?" },
+    { "id": "q3", "title": "Internal validity / credibility / authenticity", "question": "Do your conclusions make sense, and would the teachers find them credible? Have you looked for negative evidence and rival explanations?" },
+    { "id": "q4", "title": "External validity / transferability / fittingness", "question": "Have you described the cases well enough for a reader to judge where else your conclusions might apply?" },
+    { "id": "q5", "title": "Utilisation / application / action orientation", "question": "Could your conclusions be useful to teachers, leaders or policy makers? What could they do with them?" }
+  ]
+}

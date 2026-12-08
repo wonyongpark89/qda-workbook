@@ -5,9 +5,14 @@ import { getContent, getScript, notice } from './app.js';
 import { coding, compare } from './coding-views.js';
 import { codebookView, reviseView } from './codebook-views.js';
 import { renderTranscript } from './transcript.js';
+import { partViews } from './part-views.js';
+import { portfolioHTML } from './portfolio.js';
+import { allScripts } from './analysis.js';
+import { tutorView } from './tutor.js';
 
 const phaseLabel = (p) => getContent().steps.phases[p] || p;
 const isDone = (id) => !!store.getState().progress[id]?.done;
+export const isLocked = (partId) => !!store.getLocks()[partId];
 
 // ===== Join ==========================================================================
 
@@ -29,25 +34,44 @@ function join(root) {
           <label for="nm">Your name</label>
           <input id="nm" class="input" name="nm" autocomplete="name" required placeholder="As your tutor knows you">
         </div>
+        ${store.REMOTE ? `<div class="field">
+          <label for="pin">PIN</label>
+          <input id="pin" class="input" name="pin" type="password" inputmode="numeric" autocomplete="current-password" minlength="4" maxlength="12" required placeholder="At least 4 digits">
+          <p class="hint" style="margin:0">First time? Choose a PIN now and remember it. You’ll need it to open your workbook on any computer.</p>
+        </div>` : ''}
         <p class="form-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-lg" type="submit">Open my workbook ${icon('arrowRight')}</button>
-        <p class="join-note">Your work is saved in this browser on this device. Use the same computer and browser each time, and enter the same class code and name to carry on. To keep a copy, use <strong>Print</strong> to save a PDF.</p>
+        <p class="join-note">${store.REMOTE
+          ? 'Your work is saved to the course server as you go, so you can carry on from any computer with the same class code, name and PIN. Your tutor can see your work.'
+          : 'Your work is saved in this browser on this device. Use the same computer and browser each time, and enter the same class code and name to carry on. To keep a copy, use <strong>Print</strong> to save a PDF.'}</p>
       </form>
-    </section>`;
+    </section>
+    <p class="tutor-link"><a href="#/tutor">Tutor view</a></p>`;
   const form = $('form', root);
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const cc = form.cc.value.trim(), nm = form.nm.value.trim();
+    const cc = form.cc.value.trim(), nm = form.nm.value.trim(), pin = form.pin?.value.trim() || '';
     const err = $('.form-error', root);
-    if (!cc || !nm) {
-      err.textContent = !cc ? 'Enter the class code your tutor gave you.' : 'Enter your name so your tutor can find your work.';
-      err.hidden = false;
-      (!cc ? form.cc : form.nm).focus();
-      return;
-    }
-    const { resumed } = store.signIn(cc, nm, getContent().codebook.codes);
-    location.hash = '#/';
-    if (resumed) notice(`Welcome back, ${esc(nm)}. Your saved work has been opened.`);
+    const fail = (msg, el) => { err.textContent = msg; err.hidden = false; el?.focus(); };
+    if (!cc) return fail('Enter the class code your tutor gave you.', form.cc);
+    if (!nm) return fail('Enter your name so your tutor can find your work.', form.nm);
+    if (store.REMOTE && pin.length < 4) return fail('Enter a PIN of at least 4 digits.', form.pin);
+    const btn = $('button[type=submit]', form);
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    err.hidden = true;
+    try {
+      const { resumed } = await store.signIn(cc, nm, pin, getContent().codebook.codes);
+      location.hash = '#/';
+      if (resumed) notice(`Welcome back, ${esc(nm)}. Your saved work has been opened.`);
+    } catch (ex) {
+      const msgs = {
+        bad_pin: 'That PIN doesn’t match the one set for this name. Check your name is spelled the same as before, or ask your tutor to reset your PIN.',
+        no_class: 'That class code isn’t recognised. Check it with your tutor.',
+        pin_required: 'Enter a PIN of at least 4 digits.',
+        network: 'The course server can’t be reached. Check your internet connection and try again.',
+      };
+      fail(msgs[ex.code] || 'Something went wrong. Try again.', ex.code === 'bad_pin' ? form.pin : ex.code === 'no_class' ? form.cc : null);
+    } finally { btn.disabled = false; btn.removeAttribute('aria-busy'); }
   });
   form.cc.focus();
 }
@@ -55,9 +79,13 @@ function join(root) {
 // ===== Dashboard ======================================================================
 
 function dashboard(root) {
+  if (store.REMOTE && !root.dataset.refreshed) {
+    const before = JSON.stringify(store.getLocks());
+    store.refreshLocks().then((l) => { if (JSON.stringify(l) !== before && location.hash.replace(/^#\/?/, '') === '') { root.dataset.refreshed = '1'; dashboard(root); } });
+  }
   const s = store.getState();
   const { steps } = getContent();
-  const all = getContent().allSteps;
+  const all = getContent().allSteps.filter((x) => !isLocked(x.part.id));
   const done = all.filter((st) => isDone(st.id)).length;
   const next = all.find((st) => !isDone(st.id));
   const resumeId = s.lastStep && all.some((x) => x.id === s.lastStep) ? s.lastStep : next?.id;
@@ -87,13 +115,13 @@ function dashboard(root) {
       <div class="dash-grid">
         <div class="parts">
           ${steps.parts.map((p) => `
-            <section class="part${p.locked ? ' is-locked' : ''}">
+            <section class="part${isLocked(p.id) ? ' is-locked' : ''}">
               <div class="part-head">
                 <h2><span class="part-num">Part ${p.id}</span> ${esc(p.title)}</h2>
                 <p>${esc(p.summary)}</p>
               </div>
-              ${p.locked
-                ? `<p class="part-locked">${icon('lock')} Opens before Session 2</p>`
+              ${isLocked(p.id)
+                ? `<p class="part-locked">${icon('lock')} Your tutor will open this part when it’s time</p>`
                 : `<ol class="step-list">${p.steps.map(stepRow).join('')}</ol>`}
             </section>`).join('')}
         </div>
@@ -101,8 +129,11 @@ function dashboard(root) {
         <aside class="dash-side">
           <section class="side-block">
             <h2>Your work</h2>
-            <p>Saved automatically in this browser, last at ${fmtTime(s.updatedAt)}. Nothing is sent anywhere yet.</p>
-            <p>Your work stays on this computer, so come back to the same computer and browser. Clearing browser data or using a private window will lose it.</p>
+            ${store.REMOTE
+              ? `<p>Saved to the course server as you work, and kept in this browser too, so nothing is lost if the connection drops.</p>
+                 <p>Open it on any computer with your class code, name and PIN. Your tutor can see your workbook and may show parts of it in class, without your name if you prefer.</p>`
+              : `<p>Saved automatically in this browser, last at ${fmtTime(s.updatedAt)}. Nothing is sent anywhere.</p>
+                 <p>Your work stays on this computer, so come back to the same computer and browser. Clearing browser data or using a private window will lose it.</p>`}
             <p>To keep a copy or hand it in, print it or save it as a PDF.</p>
             <div class="btn-col">
               <a class="btn" href="#/print">${icon('printer')} Print or save as PDF</a>
@@ -167,10 +198,11 @@ function stepShell(root, st, bodyHTML) {
 function step(root, id) {
   const st = getContent().allSteps.find((x) => x.id === id);
   if (!st) { root.innerHTML = `<div class="empty"><h1>That step doesn’t exist</h1><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
+  if (isLocked(st.part.id)) { root.innerHTML = `<div class="empty"><h1>Part ${st.part.id} isn’t open yet</h1><p>Your tutor will open it when it’s time.</p><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
   store.update((s) => { s.lastStep = id; }, { silent: true });
   root.classList.add(`kind-${st.kind}`);
   const body = stepShell(root, st, '<div class="loading" aria-busy="true"><span></span><span></span><span></span></div>');
-  const kinds = { brief, quickcheck, jottings, codebook: codebookView, coding, compare, revise: reviseView, memo };
+  const kinds = { brief, quickcheck, jottings, codebook: codebookView, coding, compare, revise: reviseView, memo, ...partViews };
   return kinds[st.kind](body, st);
 }
 
@@ -343,7 +375,7 @@ export function autosize(el) {
 // ===== 2.6 Memo =========================================================================
 
 async function memo(body, st) {
-  const scripts = Object.fromEntries(await Promise.all(['A', 'B'].map(async (id) => [id, await getScript(id)])));
+  const scripts = await allScripts();
   const s0 = store.getState();
   if (!s0.memos[st.memoId]) store.update((s) => { s.memos[st.memoId] = { body: '', linkedSegmentIds: [], at: store.now() }; }, { silent: true });
 
@@ -423,73 +455,14 @@ async function memo(body, st) {
 
 async function print(root) {
   root.classList.add('view-print');
-  const s = store.getState();
-  const { quickcheck: qc, study } = getContent();
-  const scripts = Object.fromEntries(await Promise.all(['A', 'B'].map(async (id) => [id, await getScript(id)])));
-  const code = (id) => store.resolveCode(id);
-  const segsFor = (sid) => s.segments.filter((g) => g.scriptId === sid).sort((a, b) => a.turn - b.turn || a.start - b.start);
-  const memo1 = s.memos['memo-1'];
-  const codesUsed = (cid) => s.segments.filter((g) => g.codeIds.some((id) => code(id)?.id === cid)).length;
-
+  const scripts = await allScripts();
   root.innerHTML = `
     <div class="print-bar no-print">
       <a class="btn btn-quiet" href="#/">${icon('arrowLeft')} Dashboard</a>
-      <button class="btn btn-primary" onclick="window.print()">${icon('printer')} Print or save as PDF</button>
+      <button class="btn btn-primary" data-print>${icon('printer')} Print or save as PDF</button>
     </div>
-    <article class="portfolio">
-      <header class="pf-head">
-        <h1>Coding Workbook</h1>
-        <p>${esc(s.identity.name)} · Class ${esc(s.identity.classCode)} · Printed ${fmtTime(new Date().toISOString())}</p>
-        <p class="muted">${esc(study.title)}. RQ: ${esc(study.researchQuestion)}</p>
-      </header>
-
-      <section><h2>1.1 Quick check</h2>
-        ${qc.questions.map((q, i) => {
-          const a = s.answers[q.id]?.value;
-          const txt = q.type === 'choice' ? (a != null ? q.options[a] : '') : a;
-          return `<div class="pf-q"><h3>${i + 1}. ${esc(q.prompt)}</h3><p>${txt ? esc(txt) : '<span class="muted">No answer</span>'}</p></div>`;
-        }).join('')}
-      </section>
-
-      <section><h2>1.2 Jottings on Script A</h2>
-        ${s.jottings.filter((j) => j.text.trim()).length
-          ? `<table class="table"><thead><tr><th>Para</th><th>Jotting</th></tr></thead><tbody>${s.jottings.filter((j) => j.text.trim()).sort((a, b) => a.turn - b.turn).map((j) => `<tr><td>${j.turn + 1}</td><td>${esc(j.text)}</td></tr>`).join('')}</tbody></table>`
-          : '<p class="muted">No jottings.</p>'}
-      </section>
-
-      <section><h2>Codebook</h2>
-        <table class="table pf-codebook"><thead><tr><th>Code</th><th>Definition</th><th>Use when</th><th>Don’t use when</th><th>Uses</th></tr></thead>
-        <tbody>${store.activeCodes(s).map((c) => `<tr><td><span class="chip chip-sm" style="--c:${c.color}">${esc(c.label)}</span><div class="small muted">${esc(c.type || '')}${c.origin === 'student' ? ' · added by me' : ''}</div></td><td>${esc(c.definition || '')}</td><td>${esc(c.whenUse || '')}</td><td>${esc(c.whenNot || '')}</td><td>${codesUsed(c.id)}</td></tr>`).join('')}</tbody></table>
-      </section>
-
-      ${['A', 'B'].map((sid) => `
-        <section><h2>Coded segments: ${esc(scripts[sid].title)}</h2>
-          ${segsFor(sid).length ? `<table class="table"><thead><tr><th>Para</th><th>Segment</th><th>Codes</th></tr></thead><tbody>
-            ${segsFor(sid).map((g) => `<tr><td>${g.turn + 1}</td><td>“${esc(g.text)}”</td><td>${g.codeIds.map(code).filter(Boolean).map((c) => esc(c.label)).join(', ')}${g.flag ? ' <em>(doesn’t fit)</em>' : ''}</td></tr>`).join('')}
-          </tbody></table>` : '<p class="muted">Not coded yet.</p>'}
-        </section>`).join('')}
-
-      <section><h2>2.3 Comparison${s.compare.A?.partnerName ? ` with ${esc(s.compare.A.partnerName)}` : ''}</h2>
-        ${(s.compare.A?.rows || []).filter((r) => r.para).length ? `<table class="table"><thead><tr><th>Para</th><th>My codes</th><th>Partner’s codes</th><th>Agreement</th><th>Why</th><th>Change</th></tr></thead><tbody>
-          ${s.compare.A.rows.filter((r) => r.para).map((r) => {
-            const mine = [...new Set(s.segments.filter((g) => g.scriptId === 'A' && g.turn === Number(r.para) - 1).flatMap((g) => g.codeIds.map(code)).filter(Boolean).map((c) => c.label))].join(', ');
-            return `<tr><td>${esc(r.para)}</td><td>${esc(mine)}</td><td>${esc(r.partnerCodes)}</td><td>${esc(r.agreement)}</td><td>${esc(r.why)}</td><td>${esc(r.change)}</td></tr>`;
-          }).join('')}</tbody></table>` : ''}
-        ${s.compare.A?.notes ? `<p class="pre">${esc(s.compare.A.notes)}</p>` : ''}
-        ${!(s.compare.A?.rows || []).some((r) => r.para) && !s.compare.A?.notes ? '<p class="muted">Not done yet.</p>' : ''}
-      </section>
-
-      <section><h2>2.6 Memo 1</h2>
-        ${memo1?.body?.trim() ? `<p class="pre">${esc(memo1.body)}</p>
-          ${memo1.linkedSegmentIds.length ? `<h3>Linked evidence</h3><ul>${memo1.linkedSegmentIds.map((id) => s.segments.find((g) => g.id === id)).filter(Boolean).map((g) => `<li>“${esc(g.text)}” (${esc(scripts[g.scriptId]?.participant || g.scriptId)}, para ${g.turn + 1})</li>`).join('')}</ul>` : ''}`
-          : '<p class="muted">Not written yet.</p>'}
-      </section>
-
-      <section><h2>Codebook change log</h2>
-        ${s.codebook.log.length ? `<table class="table"><thead><tr><th>When</th><th>Change</th><th>Reason</th></tr></thead><tbody>
-          ${s.codebook.log.map((l) => `<tr><td>${fmtTime(l.at)}</td><td>${esc(l.detail)}</td><td>${esc(l.reason || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No changes yet.</p>'}
-      </section>
-    </article>`;
+    ${portfolioHTML(store.getState(), scripts, getContent())}`;
+  $('[data-print]', root).onclick = () => window.print();
 }
 
-export const views = { join, dashboard, step, print };
+export const views = { join, dashboard, step, print, tutor: tutorView };

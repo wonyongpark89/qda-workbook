@@ -62,25 +62,49 @@
         "id": "collection",
         "label": "Data collection",
         "summary": "Gathering interviews, observations and documents. Covered in your other module: here the transcripts are already collected.",
-        "steps": ["0", "1.2"]
+        "steps": [
+          "0",
+          "1.2"
+        ]
       },
       {
         "id": "condensation",
         "label": "Data condensation",
         "summary": "Selecting, focusing, simplifying and abstracting the data. Coding, jottings and memos are all condensation. It is analysis, not a step before analysis.",
-        "steps": ["1.2", "2.1", "2.2", "2.4", "2.5"]
+        "steps": [
+          "1.2",
+          "2.1",
+          "2.2",
+          "2.4",
+          "2.5",
+          "3.1",
+          "3.2",
+          "3.4"
+        ]
       },
       {
         "id": "display",
         "label": "Data display",
         "summary": "Organised, compressed assemblies of information that let you see what is happening and draw conclusions: matrices, networks, charts.",
-        "steps": ["2.3"]
+        "steps": [
+          "2.3",
+          "4.1",
+          "4.3"
+        ]
       },
       {
         "id": "conclusions",
         "label": "Drawing and verifying conclusions",
         "summary": "Noting regularities, patterns and explanations, held lightly at first, then tested for plausibility and confirmability.",
-        "steps": ["2.6"]
+        "steps": [
+          "2.6",
+          "3.5",
+          "4.2",
+          "4.4",
+          "4.5",
+          "4.6",
+          "5.1"
+        ]
       }
     ]
   }

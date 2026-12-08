@@ -1,0 +1,29 @@
+{
+  "id": "E",
+  "title": "Script E: Sofia",
+  "participant": "Sofia",
+  "meta": "Art and Design teacher, 7 years. Interview, 42 minutes. Transcript lightly cleaned.",
+  "speakers": { "I": "Interviewer", "P": "Sofia" },
+  "turns": [
+    { "s": "I", "t": "Can you tell me about feedback in your school?" },
+    { "s": "P", "t": "We’re a small school, about four hundred students, quite rural. Two years ago the head scrapped the marking policy completely. No book looks, no colour pens, no stamps. The message was, you’re professionals, give feedback however you think is best. We were the envy of every teacher I know." },
+    { "s": "I", "t": "How did that change things for you?" },
+    { "s": "P", "t": "I thought it would be freeing. And in some ways it was. But the funny thing is, I write more now than I did before. Long comments, on sketchbooks, on sticky notes, on the back of their work. Nobody asks me to. Nobody checks. I just do it." },
+    { "s": "I", "t": "Why do you think that is?" },
+    { "s": "P", "t": "Partly because it’s art. Feedback in art is never really about right or wrong. It’s about what someone is trying to make, and whether it’s getting there. That takes words. A code like “U1” would be meaningless. And partly, I think, because when the policy went, I realised the standard was now mine. If it was bad, there was no rule to blame. That’s a lot of pressure, actually. More than the book looks ever were." },
+    { "s": "I", "t": "That’s interesting. Can you say more about the pressure?" },
+    { "s": "P", "t": "Before, if I did what the policy said, I was safe. I’d done my job. Now there’s no line where you’ve done enough. So I keep going. I’ve marked sketchbooks until midnight. My partner asks why, when nobody’s making me, and I don’t have a good answer. I think it’s that I care what they make, and I don’t want them to think I haven’t looked." },
+    { "s": "I", "t": "How do students respond to your written comments?" },
+    { "s": "P", "t": "They read them. Every word. That surprised me when I moved here, because at my last school nobody read anything. But here, they really do. Some of them photograph the sticky notes. One girl told me she keeps them in a box. I think in art it’s different, because the comment is about something they made with their hands. It’s personal. They want to know what you saw in it." },
+    { "s": "I", "t": "Do you also give verbal feedback?" },
+    { "s": "P", "t": "Constantly. The studio is all talk. I walk round, I crouch next to someone, I say what do you want this to feel like. That’s most of the teaching. But a few students asked me to write things down as well. One boy said, “Miss, I need it in writing so I can show my mum.” His mum works nights, she’s never been to a parents’ evening, and the written comment is how she sees what he’s doing. I hadn’t thought about that before." },
+    { "s": "I", "t": "Is there anything that makes feedback hard for you?" },
+    { "s": "P", "t": "The emotional side. In art, if you criticise the work, a lot of them hear that you’re criticising them. It’s their face in the self-portrait, literally sometimes. So I’m very careful. I always start with what I can see they were trying to do, before I say anything about what isn’t working. Even then, some days someone cries. That’s part of the job." },
+    { "s": "I", "t": "Do you ever feel the lack of a policy is a problem?" },
+    { "s": "P", "t": "Sometimes. A newer colleague in another department told me she had no idea what was expected and felt lost. She ended up copying her old school’s policy for herself. So I think no policy works if you already know what you’re doing. If you don’t, it can be quite lonely." },
+    { "s": "I", "t": "What do you think feedback is for?" },
+    { "s": "P", "t": "For helping them see their own work. Not mine, theirs. A good comment makes them look again. And honestly, for letting them know someone is paying attention. In a small school like ours, a lot of these kids are quite isolated. The comment says, I see you, I see what you made." },
+    { "s": "I", "t": "Is there anything else you’d like to add?" },
+    { "s": "P", "t": "Only that I used to think the policy was the problem. At my old school, I blamed the policy for everything. Now it’s gone, and feedback is still hard. Just hard in a different way. So maybe it was never really about the policy." }
+  ]
+}

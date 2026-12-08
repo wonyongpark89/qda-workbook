@@ -1,0 +1,29 @@
+{
+  "id": "D",
+  "title": "Script D: Peter",
+  "participant": "Peter",
+  "meta": "History teacher, 22 years. Interview, 39 minutes. Transcript lightly cleaned; [...] marks a short omission.",
+  "speakers": { "I": "Interviewer", "P": "Peter" },
+  "turns": [
+    { "s": "I", "t": "You’ve been teaching for over twenty years. Has feedback changed in that time?" },
+    { "s": "P", "t": "[laughs] Where do I start. When I began, you marked a book with a tick and “good work” and that was that. Then there was Assessment for Learning, which was actually good, I thought, the original version. Then it got turned into a set of rules. Two stars and a wish. Then triple marking, where I write, they respond, I respond to their response. Then that was dropped. Now it’s whole-class feedback. I’ve seen about five versions of the same idea come and go." },
+    { "s": "I", "t": "How do you feel about that?" },
+    { "s": "P", "t": "Tired. A bit cynical, I’ll admit. Every few years someone discovers feedback again and we’re told the old way was wrong. I try not to let it show in front of the newer teachers, because they need to believe in what they’re doing. But privately, yes. There’s a feedback industry now. Courses, consultants, stamps." },
+    { "s": "I", "t": "What hasn’t changed for you?" },
+    { "s": "P", "t": "The kids. And the fact that the best feedback I give is when I know a student. I had a girl in Year 13 last year, very able, very anxious. If I’d written “your argument lacks a clear line” on her essay she’d have been in tears. So I sat with her and said, tell me what you think caused the war, in two sentences. She did, brilliantly. And I said, that’s your first paragraph. Write that. That’s feedback. You can’t put that in a policy." },
+    { "s": "I", "t": "Do you still write comments?" },
+    { "s": "P", "t": "For the sixth form, yes, long ones. They want them, and the essays deserve them. A good A-level history essay is a piece of thinking, and I want to respond to it as thinking, not just mark it against a scheme. For Year 7 and 8, much less. Quick verbal stuff in the lesson, a bit of whole-class feedback. They don’t read long comments at that age, and honestly, why would they." },
+    { "s": "I", "t": "Your school has a policy?" },
+    { "s": "P", "t": "We do. It’s fairly light-touch now. There’s a book look once a year. I comply. I’m not a rebel. But I comply the way you comply with a speed limit on an empty road, if you see what I mean. I do what’s needed so that nobody worries, and then I teach." },
+    { "s": "I", "t": "What would you say to a new teacher about feedback?" },
+    { "s": "P", "t": "Learn their names fast. Learn what each of them is scared of. Then the feedback will follow. I know that sounds soft, but it isn’t. A comment from someone you trust lands differently from the same comment from a stranger. The relationship is the delivery system." },
+    { "s": "I", "t": "Is there anything that makes feedback harder now than it used to be?" },
+    { "s": "P", "t": "Anxiety. Student anxiety, I mean. It’s much higher than when I started. More of them take any criticism very personally. And parents read everything now, it’s all on the online platform, so a comment I write to a fifteen-year-old might be read by a parent at nine o’clock at night. I write more carefully than I used to. I think about who else is reading." },
+    { "s": "I", "t": "Does that change what you write?" },
+    { "s": "P", "t": "It makes it blander, if I’m not careful. You start writing for the parent, or for the book look, or for some imagined complaint. And then you’re not writing for the kid any more. [...] I have to remind myself who it’s for." },
+    { "s": "I", "t": "What do you think feedback is for?" },
+    { "s": "P", "t": "To make them better historians. Not better at passing the exam, though that follows. Better at arguing, weighing evidence, being suspicious of a source. And to let them know that an adult has read their thinking and taken it seriously. That second one is underrated." },
+    { "s": "I", "t": "If you could change one thing?" },
+    { "s": "P", "t": "Stop changing things. [laughs] Genuinely. Pick a sensible approach, trust teachers to adapt it, and leave it alone for ten years. The churn is exhausting and it makes people stop listening." }
+  ]
+}

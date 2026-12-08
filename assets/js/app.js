@@ -7,13 +7,14 @@ const content = {};
 export const getContent = () => content;
 
 async function loadContent() {
-  const [study, steps, codebook, quickcheck] = await Promise.all([
+  const [study, steps, codebook, quickcheck, tactics] = await Promise.all([
     getJSON('content/study.json'),
     getJSON('content/steps.json'),
     getJSON('content/codebook.json'),
     getJSON('content/quickcheck.json'),
+    getJSON('content/tactics.json'),
   ]);
-  Object.assign(content, { study, steps, codebook, quickcheck });
+  Object.assign(content, { study, steps, codebook, quickcheck, tactics });
   content.allSteps = steps.parts.flatMap((p) => p.steps.map((s) => ({ ...s, part: p })));
 }
 
@@ -29,10 +30,21 @@ function renderTopbar() {
     <a class="brand" href="#/" aria-label="Workbook home">${brand()}</a>
     <div class="topbar-right">
       <span class="who" title="Signed in on this device">${esc(s.identity.name)} <span class="who-code">${esc(s.identity.classCode)}</span></span>
-      <span class="save-state" id="saveState" role="status" aria-live="polite">Saved ${fmtTime(s.updatedAt)}</span>
+      <span class="save-state" id="saveState" role="status" aria-live="polite">${statusText(store.syncStatus)}</span>
       <a class="btn btn-quiet" href="#/print" title="Print or save as PDF">${icon('printer')}<span>Print</span></a>
       <button class="btn btn-quiet btn-icon" data-act="signout" title="Switch person (your work stays saved in this browser)" aria-label="Switch person">${icon('logout')}</button>
     </div>`;
+}
+
+export function statusText(st) {
+  if (!store.REMOTE) return 'Saved in this browser';
+  switch (st.kind) {
+    case 'saving': return 'Saving…';
+    case 'saved': return 'Saved ' + fmtTime(st.at);
+    case 'offline': return 'Offline: saved in this browser, will retry';
+    case 'error': return st.message || 'Not saved to the server';
+    default: return 'Saved';
+  }
 }
 
 const brand = () => `<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">Coding Workbook</span>`;
@@ -72,6 +84,13 @@ export function route() {
   const root = $('#view');
   renderTopbar();
 
+  if (name === 'tutor') {
+    root.innerHTML = ''; root.className = 'view view-tutor';
+    $('#topbar').innerHTML = `<a class="brand" href="#/">${brand()}</a><div class="topbar-right"><span class="who">Tutor</span></div>`;
+    const r = views.tutor(root);
+    if (r instanceof Promise) r.then((c) => { cleanup = c; }).catch(showError); else cleanup = r;
+    return;
+  }
   if (!s && name !== 'join') { location.replace('#/join'); return; }
   if (s && name === 'join') { location.replace('#/'); return; }
 
@@ -96,10 +115,13 @@ function showError(e) {
   $('#view').innerHTML = `<div class="empty"><h1>Something went wrong</h1><p>${esc(e.message || String(e))}</p><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`;
 }
 
-store.subscribe(() => {
+store.onStatus((st) => {
   const el = $('#saveState');
-  if (el) el.textContent = 'Saved ' + fmtTime(new Date().toISOString());
+  if (el) { el.textContent = statusText(st); el.dataset.kind = st.kind; }
+  if (st.kind === 'error') notice(esc(st.message || 'Your work could not be saved to the server.'), 'error');
 });
+window.addEventListener('online', () => store.flush());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') store.flush(); });
 
 window.addEventListener('hashchange', route);
 window.addEventListener('beforeunload', () => store.flush());
@@ -111,6 +133,6 @@ window.addEventListener('beforeunload', () => store.flush());
     $('#view').innerHTML = `<div class="empty"><h1>The workbook could not load</h1><p>${esc(e.message)}</p><p>If you opened the file directly from your computer, it needs to be served from a web address (for example GitHub Pages).</p></div>`;
     return;
   }
-  store.resume();
+  await store.resume();
   route();
 })();
