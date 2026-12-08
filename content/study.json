@@ -1,0 +1,87 @@
+{
+  "title": "Giving feedback: secondary teachers’ experiences",
+  "researchQuestion": "How do secondary school teachers experience the work of giving feedback to their students, and what shapes the way they do it?",
+  "subQuestions": [
+    "What do teachers say feedback is for?",
+    "What forms does their feedback take, and why those forms?",
+    "How do school expectations, time and relationships enter into their feedback practice?"
+  ],
+  "design": "A small fictional interview study. Five teachers in different subjects and career stages were interviewed once, for about 40 minutes each. The interviews were semi-structured and have been transcribed and lightly cleaned. Names, schools and places are pseudonyms. Everything here is invented for teaching purposes.",
+  "note": "You will not collect any data in this module. Treat these transcripts as if a colleague handed them to you and asked: what is going on here?",
+  "participants": [
+    {
+      "script": "A",
+      "name": "Helen",
+      "subject": "English",
+      "experience": "14 years",
+      "role": "Classroom teacher, Key Stage 4 coordinator",
+      "school": "Large 11–18 comprehensive, town centre",
+      "phase": "Experienced"
+    },
+    {
+      "script": "B",
+      "name": "Marcus",
+      "subject": "Mathematics",
+      "experience": "2 years",
+      "role": "Early career teacher",
+      "school": "11–16 academy in a multi-academy trust",
+      "phase": "Early career"
+    },
+    {
+      "script": "C",
+      "name": "Aisha",
+      "subject": "Science (Chemistry)",
+      "experience": "9 years",
+      "role": "Head of Science",
+      "school": "11–18 comprehensive, suburban",
+      "phase": "Mid-career, leader"
+    },
+    {
+      "script": "D",
+      "name": "Peter",
+      "subject": "History",
+      "experience": "22 years",
+      "role": "Classroom teacher",
+      "school": "11–18 voluntary-aided school",
+      "phase": "Experienced"
+    },
+    {
+      "script": "E",
+      "name": "Sofia",
+      "subject": "Art and Design",
+      "experience": "7 years",
+      "role": "Classroom teacher",
+      "school": "Small 11–16 rural school",
+      "phase": "Mid-career"
+    }
+  ],
+  "model": {
+    "caption": "Components of data analysis: an interactive model (after Miles, Huberman & Saldaña, Ch. 1)",
+    "nodes": [
+      {
+        "id": "collection",
+        "label": "Data collection",
+        "summary": "Gathering interviews, observations and documents. Covered in your other module: here the transcripts are already collected.",
+        "steps": ["0", "1.2"]
+      },
+      {
+        "id": "condensation",
+        "label": "Data condensation",
+        "summary": "Selecting, focusing, simplifying and abstracting the data. Coding, jottings and memos are all condensation. It is analysis, not a step before analysis.",
+        "steps": ["1.2", "2.1", "2.2", "2.4", "2.5"]
+      },
+      {
+        "id": "display",
+        "label": "Data display",
+        "summary": "Organised, compressed assemblies of information that let you see what is happening and draw conclusions: matrices, networks, charts.",
+        "steps": ["2.3"]
+      },
+      {
+        "id": "conclusions",
+        "label": "Drawing and verifying conclusions",
+        "summary": "Noting regularities, patterns and explanations, held lightly at first, then tested for plausibility and confirmability.",
+        "steps": ["2.6"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "B",
+  "title": "Script B: Marcus",
+  "participant": "Marcus",
+  "meta": "Mathematics teacher, early career (second year). Interview, 41 minutes. Transcript lightly cleaned.",
+  "speakers": { "I": "Interviewer", "P": "Marcus" },
+  "turns": [
+    { "s": "I", "t": "Could you start by describing how you give feedback in your maths lessons?" },
+    { "s": "P", "t": "Sure. Most of it happens live, during the lesson. We do a lot of mini-whiteboards, so I’ll ask a question, everyone holds up their answer, and I can see straight away who’s got it. Then I’ll say, okay, a few of you have the sign wrong, let’s look at why. That’s feedback in maths, mostly. It’s fast." },
+    { "s": "I", "t": "And written feedback?" },
+    { "s": "P", "t": "We have a trust-wide marking policy. Books get a “deep mark” every three weeks. That’s a set of ticks and crosses and then a “next step” question at the bottom, which the student has to answer in green pen in the next lesson. We get a template with next-step questions for each topic, which is useful, to be honest. I wouldn’t know what to write otherwise." },
+    { "s": "I", "t": "You said it’s useful. Can you say why?" },
+    { "s": "P", "t": "Because in my first year I had no idea what I was doing. [laughs] I mean, I knew the maths. But knowing what a fourteen-year-old needs to hear next, that’s different. The template gave me a script. My mentor said, follow it for a year, then you’ll know when to break it. I think that was good advice." },
+    { "s": "I", "t": "Do students act on the next-step questions?" },
+    { "s": "P", "t": "They answer them, because they have to, and I check. Whether they learn from them is another question. Some of them just copy the method from the worked example above. The ones who really need it are often the ones who get it wrong again. So I’ll often end up doing it with them at the front during the starter." },
+    { "s": "I", "t": "How do you feel when you’re marking?" },
+    { "s": "P", "t": "Anxious, a bit, if I’m honest. Not about the marking itself, but about getting it right for the policy. Last term I had a learning walk and the assistant head picked up a book where I’d missed a next step. Just one. And she was nice about it, but I thought about it for days. You start to feel like the books are a picture of you, not of the kids." },
+    { "s": "I", "t": "Is that a common feeling among teachers you know?" },
+    { "s": "P", "t": "Among the early career teachers, yes, definitely. We talk about it in our induction sessions. Some of the older staff seem much more relaxed. They know what they can get away with. [laughs] I don’t mean that badly." },
+    { "s": "I", "t": "Do you use any technology for feedback?" },
+    { "s": "P", "t": "Yes, loads. We use an online homework platform. Students do ten questions, it marks them instantly, shows them a video if they get one wrong, and they can try a similar question. I get a heat map of the whole class. Honestly, that’s probably the most useful feedback they get on homework, and I don’t write a word of it. I just look at the heat map on Monday and plan the starter around the red bits." },
+    { "s": "I", "t": "Does that count as feedback, under the policy?" },
+    { "s": "P", "t": "No. It doesn’t show up in the books, so as far as a book look goes, it doesn’t exist. Which is a bit odd, because it’s the thing that’s actually changing what they do." },
+    { "s": "I", "t": "Do students ever give each other feedback?" },
+    { "s": "P", "t": "Sometimes. I tried peer marking with my Year 8s. They swap books, use the answer sheet. It went okay but they were a bit harsh with each other, actually, more than I would be. One girl got quite upset because her partner wrote “wrong, wrong, wrong” down the margin. So I’ve pulled back on it. I need to teach them how to do it first, I think." },
+    { "s": "I", "t": "What do you think feedback is for?" },
+    { "s": "P", "t": "To close the gap. Between what they can do and what they need to do. That’s the line from my training, but I do believe it. In maths the gap is quite visible. You either can expand the brackets or you can’t. So it feels quite clean. I think it would be harder in English, where it’s all more, you know, interpretive." },
+    { "s": "I", "t": "Is there anything about feedback you’d like to get better at?" },
+    { "s": "P", "t": "Talking to them about it. I’m good at the quick stuff, the whiteboards, the corrections. I’m not so good at the longer conversation, the “why did you approach it this way” conversation. I don’t think I have the time, and I’m not sure I’d know what to say. My mentor does it really well. She’ll just sit with a kid and ask them to explain their thinking out loud." }
+  ]
+}

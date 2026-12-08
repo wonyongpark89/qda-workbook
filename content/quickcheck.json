@@ -1,0 +1,41 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "type": "text",
+      "prompt": "In your own words, what makes qualitative data qualitative?",
+      "hint": "Think about what the data are made of, and what kind of understanding they make possible."
+    },
+    {
+      "id": "q2",
+      "type": "choice",
+      "prompt": "Miles, Huberman and Saldaña describe analysis as three concurrent flows of activity. Which set is it?",
+      "options": [
+        "Transcription, coding, writing up",
+        "Data condensation, data display, drawing and verifying conclusions",
+        "Description, interpretation, generalisation",
+        "Open coding, axial coding, selective coding"
+      ],
+      "answer": 1,
+      "explain": "Condensation, display, and conclusion drawing/verification. They happen alongside each other and loop back, rather than in a fixed sequence. (The last option is a grounded theory scheme from Strauss and Corbin.)"
+    },
+    {
+      "id": "q3",
+      "type": "text",
+      "prompt": "The authors use “data condensation” where earlier editions said “data reduction”. Why might the choice of word matter?",
+      "hint": "What does “reduction” suggest happens to the data? What does “condensation” suggest instead?"
+    },
+    {
+      "id": "q4",
+      "type": "text",
+      "prompt": "Name one thing that interviews with five teachers could show you about giving feedback that a survey of 500 teachers probably could not.",
+      "hint": "Consider the strengths the chapter lists: local groundedness, richness, a focus on process and meaning."
+    },
+    {
+      "id": "q5",
+      "type": "text",
+      "prompt": "What do you expect to find hardest about coding someone else’s words?",
+      "hint": "There is no wrong answer. We will come back to this at the end of Session 2."
+    }
+  ]
+}

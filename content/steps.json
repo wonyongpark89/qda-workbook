@@ -1,0 +1,177 @@
+{
+  "parts": [
+    {
+      "id": "0",
+      "title": "Study brief",
+      "summary": "The research question, the five teachers and the analysis model you will follow.",
+      "steps": [
+        {
+          "id": "0",
+          "title": "Read the study brief",
+          "phase": "pre",
+          "minutes": 10,
+          "kind": "brief",
+          "reading": "Ch. 1: The Nature of Qualitative Data; Our View of Qualitative Data Analysis",
+          "instructions": [
+            "Read the research question and meet the five teachers. You will work with their interview transcripts across both sessions.",
+            "Then open each part of the analysis model. Each part links to the workbook steps where you will do that kind of work."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Getting ready",
+      "summary": "Before Session 1. About 40 minutes in total.",
+      "steps": [
+        {
+          "id": "1.1",
+          "title": "Quick check",
+          "phase": "pre",
+          "minutes": 15,
+          "kind": "quickcheck",
+          "reading": "Ch. 1: General Nature; Strengths of Qualitative Data; Our View of Qualitative Data Analysis",
+          "instructions": [
+            "Five short questions on the nature of qualitative data and on what analysis involves. Write a sentence or two for each.",
+            "Nothing is graded. Your answers are saved and we will use a few of them to open Session 1."
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "First read of Script A",
+          "phase": "pre",
+          "minutes": 25,
+          "kind": "jottings",
+          "script": "A",
+          "reading": "Ch. 4: Data Processing and Preparation; Jottings",
+          "instructions": [
+            "Read Helen’s interview all the way through once without stopping.",
+            "On a second read, add jottings: quick notes in the margin about anything that strikes you. A hunch, a question, a reaction, a phrase you want to remember. Select a paragraph number to add a jotting to it.",
+            "Do not code yet. Aim for six to ten jottings."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "First-cycle coding",
+      "summary": "Session 1 seminar, with Script B to finish afterwards.",
+      "steps": [
+        {
+          "id": "2.1",
+          "title": "Meet the codebook",
+          "phase": "in",
+          "minutes": 10,
+          "kind": "codebook",
+          "reading": "Ch. 4: First-Cycle Codes and Coding; Creating Codes; Structure and Unity in Code Lists",
+          "instructions": [
+            "This is a starter codebook of nine codes. Read each code and its definition.",
+            "Notice the different kinds: descriptive, process, emotion and in vivo codes. Which kind would you reach for first?",
+            "You can add your own codes now, or wait until you meet something in the data that the list does not cover. Every change you make is logged with your reason; the log becomes part of your audit trail."
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Code Script A",
+          "phase": "in",
+          "minutes": 30,
+          "kind": "coding",
+          "script": "A",
+          "reading": "Ch. 4: First-Cycle Coding Examples; Levels of Coding Detail",
+          "instructions": [
+            "Select a stretch of Helen’s words, then pick a code from the list that appears. You can apply more than one code to the same passage.",
+            "If nothing fits, type a new code name in the list and create it there.",
+            "Decide how much to select. A phrase, a sentence, a whole answer? There is no single right size, but be consistent and be ready to say why."
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Compare with a partner",
+          "phase": "in",
+          "minutes": 15,
+          "kind": "compare",
+          "script": "A",
+          "reading": "Ch. 4: Revising Codes; Definitions of Codes",
+          "instructions": [
+            "Export your workbook file (Save file, top right) and swap files with a partner.",
+            "Load your partner’s file here. You will see both codings of Script A side by side, with agreements and differences.",
+            "Talk through two or three disagreements. Is it a different reading of the data, or a code that needs a sharper definition? Note what you decide; you will use it in the next step."
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Revise the codebook",
+          "phase": "in",
+          "minutes": 15,
+          "kind": "revise",
+          "reading": "Ch. 4: Definitions of Codes; Revising Codes",
+          "instructions": [
+            "For each code you have used, write a fuller definition: what it covers, when to use it, when not to use it, and an example from your own coding.",
+            "Merge codes that overlap, split codes that are doing two jobs, and retire codes you have not needed. Give a reason each time."
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Code Script B",
+          "phase": "between",
+          "minutes": 30,
+          "kind": "coding",
+          "script": "B",
+          "allowFlag": true,
+          "reading": "Ch. 4: Coding Advice",
+          "instructions": [
+            "Code Marcus’s interview with your revised codebook. Start in class and finish at home if you need to.",
+            "When a passage seems important but does not fit any code, flag it as “doesn’t fit” rather than forcing a code onto it. These flags are often where the interesting analysis starts."
+          ]
+        },
+        {
+          "id": "2.6",
+          "title": "Memo 1",
+          "phase": "between",
+          "minutes": 20,
+          "kind": "memo",
+          "memoId": "memo-1",
+          "reading": "Ch. 4: Analytic Memoing",
+          "instructions": [
+            "Write your first analytic memo. A memo is a short piece of thinking on paper, written to yourself: what you are noticing, what puzzles you, what you suspect.",
+            "Use the prompts if they help. Link the coded segments that prompted your thinking so you can find them again.",
+            "Aim for 200 to 400 words. It does not need to be polished."
+          ],
+          "prompts": [
+            "What surprised you in Script A or B?",
+            "Which code was hardest to apply, and why?",
+            "Where do Helen and Marcus seem to agree, and where do they differ?",
+            "What did you flag as “doesn’t fit”, and what might it be?",
+            "What would you want to look for in Scripts C and D?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Building the dataset",
+      "summary": "Between sessions: Scripts C and D, memos, categories and draft pattern codes.",
+      "locked": true,
+      "steps": []
+    },
+    {
+      "id": "4",
+      "title": "From patterns to conclusions",
+      "summary": "Session 2: pattern map, assertions, cross-case matrix, generating and testing meaning.",
+      "locked": true,
+      "steps": []
+    },
+    {
+      "id": "5",
+      "title": "Consolidation",
+      "summary": "Analytic summary and audit trail.",
+      "locked": true,
+      "steps": []
+    }
+  ],
+  "phases": {
+    "pre": "Before Session 1",
+    "in": "In Session 1",
+    "between": "Between sessions"
+  }
+}

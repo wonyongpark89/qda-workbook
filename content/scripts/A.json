@@ -1,0 +1,33 @@
+{
+  "id": "A",
+  "title": "Script A: Helen",
+  "participant": "Helen",
+  "meta": "English teacher, 14 years. Interview, 38 minutes. Transcript lightly cleaned; [...] marks a short omission.",
+  "speakers": { "I": "Interviewer", "P": "Helen" },
+  "turns": [
+    { "s": "I", "t": "Thanks for making time. To start, could you tell me a bit about what feedback looks like in your classroom at the moment?" },
+    { "s": "P", "t": "At the moment? Honestly, it’s a mix of what I believe in and what I’m told to do. We have a policy that says every extended piece of writing gets a written comment, a “what went well” and an “even better if”, and the students respond in purple pen. So that’s the official version. Then there’s what I actually think works, which is sitting next to a kid for three minutes and talking through one paragraph." },
+    { "s": "I", "t": "Can you say more about those three minutes?" },
+    { "s": "P", "t": "So, in Year 11 especially, I’ll set them off on a redraft and I’ll go round. I’ll put my finger on a sentence and say, what were you trying to do here? And nine times out of ten they know. They’ll say, I was trying to show that Sheila feels guilty, and I’ll say, right, so where’s the word that tells me that? And then they find it, or they don’t, and they write it. That’s feedback. That moment where they’re doing the thinking, not me." },
+    { "s": "I", "t": "And the written comments?" },
+    { "s": "P", "t": "[laughs] The written comments. I mean, I do them. I do them well, I think, I’ve been doing them for fourteen years. But I’ll spend a Sunday afternoon on a set of thirty essays, and that’s four, five hours, and on Monday they get them back and the first thing every single one of them does is look for the grade. They flick to the end. Some of them don’t turn back." },
+    { "s": "I", "t": "How does that feel?" },
+    { "s": "P", "t": "Deflating. It’s deflating. Because you’ve put something of yourself into it, you know? You’ve written, this is a really perceptive point about Priestley’s stage directions, and they don’t read it. And then I feel guilty, because I think, well, maybe if I’d written it differently. Maybe it was too long. So there’s a guilt in it both ways. Guilty when I don’t mark, guilty when I do and it doesn’t land." },
+    { "s": "I", "t": "You mentioned the policy. How is that checked?" },
+    { "s": "P", "t": "Book looks. Every half term, someone from the leadership team takes a sample of books from each class. They’re looking for the purple pen, mostly. Is there evidence of the dialogue, that’s the phrase they use, “evidence of dialogue”. Which is ironic, because the actual dialogue happens out loud and leaves no trace at all. So we have this stamp, “verbal feedback given”, and you stamp the page so that the conversation shows up. I’ve stamped pages where, honestly, I’d said two words. It’s for the scrutiny, really, not for the child." },
+    { "s": "I", "t": "Do your colleagues feel the same way?" },
+    { "s": "P", "t": "Mixed. Some of the younger ones quite like the structure, I think. It tells them what good looks like. I remember being like that. When you’re new, a policy is a kind of safety rail. But a lot of the department would say the same as me. We joke about it in the office. We call it marking for the marker." },
+    { "s": "I", "t": "Have there been any changes to how you do it?" },
+    { "s": "P", "t": "Yes, so last year we trialled whole-class feedback in Key Stage 4. I read all the essays, I don’t write on them, I make notes on a sheet: common errors, three or four model sentences, a couple of misconceptions. Then the next lesson is built around that sheet. It cut my marking time maybe by half. And actually the students engaged more, because it’s a lesson, not a comment in a book. They have to do something with it straight away." },
+    { "s": "I", "t": "Was that allowed under the policy?" },
+    { "s": "P", "t": "It was a trial, so we had permission. But it caused a bit of a stir at the next book look, because the books looked emptier. Someone said, where’s the marking? And I had to explain that the marking was in the lesson. I had to write a little note in the front of each book, essentially, “whole-class feedback was used for this piece”. So even that got turned into a kind of evidence trail." },
+    { "s": "I", "t": "What do you think feedback is for, ultimately?" },
+    { "s": "P", "t": "For the next piece of work. Not this one. If it doesn’t change what they do next time, it was just a comment on the past. [...] And it’s for them knowing that someone is paying attention. I think that matters more than we admit. Some of my students, especially the quieter ones, the fact that I noticed something specific they did, that’s the thing. Not the target. The noticing." },
+    { "s": "I", "t": "Can you think of a student where that was the case?" },
+    { "s": "P", "t": "There’s a boy in Year 10, I won’t say his name. Very quiet, never puts his hand up. He wrote this one line about the Inspector being like a clock, and I just wrote “I love this” in the margin and underlined it. That was it. He came up to me at the end of the lesson, which he never does, and asked if he could do the whole essay again. I don’t think that was about my target. I think it was about being seen." },
+    { "s": "I", "t": "Is there anything that makes feedback harder for you?" },
+    { "s": "P", "t": "Time, obviously. Class sizes. I have five exam groups this year. And the emotional part of it, the reaction. Some kids take any comment as a verdict on them as a person. You write “develop this point” and they hear “you’re stupid”. So you learn to write differently for different students. Which you can only do if you know them, and you only know them if you have time with them. It all comes back to time." },
+    { "s": "I", "t": "If you could change one thing, what would it be?" },
+    { "s": "P", "t": "Trust us. Trust teachers to choose the form. Some pieces need a written comment, some need a conversation, some need a whole-class lesson. The policy treats them as if they’re all the same thing. They’re not." }
+  ]
+}
