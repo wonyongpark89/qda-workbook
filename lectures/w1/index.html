@@ -342,21 +342,40 @@ table.tb.mx td b{font:700 18px var(--sans);color:var(--accent);margin-right:4px}
 table.tb.mx tr.grp td{font:600 15.5px/1 var(--sans);color:var(--rust);padding:12px 12px 6px;border-bottom:0}
 table.tb.std5 td{font-size:18.5px}
 table.tb.ev td{font-size:19px}
-/* ---------- live poll placeholders (spec for later build) ---------- */
-.poll .pq{font:500 34px/1.25 var(--serif);margin:30px 0 20px;color:#F3F2F7}
-.poll .pq.sm{font-size:28px;margin:18px 0 16px}
-.poll .pex{margin-top:26px;font-size:22px;padding:18px 26px 20px}
-.poll .pg{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;flex:1;min-height:0;align-items:start}
-.popts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.popts li{position:relative;display:grid;grid-template-columns:34px 1fr;align-items:center;background:rgba(255,255,255,.08);border-radius:6px;padding:12px 18px;font:400 21px/1.3 var(--sans);color:#F3F2F7;overflow:hidden}
-.popts .ol{font:600 18px/1 var(--sans);color:var(--pink-l)}
-.popts .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--pink-l)}
-.pjoin{font:400 17px/1.4 var(--sans);color:var(--on-dark2);margin-top:14px}
-.pcloud{height:100%;min-height:150px;border:1.5px dashed var(--dark-rule);border-radius:6px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px 16px;padding:18px;font:500 20px/1.2 var(--serif);color:var(--on-dark2)}
-.pspec{margin:0;background:rgba(255,255,255,.08);border-radius:6px;padding:18px 22px 20px;display:grid;grid-template-columns:86px 1fr;gap:8px 14px}
-.pspec .lb{grid-column:1/-1;font:600 14px/1 var(--sans);color:var(--pink-l);margin:0 0 4px}
-.pspec dt{font:600 14.5px/1.35 var(--sans);color:var(--on-dark2)}
-.pspec dd{margin:0;font:400 15.5px/1.35 var(--sans);color:#E9EBF2}
+/* ---------- live polls ---------- */
+.poll-links{display:flex;align-items:center;gap:18px;font:600 15px/1.2 var(--sans)}
+.poll-links a{text-underline-offset:3px}
+.poll .ahead .poll-links{margin-left:18px}
+.poll-frame{flex:1;min-height:0;overflow:hidden;border-radius:8px;background:var(--paper)}
+.poll-frame iframe{display:block;width:100%;height:100%;border:0}
+.poll .poll-frame{margin-top:18px}
+.poll-prompt{position:absolute;left:60px;bottom:20px;z-index:2;color:#F3F2F7;font:500 16px/1.35 var(--sans)}
+.poll-prompt summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:max-content}
+.poll-copy{position:absolute;bottom:34px;left:0;width:780px;border-radius:8px;padding:22px 26px;background:var(--accent-d);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.poll .pq{margin:0 0 14px;font:500 32px/1.2 var(--serif)}
+.poll-copy blockquote{margin:0 0 16px;font:400 24px/1.3 var(--serif)}
+.poll-copy cite{display:block;margin-top:6px;font:500 16px/1.3 var(--sans);color:var(--on-dark)}
+.popts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.popts li{display:grid;grid-template-columns:32px 1fr;padding:9px 12px;border-radius:6px;background:rgba(255,255,255,.08);font:400 20px/1.3 var(--sans)}
+.popts .ol{color:var(--pink-l);font-weight:600}
+.poll-followup{display:none;flex:1;min-height:0;flex-direction:column;gap:12px}
+.present .poll-followup.on{display:flex}
+.present .poll-recap:has(.poll-followup.on) .poll-takeaways,
+.present .poll-recap:has(.poll-compare.on) .poll-final{display:none}
+.poll-followup .t{margin-bottom:0}
+.poll-followup .poll-links{color:var(--accent-d)}
+.poll-comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0}
+.poll-comparison section{display:flex;min-width:0;min-height:0;flex-direction:column;gap:6px}
+.poll-comparison h2{margin:0;font:600 20px/1.25 var(--sans);color:var(--accent-d)}
+.poll-comparison .poll-frame{border:1px solid var(--rule);pointer-events:none}
+.poll-comparison iframe{width:800px;height:690px;transform:scale(.71);transform-origin:0 0}
+@media print{
+  .poll .poll-frame,.poll-links,.poll-followup,.poll-prompt summary{display:none!important}
+  .present .poll-recap .poll-takeaways{display:revert!important}
+  .poll-prompt{position:static;margin-top:28px}
+  .poll-prompt::details-content{display:block;content-visibility:visible}
+  .poll-copy{position:static;width:auto;box-shadow:none}
+}
 /* ---------- seminar run sheet ---------- */
 .rs{padding:56px 96px 64px}
 .rs .st{font:500 50px/1.1 var(--serif);margin:36px 0 26px;color:#F3F2F7}
@@ -402,35 +421,15 @@ table.tb.plan td:first-child{font-weight:600}
 
 <!-- 2 -->
 <section class="frame"><div data-n="2" class="slide dark act poll">
-  <div class="ahead"><span class="an">Live poll 1</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Everyone, on phones</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 minutes</span><span class="timer" data-sec="180"><span class="tv" aria-live="off">3:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
-  <p class="pq">What is qualitative analysis mostly about?</p>
-  <div class="pg">
-    <div><ol class="popts"><li><span class="ol">A</span><span>Summarising what participants said</span><span class="bar" aria-hidden="true"></span></li><li><span class="ol">B</span><span>Interpreting what participants meant</span><span class="bar" aria-hidden="true"></span></li><li><span class="ol">C</span><span>Spotting what comes up most often</span><span class="bar" aria-hidden="true"></span></li><li><span class="ol">D</span><span>Organising data into categories</span><span class="bar" aria-hidden="true"></span></li></ol><p class="pjoin">Pick one. Results stay hidden until everyone has voted.</p></div>
-    <dl class="pspec"><p class="lb">Live poll spec (placeholder until built)</p><dt>Type</dt><dd>Multiple choice, one answer each</dd><dt>Display</dt><dd>Bar chart, hidden until the tutor reveals it</dd><dt>Timing</dt><dd>1 min voting, 2 min discussion</dd><dt>Students</dt><dd>Join on their phones with the class code; answers anonymous</dd><dt>Later</dt><dd>Run again on the Key takeaways slide; show both rounds side by side</dd></dl>
-  </div>
-  <script type="application/json" class="poll-spec">{
- "id": "w1-poll-1",
- "slide": "after title, before session outline",
- "type": "multiple_choice",
- "question": "What is qualitative analysis mostly about?",
- "options": [
-  "Summarising what participants said",
-  "Interpreting what participants meant",
-  "Spotting what comes up most often",
-  "Organising data into categories"
- ],
- "maxChoices": 1,
- "anonymous": true,
- "display": "bar_chart",
- "showResults": "on_tutor_reveal",
- "votingSeconds": 60,
- "discussionSeconds": 120,
- "rerun": {
-  "onSlide": "Key takeaways",
-  "compareRounds": true
- }
-}</script>
-  <aside class="notes">Run before any content, so answers show what students bring with them. Open voting, give about a minute, then reveal the bar chart. All four answers are partly true; that is the point. Expect many votes for "spotting what comes up most often". Talking points: counting is not wrong, but in qualitative analysis something said once can matter more than something said ten times. Miles et al. treat analysis as condensation, display and drawing conclusions, and coding as "deep reflection" on meaning (we see both later). Summarising and organising are real parts of the work (condensation), but they serve interpretation: we organise data so we can say what it means. Do not settle it now; tell students we will vote again at the end and see if anything moved.</aside>
+  <div class="ahead"><span class="an">Live poll 1</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Everyone, on phones</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 minutes</span><span class="timer" data-sec="180"><span class="tv" aria-live="off">3:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span><div class="poll-links"><a href="https://live.wonyongpark.com/?room=7940" target="_blank" rel="noopener">Join room 7940</a><a href="https://live.wonyongpark.com/?present&amp;control&amp;room=7940" target="_blank" rel="noopener">Lecturer controls</a></div></div>
+  <div class="poll-frame"><iframe data-live-poll title="What is qualitative analysis mostly about?" src="https://live.wonyongpark.com/?embed&amp;room=7940&amp;q=1" allow="fullscreen" loading="lazy"></iframe></div>
+  <details class="poll-prompt"><summary>Read the question</summary>
+    <div class="poll-copy">
+      <p class="pq">What is qualitative analysis mostly about?</p>
+      <ol class="popts"><li><span class="ol" aria-hidden="true">A</span>Summarising what participants said</li><li><span class="ol" aria-hidden="true">B</span>Interpreting what participants meant</li><li><span class="ol" aria-hidden="true">C</span>Spotting what comes up most often</li><li><span class="ol" aria-hidden="true">D</span>Organising data into categories</li></ol>
+    </div>
+  </details>
+  <aside class="notes">Use Lecturer controls to open answering, give students one minute, then close answering and show results. Leave the opening chart visible when you move on so it is ready for the closing comparison. Run before any content, so answers show what students bring with them. All four answers are partly true; that is the point. Expect many votes for "spotting what comes up most often". Talking points: counting is not wrong, but in qualitative analysis something said once can matter more than something said ten times. Miles et al. treat analysis as condensation, display and drawing conclusions, and coding as "deep reflection" on meaning (we see both later). Summarising and organising are real parts of the work (condensation), but they serve interpretation: we organise data so we can say what it means. Do not settle it now; tell students we will vote again at the end and see if anything moved.</aside>
 </div></section>
 <!-- 3 -->
 <section class="frame"><div data-n="3" class="slide">
@@ -656,70 +655,29 @@ table.tb.plan td:first-child{font-weight:600}
 
 <!-- 15 -->
 <section class="frame"><div data-n="15" class="slide dark act poll">
-  <div class="ahead"><span class="an">Live poll 2</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Everyone, on phones</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 minutes</span><span class="timer" data-sec="180"><span class="tv" aria-live="off">3:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
-  <div class="exd pex">“When the discussion is fast, I’m too busy preparing one sentence in my head. When it’s ready, they’re talking about something else.”<cite>Student L, third term (illustrative)</cite></div>
-  <p class="pq sm">Which code fits this line best?</p>
-  <div class="pg">
-    <div><ol class="popts"><li><span class="ol">A</span><span>Anxiety</span><span class="bar" aria-hidden="true"></span></li><li><span class="ol">B</span><span>Rehearsing before speaking</span><span class="bar" aria-hidden="true"></span></li><li><span class="ol">C</span><span>Language proficiency</span><span class="bar" aria-hidden="true"></span></li><li><span class="ol">D</span><span>Losing the thread</span><span class="bar" aria-hidden="true"></span></li></ol></div>
-    <dl class="pspec"><p class="lb">Live poll spec (placeholder until built)</p><dt>Type</dt><dd>Multiple choice, one answer each</dd><dt>Display</dt><dd>Bar chart, hidden until the tutor reveals it</dd><dt>Timing</dt><dd>1 min voting, 2 min discussion</dd><dt>Students</dt><dd>Same join as poll 1; answers anonymous</dd><dt>Watch for</dt><dd>A split vote. That is the result we want</dd></dl>
-  </div>
-  <script type="application/json" class="poll-spec">{
- "id": "w1-poll-2",
- "slide": "right after 'What is a code?'",
- "type": "multiple_choice",
- "prompt_extract": {
-  "text": "When the discussion is fast, I’m too busy preparing one sentence in my head. When it’s ready, they’re talking about something else.",
-  "speaker": "Student L, third term (illustrative)"
- },
- "question": "Which code fits this line best?",
- "options": [
-  "Anxiety",
-  "Rehearsing before speaking",
-  "Language proficiency",
-  "Losing the thread"
- ],
- "maxChoices": 1,
- "anonymous": true,
- "display": "bar_chart",
- "showResults": "on_tutor_reveal",
- "votingSeconds": 60,
- "discussionSeconds": 120
-}</script>
-  <aside class="notes">Straight after the definition of a code. Open voting, reveal after a minute. Expect votes spread across all four. Talking points: each option is a defensible label, but they label different things. ANXIETY is inferred: Student L never says they are worried. LANGUAGE PROFICIENCY is the researcher's explanation, not what she describes. LOSING THE THREAD is the consequence. REHEARSING BEFORE SPEAKING is the action she actually describes. If the class splits, the problem is not the data: it is that nobody agreed what each code means. That is why codes need definitions, with "use when" and "do not use when". We come back to this line on the slide about defining codes, where the REHEARSING entry settles it.</aside>
+  <div class="ahead"><span class="an">Live poll 2</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Everyone, on phones</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 minutes</span><span class="timer" data-sec="180"><span class="tv" aria-live="off">3:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span><span class="am">Student L, third term (illustrative)</span><div class="poll-links"><a href="https://live.wonyongpark.com/?room=7940" target="_blank" rel="noopener">Join room 7940</a><a href="https://live.wonyongpark.com/?present&amp;control&amp;room=7940" target="_blank" rel="noopener">Lecturer controls</a></div></div>
+  <div class="poll-frame"><iframe data-live-poll title="Which code fits this line best?" src="https://live.wonyongpark.com/?embed&amp;room=7940&amp;q=2" allow="fullscreen" loading="lazy"></iframe></div>
+  <details class="poll-prompt"><summary>Read the question</summary>
+    <div class="poll-copy">
+      <p class="pq">Which code fits this line best?</p>
+      <blockquote>“When the discussion is fast, I’m too busy preparing one sentence in my head. When it’s ready, they’re talking about something else.”<cite>Student L, third term (illustrative)</cite></blockquote>
+      <ol class="popts"><li><span class="ol" aria-hidden="true">A</span>Anxiety</li><li><span class="ol" aria-hidden="true">B</span>Rehearsing before speaking</li><li><span class="ol" aria-hidden="true">C</span>Language proficiency</li><li><span class="ol" aria-hidden="true">D</span>Losing the thread</li></ol>
+    </div>
+  </details>
+  <aside class="notes">Use Lecturer controls to open answering, give students one minute, then close answering and show results. Straight after the definition of a code. Expect votes spread across all four. Talking points: each option is a defensible label, but they label different things. ANXIETY is inferred: Student L never says they are worried. LANGUAGE PROFICIENCY is the researcher's explanation, not what she describes. LOSING THE THREAD is the consequence. REHEARSING BEFORE SPEAKING is the action she actually describes. If the class splits, the problem is not the data: it is that nobody agreed what each code means. That is why codes need definitions, with "use when" and "do not use when". We come back to this line on the slide about defining codes, where the REHEARSING entry settles it.</aside>
 </div></section>
 <!-- 16 -->
 <section class="frame"><div data-n="16" class="slide dark act poll">
-  <div class="ahead"><span class="an">Live poll 3</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Everyone, on phones</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4 minutes</span><span class="timer" data-sec="240"><span class="tv" aria-live="off">4:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
-  <div class="exd pex">“In my first year I waited for a gap, and the gap never came. Now I just start talking, even if my sentence isn’t perfect. And when the tutor asks me directly, honestly, it’s a relief.”<cite>Student N, fourth term (illustrative)</cite></div>
-  <p class="pq sm">Give this a code in 1 to 3 words.</p>
-  <div class="pg">
-    <div class="pcloud" aria-hidden="true"><span style="font-size:30px">word cloud</span><span>of everyone’s codes</span><span style="font-size:24px">appears here</span></div>
-    <dl class="pspec"><p class="lb">Live poll spec (placeholder until built)</p><dt>Type</dt><dd>Open text, 1 to 3 words, up to 2 answers each</dd><dt>Display</dt><dd>Word cloud, live as answers arrive; same answers merge and grow</dd><dt>Timing</dt><dd>1.5 min answering, 2.5 min discussion</dd><dt>Tutor</dt><dd>Can hide an answer; can show the full list instead of the cloud</dd><dt>Keep</dt><dd>Save the answers to show again in seminar step 1.3</dd></dl>
-  </div>
-  <script type="application/json" class="poll-spec">{
- "id": "w1-poll-3",
- "slide": "right after poll 2",
- "type": "open_text",
- "prompt_extract": {
-  "text": "In my first year I waited for a gap, and the gap never came. Now I just start talking, even if my sentence isn’t perfect. And when the tutor asks me directly, honestly, it’s a relief.",
-  "speaker": "Student N, fourth term (illustrative)"
- },
- "question": "Give this a code in 1 to 3 words.",
- "maxWords": 3,
- "maxAnswersPerStudent": 2,
- "anonymous": true,
- "display": "word_cloud",
- "merge": "case-insensitive, trimmed, ignore punctuation",
- "showResults": "live",
- "votingSeconds": 90,
- "discussionSeconds": 150,
- "tutorControls": [
-  "hide_answer",
-  "toggle_list_view"
- ],
- "keepResults": true
-}</script>
-  <aside class="notes">Open text, so answers appear as a word cloud while people type. Give about 90 seconds. Talking points: look how many different codes one short extract produces. Pick out a few kinds: the student's own words ("THE GAP NEVER CAME"), actions (JUST STARTING TO TALK, JUMPING IN), feelings (RELIEF), change over time (GETTING BRAVER). None of these is wrong; they look at different things, and in a few minutes we give these kinds names (In Vivo, Process, Emotion). Point back to poll 1: the biggest word in the cloud is only the most common code, not the best one. This is exactly what happens when two people code the same transcript, which students do with a partner in seminar step 1.3.</aside>
+  <div class="ahead"><span class="an">Live poll 3</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Everyone, on phones</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4 minutes</span><span class="timer" data-sec="240"><span class="tv" aria-live="off">4:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span><span class="am">Student N, fourth term (illustrative)</span><div class="poll-links"><a href="https://live.wonyongpark.com/?room=7940" target="_blank" rel="noopener">Join room 7940</a><a href="https://live.wonyongpark.com/?present&amp;control&amp;room=7940" target="_blank" rel="noopener">Lecturer controls</a></div></div>
+  <div class="poll-frame"><iframe data-live-poll title="Give this a code in 1 to 3 words." src="https://live.wonyongpark.com/?embed&amp;room=7940&amp;q=3" allow="fullscreen" loading="lazy"></iframe></div>
+  <details class="poll-prompt"><summary>Read the question</summary>
+    <div class="poll-copy">
+      <p class="pq">Give this a code in 1 to 3 words.</p>
+      <blockquote>“In my first year I waited for a gap, and the gap never came. Now I just start talking, even if my sentence isn’t perfect. And when the tutor asks me directly, honestly, it’s a relief.”<cite>Student N, fourth term (illustrative)</cite></blockquote>
+      <p>Submit up to two codes.</p>
+    </div>
+  </details>
+  <aside class="notes">Use Lecturer controls to open answering. Allow 90 seconds, then close answering. The cloud counts individual words. Use Card wall in Lecturer controls to read the full codes, and keep the responses for seminar step 1.3. Talking points: look how many different codes one short extract produces. Pick out a few kinds: the student's own words ("THE GAP NEVER CAME"), actions (JUST STARTING TO TALK, JUMPING IN), feelings (RELIEF), change over time (GETTING BRAVER). None of these is wrong; they look at different things, and in a few minutes we give these kinds names (In Vivo, Process, Emotion). Point back to poll 1: the biggest word in the cloud is only the most common code, not the best one. This is exactly what happens when two people code the same transcript, which students do with a partner in seminar step 1.3.</aside>
 </div></section>
 <!-- 17 -->
 <section class="frame"><div data-n="17" class="slide">
@@ -886,9 +844,9 @@ table.tb.plan td:first-child{font-weight:600}
 </div></section>
 
 <!-- 27 -->
-<section class="frame"><div data-n="27" class="slide">
-  <h1 class="t">Key takeaways</h1>
-  <div class="vc" style="--vc-mb:28px">
+<section class="frame"><div data-n="27" class="slide poll-recap">
+  <h1 class="t poll-takeaways">Key takeaways</h1>
+  <div class="vc poll-takeaways" style="--vc-mb:28px">
   <ol class="kt">
     <li data-s="1"><span class="num">1</span><div><b>Qualitative data are already interpreted.</b><p>Their strengths, such as context, richness and meaning, depend on careful analysis.</p></div></li>
     <li data-s="2"><span class="num">2</span><div><b>Analysis runs in three concurrent flows.</b><p>Condensation, display and conclusions, looping with data collection.</p></div></li>
@@ -896,7 +854,20 @@ table.tb.plan td:first-child{font-weight:600}
     <li data-s="4"><span class="num">4</span><div><b>A code list needs structure and definitions.</b><p>Start lists change; revise, subcode and define as you go.</p></div></li>
   </ol>
   </div>
-  <aside class="notes">Four points to carry into the seminar. Then re-open live poll 1 (“What is qualitative analysis mostly about?”) and show the new bar chart next to the first round. Expect a shift towards interpreting meaning; ask one or two students what changed their vote. About 3 minutes.</aside>
+
+  <section class="poll-followup poll-final" data-s="5" aria-label="Closing vote">
+    <h1 class="t">Closing vote</h1>
+    <div class="poll-links"><a href="https://live.wonyongpark.com/?room=7940" target="_blank" rel="noopener">Join room 7940</a><a href="https://live.wonyongpark.com/?present&amp;control&amp;room=7940" target="_blank" rel="noopener">Lecturer controls</a></div>
+    <div class="poll-frame"><iframe data-live-poll title="What is qualitative analysis mostly about? (Closing vote)" src="https://live.wonyongpark.com/?embed&amp;room=7940&amp;q=4" allow="fullscreen" loading="lazy"></iframe></div>
+  </section>
+  <section class="poll-followup poll-compare" data-s="6" aria-label="Opening and closing vote results">
+    <h1 class="t">Opening and closing results</h1>
+    <div class="poll-comparison">
+      <section><h2>Opening vote</h2><div class="poll-frame"><iframe tabindex="-1" inert title="Opening vote results" src="https://live.wonyongpark.com/?embed&amp;room=7940&amp;q=1" allow="fullscreen" loading="lazy"></iframe></div></section>
+      <section><h2>Closing vote</h2><div class="poll-frame"><iframe tabindex="-1" inert title="Closing vote results" src="https://live.wonyongpark.com/?embed&amp;room=7940&amp;q=4" allow="fullscreen" loading="lazy"></iframe></div></section>
+    </div>
+  </section>
+  <aside class="notes">After the four takeaways, advance once to the closing vote. In Lecturer controls, open answering, give students a minute, then close answering and show results. Advance once more to compare the two rounds. If a chart is hidden, use Show results for that question in Lecturer controls. Ask one or two students what changed their vote. About 3 minutes.</aside>
 </div></section>
 
 <!-- 28 -->
@@ -1025,6 +996,7 @@ table.tb.plan td:first-child{font-weight:600}
   addEventListener('keydown',function(ev){
     if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
     var k=ev.key;
+    if((k===' '||k==='Enter')&&ev.target.closest?.('.poll-prompt summary, .poll-links a'))return;
     if(k==='o'||k==='O'||k==='Escape'&&!document.fullscreenElement&&present===false){setPresent(!present);return;}
     if(k==='f'||k==='F'){if(!document.fullscreenElement){root.requestFullscreen&&root.requestFullscreen();}else{document.exitFullscreen();}return;}
     if(k==='s'||k==='S'){spk.classList.toggle('on');return;}
@@ -1037,7 +1009,7 @@ table.tb.plan td:first-child{font-weight:600}
     else if(k==='a'||k==='A'){show(frames[idx],frames[idx]._max);}
   });
   deck.addEventListener('click',function(ev){
-    if(ev.target.closest('a')||ev.target.closest('.timer'))return;
+    if(ev.target.closest('a, .timer, .poll-prompt'))return;
     if(!present){var f=ev.target.closest('.frame');if(f){frames[idx].classList.remove('cur');idx=frames.indexOf(f);setPresent(true);}return;}
     if(ev.clientX<innerWidth*0.15)prev();else next();
   });
@@ -1111,5 +1083,6 @@ table.tb.plan td:first-child{font-weight:600}
   });
 })();
 </script>
+<script data-live-poll-adapter src="https://live.wonyongpark.com/embed.js" defer></script>
 </body>
 </html>
