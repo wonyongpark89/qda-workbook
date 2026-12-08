@@ -1,10 +1,9 @@
 import * as store from './store.js';
-import { esc, $, $$, fmtTime, words, getJSON } from './util.js';
+import { esc, $, $$, fmtTime } from './util.js';
 import { icon } from './icons.js';
-import { getContent, getScript, notice } from './app.js';
+import { getContent, notice } from './app.js';
 import { coding, compare } from './coding-views.js';
 import { codebookView, reviseView } from './codebook-views.js';
-import { renderTranscript } from './transcript.js';
 import { partViews } from './part-views.js';
 import { portfolioHTML } from './portfolio.js';
 import { allScripts } from './analysis.js';
@@ -23,7 +22,7 @@ function join(root) {
       <div class="join-intro">
         <p class="join-course">EDUC6530 · Qualitative data analysis</p>
         <h1>Coding Workbook</h1>
-        <p class="lede">Work through a small interview study step by step: read, jot, code, compare, revise and memo. Your work is kept as you go.</p>
+        <p class="lede">Work through a small interview study step by step: code two transcripts, find themes, and check what you think you found. Your work is saved as you go.</p>
       </div>
       <form class="join-form" novalidate>
         <div class="field">
@@ -142,7 +141,6 @@ function dashboard(root) {
           <section class="side-block">
             <h2>So far</h2>
             <dl class="tally">
-              <div><dt>Jottings</dt><dd>${s.jottings.length}</dd></div>
               <div><dt>Coded segments</dt><dd>${s.segments.length}</dd></div>
               <div><dt>Codes in use</dt><dd>${new Set(s.segments.flatMap((x) => x.codeIds.map((id) => store.resolveCode(id)?.id))).size}</dd></div>
               <div><dt>Codebook changes</dt><dd>${s.codebook.log.length}</dd></div>
@@ -202,7 +200,7 @@ function step(root, id) {
   store.update((s) => { s.lastStep = id; }, { silent: true });
   root.classList.add(`kind-${st.kind}`);
   const body = stepShell(root, st, '<div class="loading" aria-busy="true"><span></span><span></span><span></span></div>');
-  const kinds = { brief, quickcheck, jottings, codebook: codebookView, coding, compare, revise: reviseView, memo, ...partViews };
+  const kinds = { brief, codebook: codebookView, coding, compare, revise: reviseView, ...partViews };
   return kinds[st.kind](body, st);
 }
 
@@ -215,9 +213,8 @@ function brief(body) {
   body.innerHTML = `
     <section class="brief">
       <div class="rq">
-        <h2>Research question</h2>
-        <p class="rq-text">${esc(study.researchQuestion)}</p>
-        <ul class="subq">${study.subQuestions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+        <h2>Research questions</h2>
+        <ol class="rq-list">${study.researchQuestions.map((q, i) => `<li><span class="rq-n">RQ${i + 1}</span> <span class="rq-text">${esc(q)}</span></li>`).join('')}</ol>
       </div>
       <div class="brief-design">
         <h2>The study</h2>
@@ -226,19 +223,19 @@ function brief(body) {
       </div>
 
       <div class="brief-people">
-        <h2>The five teachers</h2>
+        <h2>The two students</h2>
         <table class="table people">
-          <thead><tr><th scope="col">Script</th><th scope="col">Teacher</th><th scope="col">Subject</th><th scope="col">Experience</th><th scope="col">Role</th><th scope="col">School</th></tr></thead>
+          <thead><tr><th scope="col">Transcript</th><th scope="col">Student</th><th scope="col">First language</th><th scope="col">Programme</th><th scope="col">Time in the UK</th></tr></thead>
           <tbody>${study.participants.map((p) => `
-            <tr><td><span class="script-tag">${p.script}</span></td><th scope="row">${esc(p.name)}</th><td>${esc(p.subject)}</td><td>${esc(p.experience)}</td><td>${esc(p.role)}</td><td>${esc(p.school)}</td></tr>`).join('')}
+            <tr><td><span class="script-tag">${p.script}</span></td><th scope="row">${esc(p.name)}</th><td>${esc(p.firstLanguage)}</td><td>${esc(p.programme)}</td><td>${esc(p.time)}</td></tr>`).join('')}
           </tbody>
         </table>
-        <p class="muted small">You will meet Helen and Marcus in Session 1. Aisha and Peter come between sessions, and Sofia in Session 2.</p>
+        <p class="muted small">You code both transcripts in Session 1, and use them to build and check a claim in Session 2.</p>
       </div>
 
       <div class="model-wrap">
         <h2>How the analysis works</h2>
-        <p class="muted">${esc(study.model.caption)}. Select a part of the model.</p>
+        <p class="muted">${esc(study.model.caption)}. Click a part of the diagram.</p>
         <div class="model">
           <svg class="model-lines" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
             <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -267,188 +264,9 @@ function brief(body) {
   }));
 }
 
-// ===== 1.1 Quick check ================================================================
-
-function quickcheck(body) {
-  const { quickcheck: qc } = getContent();
-  const s = store.getState();
-  const ans = (id) => s.answers[id]?.value;
-  body.innerHTML = `<ol class="qc">${qc.questions.map((q, i) => `
-    <li class="qc-item" data-q="${q.id}">
-      <h2 class="qc-prompt" id="p-${q.id}"><span class="qc-n">${i + 1}</span>${esc(q.prompt)}</h2>
-      ${q.type === 'text' ? `
-        <p class="hint" id="h-${q.id}">${esc(q.hint)}</p>
-        <textarea class="input" rows="3" aria-labelledby="p-${q.id}" aria-describedby="h-${q.id}" data-text="${q.id}">${esc(ans(q.id) || '')}</textarea>`
-      : `
-        <fieldset class="choices" aria-labelledby="p-${q.id}">
-          ${q.options.map((o, k) => `<label class="choice"><input type="radio" name="${q.id}" value="${k}" ${ans(q.id) === k ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}
-        </fieldset>
-        <div class="explain" ${ans(q.id) == null ? 'hidden' : ''}></div>`}
-    </li>`).join('')}</ol>`;
-
-  const showExplain = (q, v) => {
-    const el = $(`[data-q="${q.id}"] .explain`, body);
-    el.hidden = false;
-    el.className = 'explain ' + (v === q.answer ? 'is-match' : 'is-other');
-    el.innerHTML = `<strong>${v === q.answer ? 'That’s the authors’ framing.' : 'The authors frame it differently.'}</strong> ${esc(q.explain)}`;
-  };
-  qc.questions.filter((q) => q.type === 'choice' && ans(q.id) != null).forEach((q) => showExplain(q, ans(q.id)));
-
-  body.addEventListener('input', (e) => {
-    const id = e.target.dataset.text;
-    if (id) store.update((st) => { st.answers[id] = { value: e.target.value, at: store.now() }; });
-  });
-  body.addEventListener('change', (e) => {
-    if (e.target.type !== 'radio') return;
-    const q = qc.questions.find((x) => x.id === e.target.name);
-    const v = Number(e.target.value);
-    store.update((st) => { st.answers[q.id] = { value: v, at: store.now() }; });
-    showExplain(q, v);
-  });
-}
-
-// ===== 1.2 Jottings ===================================================================
-
-async function jottings(body, st) {
-  const script = await getScript(st.script);
-  const draw = (focusId) => {
-    const s = store.getState();
-    const mine = s.jottings.filter((j) => j.scriptId === script.id);
-    body.innerHTML = `
-      <div class="reader">
-        <div class="reader-head">
-          <div>
-            <h2>${esc(script.title)}</h2>
-            <p class="muted small">${esc(script.meta)}</p>
-          </div>
-          <p class="count" aria-live="polite">${mine.length} jotting${mine.length === 1 ? '' : 's'}</p>
-        </div>
-        ${renderTranscriptLocal(script, s, {
-          numberAction: true,
-          margin: (i) => mine.filter((j) => j.turn === i).map((j) => `
-            <div class="jot">
-              <textarea class="jot-text" data-jot-id="${j.id}" rows="2" aria-label="Jotting on paragraph ${i + 1}" placeholder="Hunch, question, reaction…">${esc(j.text)}</textarea>
-              <button class="btn-icon jot-del" data-jot-del="${j.id}" aria-label="Delete jotting">${icon('x')}</button>
-            </div>`).join(''),
-        })}
-      </div>`;
-    $$('.jot-text', body).forEach(autosize);
-    if (focusId) $(`[data-jot-id="${focusId}"]`, body)?.focus();
-  };
-  draw();
-  body.addEventListener('click', (e) => {
-    const add = e.target.closest('[data-jot]');
-    if (add) {
-      const id = store.uid('jot');
-      store.update((s) => { s.jottings.push({ id, scriptId: script.id, turn: Number(add.dataset.jot), text: '', at: store.now() }); });
-      draw(id);
-      return;
-    }
-    const del = e.target.closest('[data-jot-del]');
-    if (del) { store.update((s) => { s.jottings = s.jottings.filter((j) => j.id !== del.dataset.jotDel); }); draw(); }
-  });
-  body.addEventListener('input', (e) => {
-    const id = e.target.dataset.jotId;
-    if (!id) return;
-    autosize(e.target);
-    store.update((s) => { const j = s.jottings.find((x) => x.id === id); if (j) { j.text = e.target.value; j.at = store.now(); } }, { silent: true });
-  });
-  body.addEventListener('focusout', (e) => {
-    const id = e.target.dataset?.jotId;
-    if (id && !e.target.value.trim()) {
-      setTimeout(() => {
-        if (document.activeElement?.closest?.('[data-jot-del]')) return;
-        store.update((s) => { s.jottings = s.jottings.filter((j) => j.id !== id || j.text.trim()); });
-        draw();
-      }, 120);
-    }
-  });
-}
-
-const renderTranscriptLocal = (script, state, o) => renderTranscript({ script, state, ...o });
-
 export function autosize(el) {
   el.style.height = 'auto';
   el.style.height = el.scrollHeight + 2 + 'px';
-}
-
-// ===== 2.6 Memo =========================================================================
-
-async function memo(body, st) {
-  const scripts = await allScripts();
-  const s0 = store.getState();
-  if (!s0.memos[st.memoId]) store.update((s) => { s.memos[st.memoId] = { body: '', linkedSegmentIds: [], at: store.now() }; }, { silent: true });
-
-  const segLine = (seg, linked) => {
-    const codes = seg.codeIds.map((id) => store.resolveCode(id)).filter(Boolean);
-    return `<li class="seg-pick">
-      <label><input type="checkbox" data-link="${seg.id}" ${linked ? 'checked' : ''}>
-        <span class="seg-pick-body">
-          <span class="seg-quote">“${esc(seg.text.length > 140 ? seg.text.slice(0, 140) + '…' : seg.text)}”</span>
-          <span class="seg-meta">${esc(scripts[seg.scriptId]?.participant || seg.scriptId)}, para ${seg.turn + 1}
-            ${codes.map((c) => `<span class="chip chip-sm" style="--c:${c.color}">${esc(c.label)}</span>`).join('')}
-            ${seg.flag ? `<span class="chip chip-sm chip-flag">${icon('flag')} doesn’t fit</span>` : ''}</span>
-        </span></label></li>`;
-  };
-
-  const drawLinks = () => {
-    const s = store.getState();
-    const m = s.memos[st.memoId];
-    const q = ($('#segq', body)?.value || '').toLowerCase();
-    const list = s.segments.filter((g) => !q || g.text.toLowerCase().includes(q)
-      || g.codeIds.some((id) => (store.resolveCode(id)?.label || '').toLowerCase().includes(q)));
-    $('.linked-count', body).textContent = `${m.linkedSegmentIds.length} linked`;
-    $('.seg-picks', body).innerHTML = list.length
-      ? list.map((g) => segLine(g, m.linkedSegmentIds.includes(g.id))).join('')
-      : `<li class="muted small">${s.segments.length ? 'No segments match.' : 'Code some of Script A or B first, then link segments here.'}</li>`;
-  };
-
-  const m = store.getState().memos[st.memoId];
-  body.innerHTML = `
-    <div class="memo">
-      <div class="memo-main">
-        <div class="prompts" aria-label="Prompts">
-          <p class="small muted">Prompts. Select one to add it to your memo.</p>
-          ${st.prompts.map((p) => `<button class="prompt" type="button" data-prompt="${esc(p)}">${icon('plus')} ${esc(p)}</button>`).join('')}
-        </div>
-        <label class="sr-only" for="memo-body">Memo</label>
-        <textarea id="memo-body" class="input memo-text" placeholder="Start with what you noticed…">${esc(m.body)}</textarea>
-        <p class="wc small muted" aria-live="polite">${words(m.body)} words</p>
-      </div>
-      <aside class="memo-side">
-        <div class="memo-side-head"><h2>Evidence</h2><span class="linked-count small muted"></span></div>
-        <label class="sr-only" for="segq">Search your coded segments</label>
-        <input id="segq" class="input input-sm" placeholder="Search segments or codes">
-        <ul class="seg-picks"></ul>
-      </aside>
-    </div>`;
-  drawLinks();
-  const ta = $('#memo-body', body);
-  ta.addEventListener('input', () => {
-    $('.wc', body).textContent = `${words(ta.value)} words`;
-    store.update((s) => { s.memos[st.memoId].body = ta.value; s.memos[st.memoId].at = store.now(); }, { silent: true });
-  });
-  $('#segq', body).addEventListener('input', drawLinks);
-  body.addEventListener('click', (e) => {
-    const p = e.target.closest('[data-prompt]');
-    if (!p) return;
-    const add = (ta.value.trim() ? '\n\n' : '') + p.dataset.prompt + '\n';
-    ta.value = ta.value.replace(/\s+$/, '') + add;
-    ta.dispatchEvent(new Event('input'));
-    ta.focus();
-    ta.setSelectionRange(ta.value.length, ta.value.length);
-  });
-  body.addEventListener('change', (e) => {
-    const id = e.target.dataset.link;
-    if (!id) return;
-    store.update((s) => {
-      const L = s.memos[st.memoId].linkedSegmentIds;
-      const k = L.indexOf(id);
-      if (e.target.checked && k < 0) L.push(id);
-      if (!e.target.checked && k >= 0) L.splice(k, 1);
-    }, { silent: true });
-    $('.linked-count', body).textContent = `${store.getState().memos[st.memoId].linkedSegmentIds.length} linked`;
-  });
 }
 
 // ===== Print / portfolio =================================================================

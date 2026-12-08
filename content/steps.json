@@ -3,7 +3,7 @@
     {
       "id": "0",
       "title": "Study brief",
-      "summary": "The research question, the five teachers and the analysis model you will follow.",
+      "summary": "The research questions and the two students. Read before Session 1.",
       "steps": [
         {
           "id": "0",
@@ -11,340 +11,140 @@
           "phase": "pre",
           "minutes": 10,
           "kind": "brief",
-          "reading": "Ch. 1: The Nature of Qualitative Data; Our View of Qualitative Data Analysis",
+          "reading": "Ch. 1: The Nature of Qualitative Data",
           "instructions": [
-            "Read the research question and meet the five teachers. You will work with their interview transcripts across both sessions.",
-            "Then open each part of the analysis model. Each part links to the workbook steps where you will do that kind of work."
+            "Read the two research questions and meet the two students. You will work with their interview transcripts across both sessions.",
+            "Then click each part of the diagram. Each part links to the steps where you will do that kind of work."
           ]
         }
       ]
     },
     {
       "id": "1",
-      "title": "Getting ready",
-      "summary": "Before Session 1. About 40 minutes in total.",
+      "title": "Coding",
+      "summary": "Session 1 seminar. Code both transcripts and improve your codes.",
       "steps": [
         {
           "id": "1.1",
-          "title": "Quick check",
-          "phase": "pre",
-          "minutes": 15,
-          "kind": "quickcheck",
-          "reading": "Ch. 1: General Nature; Strengths of Qualitative Data; Our View of Qualitative Data Analysis",
+          "title": "Meet the codebook",
+          "phase": "in",
+          "minutes": 10,
+          "kind": "codebook",
+          "reading": "Ch. 4: First Cycle Codes and Coding",
           "instructions": [
-            "Five short questions on the nature of qualitative data and on what analysis involves. Write a sentence or two for each.",
-            "Nothing is graded. Your answers are saved and we will use a few of them to open Session 1."
+            "A code is a short label for what a piece of the data is about. This starter codebook has six codes. Read each one and its definition.",
+            "You can add your own codes at any time. Every change you make is saved with your reason, so you can see later how your thinking changed."
           ]
         },
         {
           "id": "1.2",
-          "title": "First read of Script A",
-          "phase": "pre",
-          "minutes": 25,
-          "kind": "jottings",
-          "script": "A",
-          "reading": "Ch. 4: Data Processing and Preparation; Jottings",
+          "title": "Code Transcript 1",
+          "phase": "in",
+          "minutes": 20,
+          "kind": "coding",
+          "script": "1",
+          "reading": "Ch. 4: First Cycle Coding Examples",
           "instructions": [
-            "Read Helen’s interview all the way through once without stopping.",
-            "On a second read, add jottings: quick notes in the margin about anything that strikes you. A hunch, a question, a reaction, a phrase you want to remember. Select a paragraph number to add a jotting to it.",
-            "Do not code yet. Aim for six to ten jottings."
+            "Read Mina’s interview once all the way through. Then go back and code it.",
+            "To code, select some of Mina’s words and pick a code from the list that appears. One passage can have more than one code.",
+            "If nothing fits, type a new code name and create it. Code a phrase, a sentence or a whole answer: just be ready to say why."
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Compare with a partner",
+          "phase": "in",
+          "minutes": 15,
+          "kind": "compare",
+          "script": "1",
+          "reading": "Ch. 4: Revising Codes",
+          "instructions": [
+            "Sit with a partner and put your codings of Transcript 1 side by side.",
+            "Find two or three paragraphs where you coded differently and note them in the table.",
+            "For each one, ask: did we read the data differently, or is the code’s definition unclear? No partner? Use the sample coding instead."
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Improve your codes",
+          "phase": "in",
+          "minutes": 15,
+          "kind": "revise",
+          "reading": "Ch. 4: Definitions of Codes",
+          "instructions": [
+            "Use what you found with your partner. For each code you used, write a clearer definition and say when to use it and when not to.",
+            "Merge codes that mean the same thing, split a code that is doing two jobs, and remove codes you didn’t need. Give a short reason each time."
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Code Transcript 2",
+          "phase": "in",
+          "minutes": 20,
+          "kind": "coding",
+          "script": "2",
+          "allowFlag": true,
+          "reading": "Ch. 4: Coding Advice",
+          "instructions": [
+            "Code Karim’s interview with your improved codes. Start in class and finish before Session 2.",
+            "If a passage seems important but no code fits, flag it as “doesn’t fit” instead of forcing a code onto it. These flags are often where the interesting ideas are."
           ]
         }
       ]
     },
     {
       "id": "2",
-      "title": "First-cycle coding",
-      "summary": "Session 1 seminar, with Script B to finish afterwards.",
+      "title": "From codes to claims",
+      "summary": "Session 2 seminar. Find themes, compare the two students, and check a claim.",
       "steps": [
         {
           "id": "2.1",
-          "title": "Meet the codebook",
-          "phase": "in",
-          "minutes": 10,
-          "kind": "codebook",
-          "reading": "Ch. 4: First-Cycle Codes and Coding; Creating Codes; Structure and Unity in Code Lists",
-          "instructions": [
-            "This is a starter codebook of nine codes. Read each code and its definition.",
-            "Notice the different kinds: descriptive, process, emotion and in vivo codes. Which kind would you reach for first?",
-            "You can add your own codes now, or wait until you meet something in the data that the list does not cover. Every change you make is logged with your reason; the log becomes part of your audit trail."
-          ]
-        },
-        {
-          "id": "2.2",
-          "title": "Code Script A",
-          "phase": "in",
-          "minutes": 30,
-          "kind": "coding",
-          "script": "A",
-          "reading": "Ch. 4: First-Cycle Coding Examples; Levels of Coding Detail",
-          "instructions": [
-            "Select a stretch of Helen’s words, then pick a code from the list that appears. You can apply more than one code to the same passage.",
-            "If nothing fits, type a new code name in the list and create it there.",
-            "Decide how much to select. A phrase, a sentence, a whole answer? There is no single right size, but be consistent and be ready to say why."
-          ]
-        },
-        {
-          "id": "2.3",
-          "title": "Compare with a partner",
-          "phase": "in",
-          "minutes": 15,
-          "kind": "compare",
-          "script": "A",
-          "reading": "Ch. 4: Revising Codes; Definitions of Codes",
-          "instructions": [
-            "Sit next to a partner with both of your Script A codings on screen.",
-            "Find two or three paragraphs where you coded differently and record each one in the table: your codes fill in automatically, you add your partner’s.",
-            "For each, decide: is it a different reading of the data, or a code that needs a sharper definition? You will use these decisions in the next step.",
-            "No partner? Show the sample coding instead and compare against that."
-          ]
-        },
-        {
-          "id": "2.4",
-          "title": "Revise the codebook",
-          "phase": "in",
-          "minutes": 15,
-          "kind": "revise",
-          "reading": "Ch. 4: Definitions of Codes; Revising Codes",
-          "instructions": [
-            "For each code you have used, write a fuller definition: what it covers, when to use it, when not to use it, and an example from your own coding.",
-            "Merge codes that overlap, split codes that are doing two jobs, and retire codes you have not needed. Give a reason each time."
-          ]
-        },
-        {
-          "id": "2.5",
-          "title": "Code Script B",
-          "phase": "between",
-          "minutes": 30,
-          "kind": "coding",
-          "script": "B",
-          "allowFlag": true,
-          "reading": "Ch. 4: Coding Advice",
-          "instructions": [
-            "Code Marcus’s interview with your revised codebook. Start in class and finish at home if you need to.",
-            "When a passage seems important but does not fit any code, flag it as “doesn’t fit” rather than forcing a code onto it. These flags are often where the interesting analysis starts."
-          ]
-        },
-        {
-          "id": "2.6",
-          "title": "Memo 1",
-          "phase": "between",
-          "minutes": 20,
-          "kind": "memo",
-          "memoId": "memo-1",
-          "reading": "Ch. 4: Analytic Memoing",
-          "instructions": [
-            "Write your first analytic memo. A memo is a short piece of thinking on paper, written to yourself: what you are noticing, what puzzles you, what you suspect.",
-            "Use the prompts if they help. Link the coded segments that prompted your thinking so you can find them again.",
-            "Aim for 200 to 400 words. It does not need to be polished."
-          ],
-          "prompts": [
-            "What surprised you in Script A or B?",
-            "Which code was hardest to apply, and why?",
-            "Where do Helen and Marcus seem to agree, and where do they differ?",
-            "What did you flag as “doesn’t fit”, and what might it be?",
-            "What would you want to look for in Scripts C and D?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "3",
-      "title": "Building the dataset",
-      "summary": "Between sessions. About 2½ hours, spread over the fortnight.",
-      "steps": [
-        {
-          "id": "3.1",
-          "title": "Code Script C",
-          "phase": "between",
-          "minutes": 40,
-          "kind": "coding",
-          "script": "C",
-          "allowFlag": true,
-          "reading": "Ch. 4: Coding Advice",
-          "instructions": [
-            "Code Aisha’s interview with your revised codebook.",
-            "She is a head of department as well as a teacher. Watch for places where she speaks in one role and then the other.",
-            "Add codes when you need them, and flag passages that do not fit."
-          ]
-        },
-        {
-          "id": "3.2",
-          "title": "Code Script D",
-          "phase": "between",
-          "minutes": 40,
-          "kind": "coding",
-          "script": "D",
-          "allowFlag": true,
-          "reading": "Ch. 4: Coding Advice",
-          "instructions": [
-            "Code Peter’s interview.",
-            "By now your codebook should be settling. If you are still adding many new codes, pause and ask whether some of them are the same idea under different names."
-          ]
-        },
-        {
-          "id": "3.3",
-          "title": "Memo 2",
-          "phase": "between",
-          "minutes": 20,
-          "kind": "memo",
-          "memoId": "memo-2",
-          "reading": "Ch. 4: Analytic Memoing",
-          "instructions": [
-            "Write a memo on what Aisha and Peter add to the picture from Helen and Marcus.",
-            "Link the segments that support what you say."
-          ],
-          "prompts": [
-            "What does Aisha’s double role (teacher and leader) show that the others don’t?",
-            "Where does Peter’s long career make him see things differently?",
-            "Which of your codes now appear in all four scripts? Which in only one?",
-            "Has anything changed your mind since Memo 1?",
-            "What would you call the strongest pattern so far?"
-          ]
-        },
-        {
-          "id": "3.4",
-          "title": "Cluster codes into categories",
-          "phase": "between",
-          "minutes": 20,
-          "kind": "categories",
-          "reading": "Ch. 4: From Codes to Patterns; Ch. 11: Clustering",
-          "instructions": [
-            "Group your codes into a small number of categories. Drag each code into a category, or use the menu on the code.",
-            "Name each category so that the name says what the codes in it have in common.",
-            "Not every code has to belong somewhere. Leave stragglers in the tray and note why."
-          ]
-        },
-        {
-          "id": "3.5",
-          "title": "Draft pattern codes",
-          "phase": "between",
+          "title": "Group codes into themes",
+          "phase": "in2",
           "minutes": 20,
           "kind": "patterns",
           "reading": "Ch. 4: Second Cycle Coding: Pattern Codes",
           "instructions": [
-            "A pattern code is a more explanatory code that pulls first-cycle codes together into a theme, a cause or explanation, a relationship among people, or a theoretical construct.",
-            "Draft two or three. Name each, say what kind it is and what it claims, and attach the codes that belong to it.",
-            "Keep them provisional. You will test them in Session 2."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "4",
-      "title": "From patterns to conclusions",
-      "summary": "Session 2 seminar. Script E opens once you have written an assertion.",
-      "steps": [
-        {
-          "id": "4.1",
-          "title": "Pattern map",
-          "phase": "in2",
-          "minutes": 15,
-          "kind": "patternmap",
-          "reading": "Ch. 4: From Codes to Patterns",
-          "instructions": [
-            "The map shows, for each pattern code, how many coded segments support it in each script.",
-            "In groups of three or four, compare maps. Which patterns rest on one or two teachers? Which run across all four?",
-            "Refine names and descriptions here. Changes carry through to the next steps."
+            "A theme pulls several codes together into a bigger idea. For example, REHEARSING and FAST DISCUSSION might belong to a theme about the seminar moving faster than you can prepare.",
+            "Make two or three themes. Give each a name, say in a sentence what it is about, and pick the codes that belong to it."
           ]
         },
         {
-          "id": "4.2",
-          "title": "Assertions and propositions",
+          "id": "2.2",
+          "title": "Compare the two students",
+          "phase": "in2",
+          "minutes": 15,
+          "kind": "matrix",
+          "reading": "Ch. 4: Within-Case and Cross-Case Analysis",
+          "instructions": [
+            "This table is built from your own coding: the two students down the side, your themes across the top.",
+            "Switch between counts and quotes. Where are Mina and Karim alike? Where do they differ?",
+            "Write down one thing the table shows that you couldn’t see by reading one transcript at a time."
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Write a claim",
           "phase": "in2",
           "minutes": 15,
           "kind": "assertions",
           "reading": "Ch. 4: Assertions and Propositions",
           "instructions": [
-            "An assertion is a declarative statement summarising what you think is going on. A proposition connects two or more ideas, often as an if–then or because statement.",
-            "Write two or three. For each, attach the coded segments that are your evidence.",
-            "Then swap with a partner: can they find a segment that challenges yours?"
+            "A claim is one sentence saying what you think is going on, based on your themes.",
+            "Write one or two claims. For each, attach the coded passages that support it.",
+            "Then swap with a partner: can they find a passage that challenges yours?"
           ]
         },
         {
-          "id": "4.3",
-          "title": "Cross-case matrix",
+          "id": "2.4",
+          "title": "Check your claim",
           "phase": "in2",
-          "minutes": 10,
-          "kind": "matrix",
-          "reading": "Ch. 4: Within-Case and Cross-Case Analysis",
-          "instructions": [
-            "The matrix is built from your own coding: teachers down the side, pattern codes across the top.",
-            "Switch between counts and quotes. Group the teachers by career stage or by subject and see what changes.",
-            "Note one thing the matrix shows that you could not see script by script."
-          ]
-        },
-        {
-          "id": "4.4",
-          "title": "Tactics for generating meaning",
-          "phase": "in2",
-          "minutes": 10,
-          "kind": "tactics",
-          "reading": "Ch. 11: Tactics for Generating Meaning",
-          "instructions": [
-            "Here are the thirteen tactics from Chapter 11. Choose three you have used, or can use now on your matrix.",
-            "For each, record what it showed you. Be specific: name the codes, teachers or cells."
-          ]
-        },
-        {
-          "id": "4.5",
-          "title": "Testing with Script E",
-          "phase": "in2",
-          "minutes": 25,
+          "minutes": 20,
           "kind": "testing",
-          "script": "E",
-          "allowFlag": true,
-          "requires": "assertion",
           "reading": "Ch. 11: Tactics for Testing or Confirming Findings",
           "instructions": [
-            "Script E is Sofia, an art teacher in a small school with no marking policy at all. Code her interview first.",
-            "Then test each of your assertions against her account. Choose the testing tactics you used and decide: keep it, revise it, or drop it. Give a reason.",
-            "If you revise, rewrite the assertion. The original stays in your audit trail."
-          ]
-        },
-        {
-          "id": "4.6",
-          "title": "Quality standards",
-          "phase": "in2",
-          "minutes": 10,
-          "kind": "quality",
-          "reading": "Ch. 11: Standards for the Quality of Conclusions",
-          "instructions": [
-            "For each of the five standards, rate how well your analysis meets it so far and point to the evidence in your own workbook.",
-            "Be honest. A weak rating with a clear reason is more useful than a strong one without."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "5",
-      "title": "Consolidation",
-      "summary": "After Session 2. Write up and check your trail.",
-      "steps": [
-        {
-          "id": "5.1",
-          "title": "Analytic summary",
-          "phase": "after",
-          "minutes": 45,
-          "kind": "summary",
-          "reading": "Ch. 4: Closure and Transition",
-          "instructions": [
-            "Write a short analytic summary of your findings: 500 to 800 words.",
-            "Lead with your strongest assertion. Say what supports it, where it holds less well, and what Script E changed.",
-            "Your assertions, matrix and memos are shown alongside for reference."
-          ]
-        },
-        {
-          "id": "5.2",
-          "title": "Audit trail",
-          "phase": "after",
-          "minutes": 10,
-          "kind": "audit",
-          "reading": "Ch. 11: Reliability/Dependability/Auditability",
-          "instructions": [
-            "This page is generated from your work: every codebook change, your categories and pattern codes, memos, assertion decisions and quality ratings, in order.",
-            "Read it through. Could someone else follow how you got from the transcripts to your conclusions?",
-            "Print the whole workbook as your portfolio."
+            "Go back to both transcripts and test each claim. Use at least two of the four checks below.",
+            "Then decide: keep the claim, change it, or drop it. Give a reason. If you change it, write the new version. The old one is kept in your record."
           ]
         }
       ]
@@ -352,9 +152,7 @@
   ],
   "phases": {
     "pre": "Before Session 1",
-    "in": "In Session 1",
-    "between": "Between sessions",
-    "in2": "In Session 2",
-    "after": "After Session 2"
+    "in": "Session 1",
+    "in2": "Session 2"
   }
 }

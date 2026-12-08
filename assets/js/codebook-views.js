@@ -7,10 +7,10 @@ import { allScripts } from './analysis.js';
 import { autosize } from './views.js';
 
 const KIND_NOTES = {
-  'Descriptive': 'Summarises the topic of a passage in a word or short phrase.',
+  'Descriptive': 'Names the topic of a passage in a word or short phrase.',
   'In vivo': 'Uses the participant’s own words, in quotation marks.',
-  'Process': 'An -ing word for action or change over time.',
-  'Emotion': 'Feelings recalled or experienced by the participant.',
+  'Process': 'Something people do, often an -ing word (REHEARSING).',
+  'Emotion': 'A feeling the person describes.',
 };
 
 const kindOptions = (sel) => ops.KINDS.map((k) => `<option ${k === sel ? 'selected' : ''}>${k}</option>`).join('');
@@ -21,7 +21,7 @@ function logList(s) {
     <li><span class="log-when">${fmtTime(l.at)}</span><span class="log-what">${esc(l.detail)}</span>${l.reason ? `<span class="log-why">${esc(l.reason)}</span>` : ''}</li>`).join('')}</ol>`;
 }
 
-// ===== 2.1 Meet the codebook ==================================================================
+// ===== 1.1 Meet the codebook ==================================================================
 
 export function codebookView(body) {
   let editing = null;
@@ -66,7 +66,7 @@ export function codebookView(body) {
             <div class="field"><label for="ak">Kind</label><select id="ak" class="input" name="type">${kindOptions('Descriptive')}</select></div>
           </div>
           <div class="field"><label for="ad">Definition</label><textarea id="ad" class="input" name="definition" rows="2" placeholder="What this code captures"></textarea></div>
-          <div class="field"><label for="ar">Why add it?</label><input id="ar" class="input" name="reason" placeholder="e.g. Helen talks about this and nothing covers it"></div>
+          <div class="field"><label for="ar">Why add it?</label><input id="ar" class="input" name="reason" placeholder="e.g. Mina talks about this and nothing covers it"></div>
           <p class="form-error" role="alert" hidden></p>
           <button class="btn btn-primary">${icon('plus')} Add code</button>
         </form>
@@ -108,7 +108,7 @@ export function codebookView(body) {
   });
 }
 
-// ===== 2.4 Revise the codebook ==================================================================
+// ===== 1.4 Improve your codes ==================================================================
 
 export async function reviseView(body) {
   const scripts = await allScripts();

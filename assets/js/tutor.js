@@ -17,7 +17,7 @@ export async function tutorView(root) {
   let auth = null; // { classCode, pass }
   try { auth = JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch {}
   let data = null; // { workbooks, locks }
-  let tab = 'progress', anon = false, scriptSel = 'A', who = null, big = false;
+  let tab = 'progress', anon = false, scriptSel = '1', who = null, big = false;
 
   const nameOf = (i) => (anon ? `Student ${i + 1}` : data.workbooks[i].name);
 
@@ -89,8 +89,8 @@ export async function tutorView(root) {
     }));
     return `
       <div class="mx-controls">
-        <label class="small">Script <select class="input input-sm" data-script>${SCRIPT_IDS.map((s) => `<option value="${s}" ${s === scriptSel ? 'selected' : ''}>${esc(scripts[s].title)}</option>`).join('')}</select></label>
-        <span class="small muted">${coders} of ${W.length} students have coded this script. Numbers show how many students applied each code to the paragraph.</span>
+        <label class="small">Transcript <select class="input input-sm" data-script>${SCRIPT_IDS.map((s) => `<option value="${s}" ${s === scriptSel ? 'selected' : ''}>${esc(scripts[s].title)}</option>`).join('')}</select></label>
+        <span class="small muted">${coders} of ${W.length} students have coded this transcript. Numbers show how many students applied each code to the paragraph.</span>
       </div>
       ${renderTranscript({
         script, state: { codebook: { codes: [] } }, segments: [],
@@ -160,14 +160,14 @@ export async function tutorView(root) {
     const pmap = new Map();
     pats.forEach((p) => { const k = norm(p.name); if (!pmap.has(k)) pmap.set(k, { name: p.name, who: [], descs: [] }); const e = pmap.get(k); e.who.push(p.i); if (p.desc) e.descs.push(p.desc); });
     return `
-      <p class="small muted">How many students applied each code to each teacher’s script. The twelve most-used codes across the class are shown.</p>
+      <p class="small muted">How many students applied each code to each transcript. The twelve most-used codes across the class are shown.</p>
       <div class="table-scroll"><table class="table mx">
-        <thead><tr><th scope="col">Teacher</th>${cols.map((c) => `<th scope="col"><span class="chip chip-sm" style="--c:${c.color}">${esc(c.label)}</span></th>`).join('')}</tr></thead>
-        <tbody>${P.map((p) => `<tr><th scope="row"><span class="script-tag sm">${p.script}</span> ${esc(p.name)}<div class="small muted">${esc(p.subject)}, ${esc(p.experience)}</div></th>
+        <thead><tr><th scope="col">Student</th>${cols.map((c) => `<th scope="col"><span class="chip chip-sm" style="--c:${c.color}">${esc(c.label)}</span></th>`).join('')}</tr></thead>
+        <tbody>${P.map((p) => `<tr><th scope="row"><span class="script-tag sm">${p.script}</span> ${esc(p.name)}<div class="small muted">${esc(p.time)}</div></th>
           ${cols.map((c) => { const n = c.cells[p.script]?.size || 0; return `<td class="mx-count" style="--t:${n / max}"><span>${n || '·'}</span></td>`; }).join('')}</tr>`).join('')}</tbody>
       </table></div>
-      <h2 class="tutor-h2">Students’ pattern codes</h2>
-      ${pmap.size ? `<ul class="pat-pool">${[...pmap.values()].sort((a, b) => b.who.length - a.who.length).map((p) => `<li><strong>${esc(p.name)}</strong> <span class="muted small">${p.who.length > 1 ? `${p.who.length} students` : esc(nameOf(p.who[0]))}</span>${p.descs[0] ? `<div class="small">${esc(p.descs[0])}</div>` : ''}</li>`).join('')}</ul>` : '<p class="muted">No pattern codes yet.</p>'}`;
+      <h2 class="tutor-h2">Students’ themes</h2>
+      ${pmap.size ? `<ul class="pat-pool">${[...pmap.values()].sort((a, b) => b.who.length - a.who.length).map((p) => `<li><strong>${esc(p.name)}</strong> <span class="muted small">${p.who.length > 1 ? `${p.who.length} students` : esc(nameOf(p.who[0]))}</span>${p.descs[0] ? `<div class="small">${esc(p.descs[0])}</div>` : ''}</li>`).join('')}</ul>` : '<p class="muted">No themes yet.</p>'}`;
   }
 
   function locksTab() {
@@ -184,7 +184,7 @@ export async function tutorView(root) {
 
   const TABS = [
     ['progress', 'Progress', progressTab],
-    ['overlay', 'Codes by script', overlayTab],
+    ['overlay', 'Codes by transcript', overlayTab],
     ['student', 'One student', studentTab],
     ['codebook', 'Pooled codebook', codebookTab],
     ['matrix', 'Class matrix', matrixTab],

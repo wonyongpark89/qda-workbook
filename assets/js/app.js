@@ -7,14 +7,13 @@ const content = {};
 export const getContent = () => content;
 
 async function loadContent() {
-  const [study, steps, codebook, quickcheck, tactics] = await Promise.all([
+  const [study, steps, codebook, tactics] = await Promise.all([
     getJSON('content/study.json'),
     getJSON('content/steps.json'),
     getJSON('content/codebook.json'),
-    getJSON('content/quickcheck.json'),
     getJSON('content/tactics.json'),
   ]);
-  Object.assign(content, { study, steps, codebook, quickcheck, tactics });
+  Object.assign(content, { study, steps, codebook, tactics });
   content.allSteps = steps.parts.flatMap((p) => p.steps.map((s) => ({ ...s, part: p })));
 }
 

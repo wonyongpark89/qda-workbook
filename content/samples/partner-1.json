@@ -1,0 +1,327 @@
+{
+ "kind": "qda-workbook",
+ "exportedAt": "2026-12-01T10:00:00Z",
+ "schema": 2,
+ "identity": {
+  "studentId": "stu_sample",
+  "classCode": "SAMPLE",
+  "name": "Sample partner",
+  "joinedAt": "2026-12-01T10:00:00Z"
+ },
+ "lastStep": "1.2",
+ "progress": {},
+ "answers": {},
+ "jottings": [],
+ "codebook": {
+  "codes": [
+   {
+    "id": "rehearsing",
+    "label": "REHEARSING",
+    "type": "Process",
+    "color": "#2f7fb5",
+    "definition": "Preparing what to say in your head before speaking: building the sentence, checking the grammar, waiting for a gap.",
+    "origin": "starter",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   },
+   {
+    "id": "worry-mistakes",
+    "label": "WORRY ABOUT MISTAKES",
+    "type": "Emotion",
+    "color": "#b23a4b",
+    "definition": "Fear of getting the English wrong, or of looking less able, in front of others.",
+    "origin": "starter",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   },
+   {
+    "id": "fast-talk",
+    "label": "FAST DISCUSSION",
+    "type": "Descriptive",
+    "color": "#c2552d",
+    "definition": "The speed and turn-taking of seminar talk: how quickly it moves, interruptions, gaps.",
+    "origin": "starter",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   },
+   {
+    "id": "tutor",
+    "label": "WHAT THE TUTOR DOES",
+    "type": "Descriptive",
+    "color": "#3c8d5a",
+    "definition": "Anything the tutor does that affects whether students speak.",
+    "origin": "starter",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   },
+   {
+    "id": "smaller-me",
+    "label": "“A SMALLER VERSION OF ME”",
+    "type": "In vivo",
+    "color": "#a8478f",
+    "definition": "Feeling that, in English, others see a reduced version of who you are.",
+    "origin": "starter",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   },
+   {
+    "id": "staying-quiet",
+    "label": "STAYING QUIET",
+    "type": "Process",
+    "color": "#b88a12",
+    "definition": "Not speaking in the seminar.",
+    "origin": "starter",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   },
+   {
+    "id": "pairs-first",
+    "label": "TRYING IT OUT FIRST",
+    "type": "Process",
+    "color": "#1f8f8a",
+    "definition": "Testing an idea in a pair or small group before saying it to the whole seminar.",
+    "origin": "own",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   },
+   {
+    "id": "after",
+    "label": "AFTER THE SEMINAR",
+    "type": "Descriptive",
+    "color": "#5d5fc4",
+    "definition": "What happens after the seminar: replaying it, better answers, following up.",
+    "origin": "own",
+    "status": "active",
+    "mergedInto": null,
+    "whenUse": "",
+    "whenNot": "",
+    "exampleSegmentId": null
+   }
+  ],
+  "log": []
+ },
+ "segments": [
+  {
+   "id": "seg_sample0",
+   "scriptId": "1",
+   "turn": 1,
+   "start": 165,
+   "end": 189,
+   "text": "everything moves so fast",
+   "codeIds": [
+    "fast-talk"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample1",
+   "scriptId": "1",
+   "turn": 1,
+   "start": 289,
+   "end": 368,
+   "text": "By the time my sentence is ready, they are already talking about something else",
+   "codeIds": [
+    "fast-talk",
+    "rehearsing"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample2",
+   "scriptId": "1",
+   "turn": 3,
+   "start": 0,
+   "end": 56,
+   "text": "I build it in my head, word by word. I check the grammar",
+   "codeIds": [
+    "rehearsing"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample3",
+   "scriptId": "1",
+   "turn": 3,
+   "start": 152,
+   "end": 211,
+   "text": "So I am not really listening any more, I am just rehearsing",
+   "codeIds": [
+    "rehearsing"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample4",
+   "scriptId": "1",
+   "turn": 5,
+   "start": 0,
+   "end": 40,
+   "text": "My heart beats fast and my face goes hot",
+   "codeIds": [
+    "worry-mistakes"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample5",
+   "scriptId": "1",
+   "turn": 5,
+   "start": 81,
+   "end": 158,
+   "text": "everyone will think I did not understand the reading, or that I am not clever",
+   "codeIds": [
+    "worry-mistakes"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample6",
+   "scriptId": "1",
+   "turn": 5,
+   "start": 222,
+   "end": 262,
+   "text": "Here I feel like a smaller version of me",
+   "codeIds": [
+    "smaller-me"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample7",
+   "scriptId": "1",
+   "turn": 5,
+   "start": 264,
+   "end": 308,
+   "text": "People only see the quiet girl in the corner",
+   "codeIds": [
+    "smaller-me",
+    "staying-quiet"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample8",
+   "scriptId": "1",
+   "turn": 7,
+   "start": 5,
+   "end": 42,
+   "text": "when the tutor puts us in pairs first",
+   "codeIds": [
+    "tutor",
+    "pairs-first"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample9",
+   "scriptId": "1",
+   "turn": 7,
+   "start": 158,
+   "end": 201,
+   "text": "one tutor writes the question on the screen",
+   "codeIds": [
+    "tutor"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample10",
+   "scriptId": "1",
+   "turn": 9,
+   "start": 0,
+   "end": 48,
+   "text": "When the tutor asks me directly, with no warning",
+   "codeIds": [
+    "tutor"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample11",
+   "scriptId": "1",
+   "turn": 9,
+   "start": 82,
+   "end": 111,
+   "text": "my mind goes completely white",
+   "codeIds": [
+    "worry-mistakes"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample12",
+   "scriptId": "1",
+   "turn": 9,
+   "start": 185,
+   "end": 269,
+   "text": "Everyone laughs and I smile, but I did not get it, and then I feel even more outside",
+   "codeIds": [
+    "fast-talk"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample13",
+   "scriptId": "1",
+   "turn": 11,
+   "start": 50,
+   "end": 95,
+   "text": "On the bus home I think of the perfect answer",
+   "codeIds": [
+    "after"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  },
+  {
+   "id": "seg_sample14",
+   "scriptId": "1",
+   "turn": 11,
+   "start": 156,
+   "end": 207,
+   "text": "Sometimes I email the tutor with my idea afterwards",
+   "codeIds": [
+    "after"
+   ],
+   "flag": false,
+   "at": "2026-12-01T10:00:00Z"
+  }
+ ],
+ "compare": {},
+ "memos": {},
+ "updatedAt": "2026-12-01T10:00:00Z"
+}
