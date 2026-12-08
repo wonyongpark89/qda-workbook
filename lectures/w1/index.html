@@ -377,7 +377,7 @@ table.tb.ev td{font-size:19px}
 @media print{
   .poll .poll-frame,.poll-links,.poll-followup,.poll-prompt summary{display:none!important}
   .present .poll-recap .poll-takeaways{display:revert!important}
-  .poll-prompt{position:static;margin-top:28px}
+  .poll-prompt,.poll-prompt[hidden]{display:block;position:static;margin-top:28px}
   .poll-prompt::details-content{display:block;content-visibility:visible}
   .poll-copy{position:static;width:auto;box-shadow:none}
 }
@@ -961,6 +961,13 @@ table.tb.plan td:first-child{font-weight:600}
 (function(){
   var root=document.documentElement, deck=document.getElementById('deck');
   var frames=[].slice.call(document.querySelectorAll('.frame'));
+  var pollFrames=Array.from(deck.querySelectorAll('.poll iframe[data-live-poll]'));
+  addEventListener('message',function(event){
+    if(event.origin!=='https://live.wonyongpark.com'||event.data?.type!=='live-poll:question-view'||typeof event.data.visible!=='boolean')return;
+    var frame=pollFrames.find(function(candidate){return candidate.contentWindow===event.source;});
+    var fallback=frame?.closest('.poll')?.querySelector('.poll-prompt');
+    if(fallback)fallback.hidden=event.data.visible;
+  });
   var hint=document.querySelector('.hint'), spk=document.getElementById('spk'), spkt=document.getElementById('spkt');
   frames.forEach(function(f){var m=0;f.querySelectorAll('[data-s]').forEach(function(el){m=Math.max(m,+el.getAttribute('data-s'));});f._max=m;f._n=0;});
   function show(f,n){f._n=n;f.querySelectorAll('[data-s]').forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-s')<=n);});}
