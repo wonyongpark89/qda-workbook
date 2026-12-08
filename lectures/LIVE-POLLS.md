@@ -1,0 +1,24 @@
+# Live polls in the lecture decks (brief for implementation)
+
+Week 1 (`lectures/w1/index.html`) has three placeholder slides for live polls, in the style of Mentimeter. Each one is a `.slide.poll` and carries:
+
+- the on-screen question, options or extract, as students should see them;
+- a visible "Live poll spec" panel (Type, Display, Timing and so on);
+- a machine-readable `<script type="application/json" class="poll-spec">` block with the same settings;
+- speaker notes (`<aside class="notes">`) with the tutor's talking points.
+
+| Slide | id | Type | Display | Where |
+|---|---|---|---|---|
+| 2 | `w1-poll-1` | Multiple choice, one answer | Bar chart, revealed by tutor | Opener, before the session outline. Re-run on Key takeaways (slide 27) and show both rounds side by side |
+| 15 | `w1-poll-2` | Multiple choice, one answer | Bar chart, revealed by tutor | Right after "What is a code?" |
+| 16 | `w1-poll-3` | Open text, 1–3 words, up to 2 answers | Live word cloud, identical answers merged | Right after poll 2 |
+
+What the live version needs to do:
+
+1. Students join on their phones with the class code (same idea as the workbook sign-in), answers anonymous.
+2. The tutor opens and closes voting from the slide; results are hidden until the tutor reveals them (polls 1 and 2) or shown live (poll 3).
+3. Poll 1 keeps round 1 results so that a second round can be compared on slide 27.
+4. Poll 3 results are kept so they can be shown again in seminar step 1.3.
+5. Replace the placeholder bar (`.popts .bar`) and word cloud box (`.pcloud`) with live results; keep the deck's keyboard controls, timer and print-to-PDF working.
+
+The workbook's optional Supabase backend (see `supabase/setup.sql`) is the natural place to store votes.
