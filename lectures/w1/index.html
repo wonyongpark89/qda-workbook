@@ -353,6 +353,7 @@ table.tb.ev td{font-size:19px}
 .poll-frame{flex:1;min-height:0;overflow:hidden;border-radius:8px;background:var(--paper)}
 .poll-frame iframe{display:block;width:100%;height:100%;border:0}
 .poll .poll-frame{margin-top:18px}
+.poll[data-n="15"] .poll-frame iframe{width:calc(100% / .82);height:calc(100% / .82);transform:scale(.82);transform-origin:top left}
 .poll-prompt{position:absolute;left:60px;bottom:20px;z-index:2;color:#F3F2F7;font:500 16px/1.35 var(--sans)}
 .poll-prompt summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:max-content}
 .poll-copy{position:absolute;bottom:34px;left:0;width:780px;border-radius:8px;padding:22px 26px;background:var(--accent-d);box-shadow:0 8px 28px rgba(0,0,0,.3)}
