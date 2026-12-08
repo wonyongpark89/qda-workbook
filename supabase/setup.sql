@@ -139,9 +139,9 @@ grant execute on function public.tutor_delete(text, text, text)            to an
 -- ===================================================================================
 -- Create your class. Change the class code and tutor password, then run just
 -- this statement (select it and press Run). Run it again for each new class.
--- Parts 3, 4 and 5 start locked; open them from the tutor page.
+-- Part 2 (Session 2) starts locked; open it from the tutor page.
 -- ===================================================================================
 -- insert into public.classes (code, tutor_hash, locks)
 -- values ('EDUC6530', extensions.crypt('change-this-password', extensions.gen_salt('bf')),
---         '{"3": true, "4": true, "5": true}')
+--         '{"2": true}')
 -- on conflict (code) do update set tutor_hash = excluded.tutor_hash;

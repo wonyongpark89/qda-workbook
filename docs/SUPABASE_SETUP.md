@@ -23,14 +23,14 @@ In a new SQL query, change the class code and the tutor password, then run:
 ```sql
 insert into public.classes (code, tutor_hash, locks)
 values ('EDUC6530', extensions.crypt('choose-a-tutor-password', extensions.gen_salt('bf')),
-        '{"3": true, "4": true, "5": true}')
+        '{"2": true}')
 on conflict (code) do update set tutor_hash = excluded.tutor_hash;
 ```
 
 - The class code is what students type to join (not case sensitive).
 - The tutor password opens the tutor page. Running the statement again with a
   new password changes it.
-- Parts 3 to 5 start locked. Open them from the tutor page when it's time.
+- Part 2 (Session 2) starts locked. Open it from the tutor page when it's time.
 - For a second class, run it again with another code.
 
 ## 4. Copy two values
