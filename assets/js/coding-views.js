@@ -1,5 +1,5 @@
 import * as store from './store.js';
-import { esc, $, $$, norm, getJSON, pickFile } from './util.js';
+import { esc, $, $$, norm, getJSON } from './util.js';
 import { icon } from './icons.js';
 import { getScript, notice } from './app.js';
 import { renderTranscript, readSelection, openPicker, closePicker } from './transcript.js';
@@ -215,52 +215,95 @@ export async function coding(body, st) {
 export async function compare(body, st) {
   const script = await getScript(st.script);
   const sid = script.id;
+  const AGREE = ['Same codes', 'Partly the same', 'Different codes'];
+  const WHY = ['We read the passage differently', 'A code definition needs sharpening', 'One of us missed it', 'Not sure yet'];
 
-  function loadPartner(data, sourceName) {
-    if (data.identity.studentId === store.getState().identity.studentId) {
-      notice('That is your own workbook file. Load your partner’s file instead.', 'error');
-      return;
-    }
-    store.update((s) => {
-      s.compare[sid] = {
-        ...(s.compare[sid] || {}),
-        partnerName: data.identity.name,
-        source: sourceName,
-        partner: {
-          codes: data.codebook.codes.map(({ id, label, color, status, mergedInto }) => ({ id, label, color, status, mergedInto })),
-          segments: data.segments.filter((g) => g.scriptId === sid),
-        },
-      };
-    });
-    draw();
+  const cmp = () => store.getState().compare[sid] || {};
+  const ensure = (s) => {
+    s.compare[sid] = s.compare[sid] || {};
+    const c = s.compare[sid];
+    if (!c.rows) c.rows = [1, 2, 3].map(() => ({ id: store.uid('row'), para: '', partnerCodes: '', agreement: '', why: '', change: '' }));
+    return c;
+  };
+  if (!cmp().rows) store.update((s) => { ensure(s); }, { silent: true });
+
+  const myCodesAt = (para) => {
+    const t = Number(para) - 1;
+    if (!(t >= 0)) return [];
+    const segs = store.getState().segments.filter((g) => g.scriptId === sid && g.turn === t);
+    return [...new Map(segs.flatMap((g) => g.codeIds.map((id) => store.resolveCode(id))).filter(Boolean).map((c) => [c.id, c])).values()];
+  };
+  const pTurns = script.turns.map((t, i) => (t.s === 'P' ? i + 1 : null)).filter(Boolean);
+
+  function rowHTML(r, k) {
+    const mine = myCodesAt(r.para);
+    return `
+      <tr data-row="${r.id}">
+        <td>
+          <label class="sr-only" for="para-${r.id}">Paragraph ${k + 1}</label>
+          <select id="para-${r.id}" class="input input-sm" data-f="para">
+            <option value="">Para…</option>
+            ${pTurns.map((n) => `<option ${String(n) === String(r.para) ? 'selected' : ''}>${n}</option>`).join('')}
+          </select>
+        </td>
+        <td class="my-codes">${r.para ? (mine.length ? mine.map((c) => `<span class="chip chip-sm" style="--c:${c.color}">${esc(c.label)}</span>`).join(' ') : '<span class="muted small">None</span>') : '<span class="muted small">Pick a paragraph</span>'}</td>
+        <td><label class="sr-only" for="pc-${r.id}">Partner’s codes</label><input id="pc-${r.id}" class="input input-sm" data-f="partnerCodes" value="${esc(r.partnerCodes)}" placeholder="As on their screen"></td>
+        <td><label class="sr-only" for="ag-${r.id}">Agreement</label><select id="ag-${r.id}" class="input input-sm" data-f="agreement"><option value="">…</option>${AGREE.map((a) => `<option ${a === r.agreement ? 'selected' : ''}>${a}</option>`).join('')}</select></td>
+        <td><label class="sr-only" for="why-${r.id}">Why</label><select id="why-${r.id}" class="input input-sm" data-f="why"><option value="">…</option>${WHY.map((a) => `<option ${a === r.why ? 'selected' : ''}>${a}</option>`).join('')}</select></td>
+        <td><label class="sr-only" for="ch-${r.id}">What you’ll change</label><textarea id="ch-${r.id}" class="input input-sm" rows="1" data-f="change" placeholder="e.g. Tighten POLICY to rules, not feelings about them">${esc(r.change)}</textarea></td>
+        <td><button class="btn-icon" data-delrow="${r.id}" aria-label="Remove row">${icon('x')}</button></td>
+      </tr>`;
   }
 
   function draw() {
-    const s = store.getState();
-    const cmp = s.compare[sid];
-    const notes = cmp?.notes || '';
-    if (!cmp?.partner) {
-      body.innerHTML = `
-        <div class="compare-empty">
-          <div>
-            <h2>Load your partner’s file</h2>
-            <p>Ask your partner to choose <strong>Save file</strong> at the top of the page and send you the file (email, Teams or a USB stick all work). Then load it here. Their work is copied into your workbook for comparison only.</p>
-            <div class="row">
-              <button class="btn btn-primary" data-partner>${icon('upload')} Load partner’s file</button>
-              <button class="btn" data-sample>Use a sample partner</button>
-            </div>
-            <p class="small muted">No partner today? The sample is one possible coding of Script A, made by your tutor.</p>
-          </div>
+    const c = cmp();
+    body.innerHTML = `
+      <section class="cmp-partner">
+        <h2>With your partner</h2>
+        <p class="hint">Sit side by side with both of your Script A codings open. Pick two or three paragraphs where you coded differently and record each one here. Your own codes fill in automatically.</p>
+        <div class="table-scroll">
+          <table class="table cmp-rows">
+            <thead><tr><th scope="col">Para</th><th scope="col">Your codes</th><th scope="col">Partner’s codes</th><th scope="col">Agreement</th><th scope="col">Why the difference?</th><th scope="col">What you’ll change in 2.4</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+            <tbody>${c.rows.map(rowHTML).join('')}</tbody>
+          </table>
         </div>
-        ${notesBlock(notes)}`;
-      return;
-    }
-    const pState = { codebook: { codes: cmp.partner.codes } };
+        <div class="row cmp-row-actions">
+          <button class="btn btn-sm" data-addrow>${icon('plus')} Add a paragraph</button>
+          <label class="small" for="pname">Partner’s name</label>
+          <input id="pname" class="input input-sm pname" value="${esc(c.partnerName || '')}" placeholder="Optional">
+        </div>
+      </section>
+
+      <section class="cmp-sample">
+        <div class="cmp-sample-head">
+          <div>
+            <h2>Against a sample coding</h2>
+            <p class="hint">See your coding of Script A next to one possible coding made by your tutor. Useful if you have no partner, or to widen the conversation.</p>
+          </div>
+          <button class="btn${c.sampleOn ? ' is-on' : ''}" data-sample aria-pressed="${!!c.sampleOn}">${c.sampleOn ? 'Hide the sample' : 'Show the sample'}</button>
+        </div>
+        <div class="cmp-sample-body"></div>
+      </section>
+
+      <section class="cmp-notes">
+        <h2><label for="cmpnotes">What did you decide overall?</label></h2>
+        <p class="hint">Was most disagreement about reading the data, or about codes that need sharper definitions? What will you change in 2.4?</p>
+        <textarea id="cmpnotes" class="input" rows="5">${esc(c.notes || '')}</textarea>
+      </section>`;
+    $$('textarea', body).forEach(autosizeLocal);
+    if (c.sampleOn) drawSample();
+  }
+
+  async function drawSample() {
+    const host = $('.cmp-sample-body', body);
+    const data = await getJSON('content/samples/partner-A.json');
+    const s = store.getState();
+    const pState = { codebook: { codes: data.codebook.codes } };
     const resolveP = (id) => store.resolveCode(id, pState);
     const mine = s.segments.filter((g) => g.scriptId === sid);
-    const theirs = cmp.partner.segments;
+    const theirs = data.segments.filter((g) => g.scriptId === sid);
+    const who = 'the sample';
 
-    // code label -> { mineTurns:Set, theirTurns:Set, colour }
     const map = new Map();
     const add = (g, side, resolver) => g.codeIds.map(resolver).filter(Boolean).forEach((c) => {
       const k = norm(c.label);
@@ -279,88 +322,71 @@ export async function compare(body, st) {
     const agree = rows.reduce((n, r) => n + r.both, 0);
     const total = rows.reduce((n, r) => n + r.both + r.onlyMine + r.onlyTheirs, 0);
 
-    body.innerHTML = `
-      <div class="compare">
-        <div class="compare-top">
-          <p class="compare-summary">You and <strong>${esc(cmp.partnerName)}</strong> applied the same code to the same paragraph <strong>${agree}</strong> time${agree === 1 ? '' : 's'}, out of <strong>${total}</strong> code–paragraph pairs between you.</p>
-          <p class="small muted">A rough guide for discussion, not a reliability score. Codes are matched by name.</p>
-          <button class="btn btn-quiet btn-sm" data-clear>${icon('x')} Remove ${esc(cmp.partnerName)}’s file</button>
-        </div>
-        <div class="table-scroll">
-        <table class="table cmp-table">
-          <thead><tr><th scope="col">Code</th><th scope="col" class="num">Your segments</th><th scope="col" class="num">${esc(cmp.partnerName)}’s</th><th scope="col" class="num">Same paragraph</th><th scope="col" class="num">Only you</th><th scope="col" class="num">Only ${esc(cmp.partnerName)}</th></tr></thead>
-          <tbody>${rows.map((r) => `<tr><th scope="row"><span class="chip chip-sm" style="--c:${r.color}">${esc(r.label)}</span></th><td class="num">${r.nMine}</td><td class="num">${r.nTheirs}</td><td class="num strong">${r.both}</td><td class="num">${r.onlyMine}</td><td class="num">${r.onlyTheirs}</td></tr>`).join('')
-            || `<tr><td colspan="6" class="muted">Neither of you has coded ${esc(script.participant)} yet.</td></tr>`}</tbody>
-        </table>
-        </div>
+    host.innerHTML = `
+      <p class="compare-summary">You and the sample applied the same code to the same paragraph <strong>${agree}</strong> time${agree === 1 ? '' : 's'}, out of <strong>${total}</strong> code–paragraph pairs between you.</p>
+      <p class="small muted">A rough guide for discussion, not a reliability score. Codes are matched by name.</p>
+      <div class="table-scroll">
+      <table class="table cmp-table">
+        <thead><tr><th scope="col">Code</th><th scope="col" class="num">Your segments</th><th scope="col" class="num">Sample’s</th><th scope="col" class="num">Same paragraph</th><th scope="col" class="num">Only you</th><th scope="col" class="num">Only the sample</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><th scope="row"><span class="chip chip-sm" style="--c:${r.color}">${esc(r.label)}</span></th><td class="num">${r.nMine}</td><td class="num">${r.nTheirs}</td><td class="num strong">${r.both}</td><td class="num">${r.onlyMine}</td><td class="num">${r.onlyTheirs}</td></tr>`).join('')}</tbody>
+      </table>
+      </div>
+      <div class="cmp-legend small">
+        <span><span class="mcode is-both" style="--c:#555">CODE</span> both</span>
+        <span><span class="mcode is-mine" style="--c:#555">CODE</span> only you</span>
+        <span><span class="mcode is-theirs" style="--c:#555">CODE</span> only the sample</span>
+        <span class="seg-toggle" role="group" aria-label="Highlights in the text">
+          Highlights: <button class="btn btn-sm is-on" data-hl="mine" aria-pressed="true">Yours</button><button class="btn btn-sm" data-hl="theirs" aria-pressed="false">The sample’s</button>
+        </span>
+      </div>
+      <div class="cmp-text"></div>`;
 
-        <div class="cmp-legend small">
-          <span><span class="mcode is-both" style="--c:#555">CODE</span> both of you</span>
-          <span><span class="mcode is-mine" style="--c:#555">CODE</span> only you</span>
-          <span><span class="mcode is-theirs" style="--c:#555">CODE</span> only ${esc(cmp.partnerName)}</span>
-          <span class="seg-toggle" role="group" aria-label="Highlights in the text">
-            Highlights: <button class="btn btn-sm is-on" data-hl="mine" aria-pressed="true">Yours</button><button class="btn btn-sm" data-hl="theirs" aria-pressed="false">${esc(cmp.partnerName)}’s</button>
-          </span>
-        </div>
-
-        <div class="cmp-text"></div>
-        ${notesBlock(notes)}
-      </div>`;
-
-    const drawText = (who) => {
-      const state = who === 'mine' ? s : pState;
-      $('.cmp-text', body).innerHTML = renderTranscript({
-        script, state, segments: who === 'mine' ? mine : theirs,
-        margin: (i) => {
-          if (script.turns[i].s !== 'P') return '';
-          return rows.map((r) => {
-            const m = r.mine.has(i), t = r.theirs.has(i);
-            if (!m && !t) return '';
-            const cls = m && t ? 'is-both' : m ? 'is-mine' : 'is-theirs';
-            const lbl = m && t ? 'both' : m ? 'you' : cmp.partnerName;
-            return `<span class="mcode ${cls}" style="--c:${r.color}" title="${esc(lbl)}">${m && t ? icon('check') : ''}${esc(r.label)}</span>`;
-          }).join('');
-        },
+    const drawText = (whose) => {
+      $('.cmp-text', host).innerHTML = renderTranscript({
+        script, state: whose === 'mine' ? s : pState, segments: whose === 'mine' ? mine : theirs,
+        margin: (i) => script.turns[i].s !== 'P' ? '' : rows.map((r) => {
+          const m = r.mine.has(i), t = r.theirs.has(i);
+          if (!m && !t) return '';
+          const cls = m && t ? 'is-both' : m ? 'is-mine' : 'is-theirs';
+          return `<span class="mcode ${cls}" style="--c:${r.color}" title="${m && t ? 'both' : m ? 'you' : who}">${m && t ? icon('check') : ''}${esc(r.label)}</span>`;
+        }).join(''),
       });
     };
     drawText('mine');
-    $$('[data-hl]', body).forEach((b) => b.onclick = () => {
-      $$('[data-hl]', body).forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+    $$('[data-hl]', host).forEach((b) => b.onclick = () => {
+      $$('[data-hl]', host).forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
       drawText(b.dataset.hl);
     });
   }
 
-  function notesBlock(notes) {
-    return `
-      <section class="cmp-notes">
-        <h2><label for="cmpnotes">What did you decide?</label></h2>
-        <p class="hint">For two or three disagreements: was it a different reading of the data, or a code that needs a sharper definition? What will you change in 2.4?</p>
-        <textarea id="cmpnotes" class="input" rows="6">${esc(notes)}</textarea>
-      </section>`;
-  }
-
   draw();
 
-  body.addEventListener('click', async (e) => {
+  const rowOf = (s, el) => ensure(s).rows.find((r) => r.id === el.closest('[data-row]')?.dataset.row);
+  body.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    if (t.hasAttribute('data-partner')) {
-      const f = await pickFile();
-      if (!f) return;
-      try { loadPartner(store.parseImport(f.text), f.name); }
-      catch (err) { notice(esc(err.message || 'That file could not be read.'), 'error'); }
-    }
-    if (t.hasAttribute('data-sample')) {
-      try { loadPartner(store.parseImport(JSON.stringify(await getJSON('content/samples/partner-A.json'))), 'sample'); }
-      catch (err) { notice('The sample could not be loaded.', 'error'); }
-    }
-    if (t.hasAttribute('data-clear')) {
-      store.update((s) => { delete s.compare[sid].partner; delete s.compare[sid].partnerName; });
+    if (t.hasAttribute('data-addrow')) {
+      store.update((s) => { ensure(s).rows.push({ id: store.uid('row'), para: '', partnerCodes: '', agreement: '', why: '', change: '' }); });
       draw();
+      $('.cmp-rows tbody tr:last-child select', body)?.focus();
     }
+    if (t.dataset.delrow) { store.update((s) => { const c = ensure(s); c.rows = c.rows.filter((r) => r.id !== t.dataset.delrow); }); draw(); }
+    if (t.hasAttribute('data-sample')) { store.update((s) => { const c = ensure(s); c.sampleOn = !c.sampleOn; }); draw(); }
   });
   body.addEventListener('input', (e) => {
-    if (e.target.id !== 'cmpnotes') return;
-    store.update((s) => { s.compare[sid] = { ...(s.compare[sid] || {}), notes: e.target.value }; }, { silent: true });
+    const f = e.target.dataset.f;
+    if (e.target.tagName === 'TEXTAREA') autosizeLocal(e.target);
+    if (e.target.id === 'cmpnotes') store.update((s) => { ensure(s).notes = e.target.value; }, { silent: true });
+    else if (e.target.id === 'pname') store.update((s) => { ensure(s).partnerName = e.target.value; }, { silent: true });
+    else if (f && f !== 'para') store.update((s) => { const r = rowOf(s, e.target); if (r) r[f] = e.target.value; }, { silent: true });
+  });
+  body.addEventListener('change', (e) => {
+    if (e.target.dataset.f !== 'para') return;
+    store.update((s) => { const r = rowOf(s, e.target); if (r) r.para = e.target.value; });
+    const tr = e.target.closest('tr');
+    const mine = myCodesAt(e.target.value);
+    $('.my-codes', tr).innerHTML = mine.length ? mine.map((c) => `<span class="chip chip-sm" style="--c:${c.color}">${esc(c.label)}</span>`).join(' ') : '<span class="muted small">None</span>';
   });
 }
+
+function autosizeLocal(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }

@@ -9,9 +9,9 @@ Live site: https://wonyongpark89.github.io/qda-workbook/
 
 ## What works now
 - Join with class code + name (stored in the browser; becomes the login later).
-- Dashboard with progress, resume, and Save file / Load file / Print.
+- Dashboard with progress, resume and Print. Students stay on one computer and browser; print or save as PDF is the take-home copy.
 - Part 0 Study brief, Part 1 (quick check, jottings on Script A),
-  Part 2 (codebook, coding Scripts A and B, partner comparison, codebook revision, Memo 1).
+  Part 2 (codebook, coding Scripts A and B, side-by-side partner comparison table plus a sample coding overlay, codebook revision, Memo 1).
 - Print view (`#/print`) produces the portfolio; use the browser's "Save as PDF".
 - Parts 3 to 5 are listed as locked.
 
@@ -33,10 +33,15 @@ their highlights. Finalise scripts before the session.
 
 ## Data
 All work is one JSON document per student (see `assets/js/store.js`,
-`emptyState`). It is saved in `localStorage` under the class code and name.
+`emptyState`). It is saved in `localStorage` under the class code and name, so
+it stays in that browser on that computer: clearing browser data or using a
+private window loses it. There is no file download/upload; students keep a copy
+by printing or saving a PDF.
+
 `localAdapter` has `load / save / current`; a Supabase or Firebase adapter can
-implement the same methods later, and exported files already carry the full
-document plus `studentId`, `classCode` and `name`.
+implement the same methods later, keyed by `classCode` + `name`. The
+JSON export/import helpers in `store.js` are kept for that migration but are
+not shown in the interface.
 
 ## Running locally
 Any static server, e.g. `npx http-server .` then open http://localhost:8080.

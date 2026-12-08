@@ -531,3 +531,23 @@ textarea.memo-text { min-height: 26rem; font-size: 1.0625rem; line-height: 1.65;
   .step-foot .btn-quiet { font-size: .8125rem; }
 }
 .who { white-space: nowrap; }
+
+/* compare: partner table and sample */
+.cmp-partner, .cmp-sample { margin-bottom: 2.5rem; }
+.cmp-partner h2, .cmp-sample h2 { margin-bottom: .35rem; }
+.cmp-rows { min-width: 1040px; }
+.cmp-rows td { vertical-align: middle; padding: .5rem .6rem; }
+.cmp-rows td:first-child { width: 6.5rem; }
+.cmp-rows td:nth-child(2) { width: 12rem; }
+.cmp-rows td:nth-child(4) { width: 10rem; }
+.cmp-rows td:nth-child(5) { width: 17rem; }
+.cmp-rows td:last-child { width: 2.5rem; }
+.cmp-rows textarea { resize: none; overflow: hidden; min-height: 2.2em; }
+.my-codes .chip { margin: .1rem 0; }
+.cmp-row-actions { margin-top: .75rem; }
+.cmp-row-actions label { margin-left: auto; color: var(--ink-2); font-weight: 600; }
+.pname { width: 14rem; }
+.cmp-sample-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+.cmp-sample-head .hint { max-width: 60ch; }
+.cmp-sample-body { display: grid; gap: 1rem; margin-top: 1rem; }
+.cmp-sample-body:empty { display: none; }

@@ -1,5 +1,5 @@
 import * as store from './store.js';
-import { esc, $, $$, fmtTime, download, pickFile, getJSON } from './util.js';
+import { esc, $, fmtTime, getJSON } from './util.js';
 import { icon } from './icons.js';
 import { views } from './views.js';
 
@@ -30,41 +30,12 @@ function renderTopbar() {
     <div class="topbar-right">
       <span class="who" title="Signed in on this device">${esc(s.identity.name)} <span class="who-code">${esc(s.identity.classCode)}</span></span>
       <span class="save-state" id="saveState" role="status" aria-live="polite">Saved ${fmtTime(s.updatedAt)}</span>
-      <button class="btn btn-quiet" data-act="export" title="Download your workbook as a file">${icon('download')}<span>Save file</span></button>
-      <button class="btn btn-quiet" data-act="import" title="Open a workbook file">${icon('upload')}<span>Load file</span></button>
       <a class="btn btn-quiet" href="#/print" title="Print or save as PDF">${icon('printer')}<span>Print</span></a>
-      <button class="btn btn-quiet btn-icon" data-act="signout" title="Sign out on this device" aria-label="Sign out">${icon('logout')}</button>
+      <button class="btn btn-quiet btn-icon" data-act="signout" title="Switch person (your work stays saved in this browser)" aria-label="Switch person">${icon('logout')}</button>
     </div>`;
 }
 
 const brand = () => `<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">Coding Workbook</span>`;
-
-export function exportFile() {
-  const s = store.getState();
-  store.flush();
-  const safe = (x) => x.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
-  download(`workbook-${safe(s.identity.classCode)}-${safe(s.identity.name)}.json`, store.exportJSON());
-  notice('Workbook file downloaded. Keep it somewhere safe, or load it on another device.');
-}
-
-export async function importFile() {
-  const f = await pickFile();
-  if (!f) return;
-  let data;
-  try { data = store.parseImport(f.text); }
-  catch (e) { notice(e.message || 'That file could not be read.', 'error'); return; }
-  const cur = store.getState();
-  const go = () => { store.replaceWith(data); notice(`Loaded the workbook of ${data.identity.name} (${data.identity.classCode}).`); route(); };
-  if (!cur) return go();
-  const same = cur.identity.classCode === data.identity.classCode && cur.identity.name.toLowerCase() === data.identity.name.toLowerCase();
-  notice(
-    same
-      ? `Replace the work open now with the copy in “${esc(f.name)}” (saved ${fmtTime(data.updatedAt)})?`
-      : `“${esc(f.name)}” belongs to ${esc(data.identity.name)} (${esc(data.identity.classCode)}). Open it instead of your own workbook? Yours stays saved in this browser. To compare with a partner, use step 2.3 instead.`,
-    'confirm',
-    { label: 'Replace', run: go }
-  );
-}
 
 // Inline notice bar under the top bar (no modal dialogs).
 export function notice(html, kind = 'info', action) {
@@ -83,8 +54,6 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const act = b.dataset.act;
-  if (act === 'export') exportFile();
-  if (act === 'import') importFile();
   if (act === 'signout') {
     store.signOut();
     location.hash = '#/join';

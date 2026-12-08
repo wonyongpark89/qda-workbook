@@ -1,7 +1,7 @@
 import * as store from './store.js';
 import { esc, $, $$, fmtTime, words, getJSON } from './util.js';
 import { icon } from './icons.js';
-import { getContent, getScript, notice, exportFile, importFile } from './app.js';
+import { getContent, getScript, notice } from './app.js';
 import { coding, compare } from './coding-views.js';
 import { codebookView, reviseView } from './codebook-views.js';
 import { renderTranscript } from './transcript.js';
@@ -31,8 +31,7 @@ function join(root) {
         </div>
         <p class="form-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-lg" type="submit">Open my workbook ${icon('arrowRight')}</button>
-        <p class="join-note">Your work is saved in this browser on this device. Use <strong>Save file</strong> to take it home or to another computer.
-          Have a saved file? <button type="button" class="linklike" data-load>Load it</button>.</p>
+        <p class="join-note">Your work is saved in this browser on this device. Use the same computer and browser each time, and enter the same class code and name to carry on. To keep a copy, use <strong>Print</strong> to save a PDF.</p>
       </form>
     </section>`;
   const form = $('form', root);
@@ -50,7 +49,6 @@ function join(root) {
     location.hash = '#/';
     if (resumed) notice(`Welcome back, ${esc(nm)}. Your saved work has been opened.`);
   });
-  $('[data-load]', root).onclick = importFile;
   form.cc.focus();
 }
 
@@ -103,11 +101,10 @@ function dashboard(root) {
         <aside class="dash-side">
           <section class="side-block">
             <h2>Your work</h2>
-            <p>Saved in this browser, last at ${fmtTime(s.updatedAt)}. Nothing is sent anywhere yet.</p>
-            <p>Before you leave a shared computer, save a file and take it with you.</p>
+            <p>Saved automatically in this browser, last at ${fmtTime(s.updatedAt)}. Nothing is sent anywhere yet.</p>
+            <p>Your work stays on this computer, so come back to the same computer and browser. Clearing browser data or using a private window will lose it.</p>
+            <p>To keep a copy or hand it in, print it or save it as a PDF.</p>
             <div class="btn-col">
-              <button class="btn" data-act="export">${icon('download')} Save file</button>
-              <button class="btn" data-act="import">${icon('upload')} Load file</button>
               <a class="btn" href="#/print">${icon('printer')} Print or save as PDF</a>
             </div>
           </section>
@@ -472,8 +469,14 @@ async function print(root) {
           </tbody></table>` : '<p class="muted">Not coded yet.</p>'}
         </section>`).join('')}
 
-      <section><h2>2.3 Comparison notes</h2>
-        ${s.compare.A?.notes ? `<p class="pre">${esc(s.compare.A.notes)}</p>${s.compare.A.partnerName ? `<p class="muted small">Compared with ${esc(s.compare.A.partnerName)}</p>` : ''}` : '<p class="muted">No notes.</p>'}
+      <section><h2>2.3 Comparison${s.compare.A?.partnerName ? ` with ${esc(s.compare.A.partnerName)}` : ''}</h2>
+        ${(s.compare.A?.rows || []).filter((r) => r.para).length ? `<table class="table"><thead><tr><th>Para</th><th>My codes</th><th>Partner’s codes</th><th>Agreement</th><th>Why</th><th>Change</th></tr></thead><tbody>
+          ${s.compare.A.rows.filter((r) => r.para).map((r) => {
+            const mine = [...new Set(s.segments.filter((g) => g.scriptId === 'A' && g.turn === Number(r.para) - 1).flatMap((g) => g.codeIds.map(code)).filter(Boolean).map((c) => c.label))].join(', ');
+            return `<tr><td>${esc(r.para)}</td><td>${esc(mine)}</td><td>${esc(r.partnerCodes)}</td><td>${esc(r.agreement)}</td><td>${esc(r.why)}</td><td>${esc(r.change)}</td></tr>`;
+          }).join('')}</tbody></table>` : ''}
+        ${s.compare.A?.notes ? `<p class="pre">${esc(s.compare.A.notes)}</p>` : ''}
+        ${!(s.compare.A?.rows || []).some((r) => r.para) && !s.compare.A?.notes ? '<p class="muted">Not done yet.</p>' : ''}
       </section>
 
       <section><h2>2.6 Memo 1</h2>
