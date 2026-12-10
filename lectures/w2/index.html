@@ -342,6 +342,43 @@ table.tb.mx td b{font:700 18px var(--sans);color:var(--accent);margin-right:4px}
 table.tb.mx tr.grp td{font:600 15.5px/1 var(--sans);color:var(--rust);padding:12px 12px 6px;border-bottom:0}
 table.tb.std5 td{font-size:18.5px}
 table.tb.ev td{font-size:19px}
+/* codes -> pattern -> claim ladder */
+.lad{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:stretch}
+.lad .st{border-radius:4px;padding:20px 22px 20px;background:var(--tint);display:flex;flex-direction:column}
+.lad .st.r{background:var(--rust-t)} .lad .st.g{background:var(--gold-t)}
+.lad .st .chip{background:#fff}
+.lad .lv{font:600 15px/1.2 var(--sans);color:var(--ink2);margin-bottom:6px}
+.lad h2{font:600 24px/1.2 var(--serif);color:var(--accent-d);margin:0 0 14px}
+.lad .r h2{color:var(--rust-d)} .lad .g h2{color:#6B500E}
+.lad .pc{font:700 18px/1.25 var(--sans);letter-spacing:.05em;color:#fff;background:var(--rust);border-radius:3px;padding:11px 12px;text-align:center}
+.lad .cl{font:500 23px/1.35 var(--serif);color:var(--ink)}
+.lad .was{font:600 16px/1.3 var(--sans);color:#8A8FA0;text-decoration:line-through;margin-bottom:8px}
+.lad .cl.was{font:500 18px/1.3 var(--serif)}
+.lad .ft{margin-top:auto;padding-top:12px;font-size:16.5px;line-height:1.4;color:var(--ink2)}
+.lad .ft b{color:var(--ink);font-weight:650}
+/* evidence labels in the matrix */
+table.tb.mx td.ne{color:#7C8192}
+table.tb.mx td.ne b{color:#7C8192}
+table.tb.mx td.ag b{color:var(--rust)}
+table.tb.mx td.up{background:var(--rust-t)}
+.js [data-x].gone{display:none}
+.js .upd:not(.on){display:none}
+table.tb.mx td.ne:has(.upd.on){background:var(--rust-t);color:var(--ink2)}
+table.tb.mx td .upd b{color:var(--rust)}
+@media print{.js .upd{display:inline}.js td [data-x]{display:none}}
+.reread{display:flex;gap:18px;align-items:baseline;background:var(--rust-t);border-left:4px solid var(--rust);border-radius:3px;padding:12px 20px;font-size:19px;line-height:1.4;color:var(--ink2)}
+.reread b{font:650 15px/1 var(--sans);color:var(--rust-d);white-space:nowrap}
+.reread q{font:400 21px/1.4 var(--serif);color:var(--ink)}
+/* matrix beside an activity prompt */
+.act .mxa{display:grid;grid-template-columns:360px 1fr;gap:40px;align-items:center;margin:auto 0}
+.act .mxa .q{font-size:30px}
+.act .mxa .qs2{display:flex;flex-direction:column;gap:30px}
+.act .mxa .q+.q{color:var(--on-dark)}
+.mxcard{background:#fff;border-radius:6px;padding:16px 18px 10px;color:var(--ink)}
+.mxcard table.tb th{font-size:14px;padding:0 8px 8px}
+.mxcard table.tb.mx td{font-size:15px;line-height:1.3;padding:8px 8px}
+.mxcard table.tb.mx td b{font-size:15.5px}
+.mxcard .lg{font-size:13.5px;color:var(--ink2);margin-top:8px}
 /* ---------- seminar run sheet ---------- */
 .rs{padding:56px 96px 64px}
 .rs .st{font:500 50px/1.1 var(--serif);margin:36px 0 26px;color:#F3F2F7}
@@ -398,7 +435,7 @@ table.tb.plan td:first-child{font-weight:600}
     </ol>
   </div>
   <p class="src">Based on Miles, Huberman &amp; Saldaña (2014), <i>Qualitative Data Analysis: A Methods Sourcebook</i> (3rd ed.), chapters 4 and 11.</p>
-  <aside class="notes">By the end students should be able to: group first-cycle codes into themes (pattern codes); turn themes into claims (assertions and propositions); compare cases in a simple table; use a few tactics for generating meaning; and check a claim before trusting it. Rough timing: part 1, 20 min; part 2, 30 min; part 3, 10 min; part 4, 20 min.</aside>
+  <aside class="notes">By the end students should be able to: group first-cycle codes into themes (pattern codes); turn themes into claims (assertions and propositions); compare cases in a simple table; use a few tactics for generating meaning; and check a claim before trusting it. Rough timing: part 1, 20 min; part 2, 40 min (the small-group case runs through it); part 3, 10 min; part 4, 10 min. Learning aim to stress: keep apart what you labelled (codes), the bigger idea you constructed (a theme) and what you are prepared to say in your findings (a claim).</aside>
 </div></section>
 
 <!-- 3 -->
@@ -436,10 +473,10 @@ table.tb.plan td:first-child{font-weight:600}
   <div class="pic">
     <svg viewBox="0 0 560 420" width="560" height="420" aria-hidden="true" font-family="Public Sans, sans-serif" font-weight="650" font-size="13.5">
       <g fill="#fff" stroke="#C9CFEA"><rect x="10" y="30" width="190" height="34" rx="3"/><rect x="10" y="80" width="190" height="34" rx="3"/><rect x="10" y="130" width="190" height="34" rx="3"/><rect x="10" y="230" width="190" height="34" rx="3"/><rect x="10" y="280" width="190" height="34" rx="3"/><rect x="10" y="330" width="190" height="34" rx="3"/></g>
-      <g fill="#252F5C"><text x="22" y="52">REHEARSING</text><text x="22" y="102">“MY POINT DOESN’T FIT”</text><text x="22" y="152">WAITING FOR A GAP</text><text x="22" y="252">BEING CALLED ON</text><text x="22" y="302">EMBARRASSMENT</text><text x="22" y="352">TALKING IN SMALL GROUPS</text></g>
+      <g fill="#252F5C"><text x="22" y="52">REHEARSING</text><text x="22" y="102">“MY POINT DOESN’T FIT”</text><text x="22" y="152">WAITING FOR A GAP</text><text x="22" y="252">TALKING IN SMALL GROUPS</text><text x="22" y="302">“NOBODY MINDS MY ACCENT”</text><text x="22" y="352">PAIRS BEFORE THE PLENARY</text></g>
       <g fill="none" stroke="#9AA0B4" stroke-width="2"><path d="M200 47C260 47 260 97 300 97"/><path d="M200 97H300"/><path d="M200 147C260 147 260 97 300 97"/><path d="M200 247C260 247 260 297 300 297"/><path d="M200 297H300"/><path d="M200 347C260 347 260 297 300 297"/></g>
       <rect x="300" y="72" width="250" height="50" rx="4" fill="#A4472E"/><text x="425" y="102" fill="#fff" text-anchor="middle" font-size="15">OUT OF STEP</text>
-      <rect x="300" y="272" width="250" height="50" rx="4" fill="#3B4A86"/><text x="425" y="302" fill="#fff" text-anchor="middle" font-size="15">IT DEPENDS WHO IS WATCHING</text>
+      <rect x="300" y="272" width="250" height="50" rx="4" fill="#3B4A86"/><text x="425" y="302" fill="#fff" text-anchor="middle" font-size="15">SMALL GROUPS HELP</text>
     </svg>
   </div>
   <aside class="notes">About 20 minutes. This part follows the second half of chapter 4 of Miles, Huberman and Saldaña on pattern codes.</aside>
@@ -479,18 +516,20 @@ table.tb.plan td:first-child{font-weight:600}
 
 <!-- 8 -->
 <section class="frame"><div data-n="8" class="slide">
-  <h1 class="t">From codes to patterns: a worked example</h1>
-  <p class="ctx">First-cycle codes from two invented students, clustered by asking <b>what these codes have in common</b>.</p>
-  <div class="vc" style="--vc-gap:16px">
-  <div class="cl3">
-    <div data-s="1"><div class="cc"><span class="chip">PREPARING IN ADVANCE</span><span class="chip">REHEARSING</span><span class="chip iv">“MY POINT DOESN’T FIT”</span><span class="chip">WAITING FOR A GAP</span></div><p class="arr">↓</p><p class="pc">OUT OF STEP WITH THE DISCUSSION</p></div>
-    <div data-s="2"><div class="cc"><span class="chip">BEING CALLED ON</span><span class="chip r">EMBARRASSMENT</span><span class="chip">TALKING IN SMALL GROUPS</span><span class="chip iv">“NOBODY MINDS MY ACCENT”</span></div><p class="arr">↓</p><p class="pc b">IT DEPENDS WHO IS WATCHING</p></div>
-    <div data-s="3"><div class="cc"><span class="chip iv">“I’LL DO IT”</span><span class="chip">BEING SPOKEN FOR</span><span class="chip iv">“THEY DON’T TRUST MY ENGLISH”</span><span class="chip">SITTING WITH MY NOTES</span></div><p class="arr">↓</p><p class="pc g">A SMALLER SELF</p></div>
+  <h1 class="t">Codes, theme, claim: one case to follow</h1>
+  <p class="ctx">Three different things that are easy to blur. We follow this case for the rest of the lecture, and test the claim.</p>
+  <div class="vc" style="--vc-gap:22px">
+  <div class="lad">
+    <div class="st" data-s="1"><p class="lv">1 · First-cycle codes</p><h2>What I labelled</h2><div><span class="chip">TALKING IN SMALL GROUPS</span><span class="chip iv">“NOBODY MINDS MY ACCENT”</span><span class="chip">PAIRS BEFORE THE PLENARY</span><span class="chip iv">“IN GROUPS OF THREE IT’S EASY”</span></div><p class="ft">Close to the words of Students K, L and N.</p></div>
+    <div class="sa" aria-hidden="true" data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="st r" data-s="2"><p class="lv">2 · Pattern code (theme)</p><h2>The bigger idea I constructed</h2><p class="pc">SMALL GROUPS HELP</p><p class="ft">What these codes have in common. <b>My construction</b>, not something a student said.</p></div>
+    <div class="sa" aria-hidden="true" data-s="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="st g" data-s="3"><p class="lv">3 · Claim (assertion)</p><h2>What I’m prepared to say in my findings</h2><p class="cl">“Small groups make speaking easier.”</p><p class="ft">A claim I can <b>test</b> against every case.</p></div>
   </div>
-  <div class="band" data-s="4">Pattern coding is an interpretive act. Another analyst could cluster the same codes differently, so say why yours go together.</div>
+  <div class="band" data-s="4">Each step moves further from the words. The codes are in the data; the theme is my construction; the claim is what I will have to defend.</div>
   </div>
-  <p class="src">After the worked example in Miles, Huberman &amp; Saldaña (2014), pp. 89–91. Codes illustrative.</p>
-  <aside class="notes">Miles et al. use a smoking-cessation example: thirteen first-cycle codes become NEGATIVE EMOTIONS, PHYSICAL CHANGES, RESTLESS JOURNEY and REGRETFUL LOSS. They note that grouping simply by code type (all the emotion codes, all the process codes) often lacks "oomph". Notice that SITTING WITH MY NOTES sits in A SMALLER SELF here, but it could equally go in OUT OF STEP WITH THE DISCUSSION. Ask students where they would put it and why. That choice is the analysis.</aside>
+  <p class="src">After Miles, Huberman &amp; Saldaña (2014), pp. 86–91 (pattern codes) and pp. 99–100 (assertions). Codes and students illustrative.</p>
+  <aside class="notes">This is the case we carry through to the matrix and the worked check. Read the three columns left to right and use the same three phrases every time: what I labelled, the bigger idea I constructed, what I'm prepared to say in my findings. Pattern coding is an interpretive act: another analyst could cluster the same codes differently, so say why yours go together. Other clusters are possible from last week's codes, for example REHEARSING, "MY POINT DOESN'T FIT" and WAITING FOR A GAP into OUT OF STEP WITH THE DISCUSSION. Miles et al. use a smoking-cessation example: thirteen first-cycle codes become NEGATIVE EMOTIONS, PHYSICAL CHANGES, RESTLESS JOURNEY and REGRETFUL LOSS, and they warn that grouping simply by code type often lacks "oomph". Do not hint yet that the claim will change; Student M has not been reread.</aside>
 </div></section>
 
 <!-- 9 -->
@@ -504,24 +543,25 @@ table.tb.plan td:first-child{font-weight:600}
     <div class="paper" style="width:470px">
       <p class="who">Running list of claims</p>
       <p style="font-size:20px;line-height:1.5">• Being called on without warning makes students go quiet. <span class="chip g" style="margin:0 0 0 4px">QUALIFIED</span></p>
-      <p style="font-size:20px;line-height:1.5;margin-top:10px">• Students speak more once they have tried an idea in a pair. <span class="chip" style="margin:0 0 0 4px">STRONG</span></p>
+      <p style="font-size:20px;line-height:1.5;margin-top:10px">• Small groups make speaking easier. <span class="chip s" style="margin:0 0 0 4px">TO CHECK</span></p>
       <p style="font-size:20px;line-height:1.5;margin-top:10px;color:#9AA0B4;text-decoration:line-through">• International students don’t want to speak.</p>
     </div>
   </div>
-  <aside class="notes">About 30 minutes, with one activity. This part follows the end of chapter 4: assertions and propositions, then within-case and cross-case analysis.</aside>
+  <aside class="notes">About 40 minutes, with one activity. The small-group claim from the worked example runs through the whole part: rated case by case, placed in the matrix, then changed by evidence found on rereading. This part follows the end of chapter 4: assertions and propositions, then within-case and cross-case analysis.</aside>
 </div></section>
 
 <!-- 10 -->
 <section class="frame"><div data-n="10" class="slide">
   <h1 class="t">Assertions and propositions</h1>
+  <p class="ctx">Both are the third step: <b>what you are prepared to say in your findings</b>.</p>
   <div class="vc" style="--vc-gap:24px">
   <dl class="defs">
     <div data-s="1"><dt style="color:var(--accent-d)">Assertion</dt><dd>A <b>declarative statement</b> that sums up a finding. It is supported by confirming evidence and revised when disconfirming evidence appears.</dd></div>
     <div data-s="2"><dt style="color:var(--rust-d)">Proposition</dt><dd>A <b>conditional statement</b>, if-then or why-because. It gets closer to prediction or theory.</dd></div>
   </dl>
   <div class="row" style="gap:28px;align-items:stretch">
-    <div class="pnl t" style="flex:1" data-s="3"><p><b>Assertion:</b> In large seminars, students describe rehearsing their sentences instead of listening.</p></div>
-    <div class="pnl r" style="flex:1" data-s="4"><p><b>Proposition:</b> When students get the question in advance, they speak earlier and more often.</p></div>
+    <div class="pnl t" style="flex:1" data-s="3"><p><b>Assertion:</b> Small groups make speaking easier.</p></div>
+    <div class="pnl r" style="flex:1" data-s="4"><p><b>Proposition:</b> If students try an idea in a small group first, then they speak more in the whole class.</p></div>
   </div>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 99–100. Examples illustrative.</p>
@@ -532,19 +572,20 @@ table.tb.plan td:first-child{font-weight:600}
 <section class="frame"><div data-n="11" class="slide">
   <h1 class="t">Rating the support for each claim, case by case</h1>
   <p class="ctx">In Kell’s (1990) study of computers in classrooms, researchers rated each proposition in each case as <b>strong, qualified, neutral or contradictory</b>, then went back for missing data.</p>
-  <div class="vc" style="--vc-gap:0px">
+  <div class="vc" style="--vc-gap:20px">
   <table class="tb ev">
-    <thead><tr><th>Proposition: being called on without warning makes students go quiet</th><th>Support</th><th>Evidence (line refs)</th></tr></thead>
+    <thead><tr><th>Claim: small groups make speaking easier</th><th>Support</th><th>Evidence (line refs)</th></tr></thead>
     <tbody>
-      <tr data-s="1"><td>Student K (Year 1, Semester 1)</td><td><span class="chip">STRONG</span></td><td>“My face was so hot”; one short sentence (6–8)</td></tr>
-      <tr data-s="2"><td>Student L (Year 1, Semester 2)</td><td><span class="chip g">QUALIFIED</span></td><td>Goes blank in the big group, fine when asked in a small one (12–15)</td></tr>
-      <tr data-s="3"><td>Student M (Year 1, Semester 1)</td><td><span class="chip s">NEUTRAL</span></td><td>Never called on</td></tr>
-      <tr data-s="4"><td>Student N (Year 2, Semester 1)</td><td><span class="chip r">CONTRADICTORY</span></td><td>Likes being asked: “otherwise I never find a gap” (4–6)</td></tr>
+      <tr data-s="1"><td>Student K (Year 1, Semester 1)</td><td><span class="chip g">QUALIFIED</span></td><td>Tries it with a partner first, but still quiet in the plenary (9–11)</td></tr>
+      <tr data-s="2"><td>Student L (Year 1, Semester 2)</td><td><span class="chip">STRONG</span></td><td>“In groups of three it’s easy” (12–13)</td></tr>
+      <tr data-s="3"><td>Student M (Year 1, Semester 1)</td><td><span class="chip s">NO EVIDENCE</span></td><td>Small groups not mentioned on a first reading</td></tr>
+      <tr data-s="4"><td>Student N (Year 2, Semester 1)</td><td><span class="chip">STRONG</span></td><td>Speaks most in groups: “that’s where I try things out” (7–9)</td></tr>
     </tbody>
   </table>
+  <p class="note" data-s="5"><b>No evidence</b> (Kell’s “neutral”) means go back and look. <b>Evidence against</b> (“contradictory”) means the claim may have to change. Keep the two labels apart.</p>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 100–101, describing Kell (1990). Students and evidence illustrative.</p>
-  <aside class="notes">Students do a simpler version of this in steps 2.3 and 2.4. Note what Student N does to the proposition: it does not necessarily kill it, but it shows that being asked directly can also help some students. In Kell's study one of the propositions turned out not to be supported after the next wave of data. Cases that do not fit get re-examined, which leads into the checks in part 4.</aside>
+  <aside class="notes">Students do a simpler version of this in steps 2.3 and 2.4. The key move is the last row of the legend: a blank is not the same as a counter-example. For Student M we have no evidence either way, so the job is to go back to the transcript, which we do on the matrix in a moment. In Kell's study one of the propositions turned out not to be supported after the next wave of data.</aside>
 </div></section>
 
 <!-- 12 -->
@@ -586,36 +627,70 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 14 -->
 <section class="frame"><div data-n="14" class="slide">
   <h1 class="t">A case-by-pattern matrix</h1>
-  <p class="ctx">Rows are cases, columns are themes. Cells hold <b>short summaries and a strength rating</b>, not just ticks. Words stay with the numbers.</p>
-  <div class="vc" style="--vc-gap:0px">
+  <p class="ctx">Rows are cases, columns are themes. Cells hold <b>a short summary and a rating</b>, not just ticks, so the words stay with the symbols.</p>
+  <div class="vc" style="--vc-gap:14px">
   <table class="tb mx">
     <thead><tr><th>Student</th><th>Out of step</th><th>Cold-calling shuts down</th><th>A smaller self</th><th>Small groups help</th></tr></thead>
     <tbody>
       <tr class="grp"><td colspan="5">Year 1, Semester 1</td></tr>
-      <tr data-s="1"><td>K · Mandarin</td><td><b>++</b> “My point doesn’t fit”</td><td><b>++</b> “Face so hot”</td><td><b>+</b> Quiet in big group</td><td><b>+</b> Pairs before plenary</td></tr>
-      <tr data-s="1"><td>M · Spanish</td><td><b>++</b> Rehearses every sentence</td><td><b>−</b> Never called on</td><td><b>++</b> “Not who I am”</td><td><b>−</b> Not mentioned</td></tr>
+      <tr data-s="1"><td>K · Mandarin</td><td><b>++</b> “My point doesn’t fit”</td><td><b>++</b> “Face so hot”</td><td><b>+</b> Quiet in big group</td><td><b>+</b> Partner first</td></tr>
+      <tr data-s="1"><td>M · Spanish</td><td><b>++</b> Rehearses every sentence</td><td class="ne"><b>0</b> Never called on</td><td><b>++</b> “Not who I am”</td><td class="ne"><span data-x="3"><b>0</b> Not mentioned</span><span class="upd" data-s="3"><b>−</b> “Everyone is looking at me”</span></td></tr>
       <tr class="grp"><td colspan="5">Year 1, Semester 2 onward</td></tr>
       <tr data-s="2"><td>L · Japanese</td><td><b>+</b> Only in fast debates</td><td><b>±</b> Blank, then fine</td><td><b>+</b> Some mention</td><td><b>++</b> “Groups of three”</td></tr>
-      <tr data-s="2"><td>N · Arabic</td><td><b>−</b> Keeps up now</td><td><b>−</b> Likes being asked</td><td><b>−</b> “Same person in English”</td><td><b>++</b> Speaks most in groups</td></tr>
+      <tr data-s="2"><td>N · Arabic</td><td class="ag"><b>−</b> Keeps up now</td><td class="ag"><b>−</b> Likes being asked</td><td class="ag"><b>−</b> “Same person in English”</td><td><b>++</b> Speaks most in groups</td></tr>
     </tbody>
   </table>
+  <p class="reread" data-s="3"><b>Found on rereading M</b><q>In a group of three, everyone is looking at me. In the big room I can hide.</q> (14–15)</p>
   </div>
-  <p class="src">Format after Miles, Huberman &amp; Saldaña (2014), ch. 4 and Display 4.3. Rows invented. ++ strong, + present, ± mixed, − absent.</p>
-  <aside class="notes">This matrix is split by time in the UK, which is a choice about rows and is already analysis. The symbols follow Miles et al.'s magnitude coding, but each cell keeps a phrase so the words are not thrown away. Step 2.2 in the workbook builds a simpler students-by-themes table from each student's own coding.</aside>
+  <p class="src">Format after Miles, Huberman &amp; Saldaña (2014), ch. 4 and Display 4.3. Rows invented. ++ strong · + present · ± mixed · 0 no evidence · − evidence against.</p>
+  <aside class="notes">Point out the two different marks first. M's cold-calling cell is 0: she was never called on, so we have no evidence either way. N's cold-calling cell is −: she likes being asked, which is evidence against. Same blank-looking cell in a quick table, two very different jobs. Then advance: we went back to M's transcript because her small-groups cell said "not mentioned", and on rereading found the group-of-three line. The cell changes from 0 to −. That is the evidence changing the table. The matrix is split by time in the UK, which is a choice about rows and is already analysis. Step 2.2 in the workbook builds a simpler students-by-themes table from each student's own coding.</aside>
 </div></section>
 
 <!-- 15 -->
 <section class="frame"><div data-n="15" class="slide dark act">
   <div class="ahead"><span class="an">Activity 2</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>In pairs</span><span class="am"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4 minutes</span><span class="timer" data-sec="240"><span class="tv" aria-live="off">4:00</span><button type="button" class="tb ts" aria-label="Start timer"><svg class="ip" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><svg class="pp" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="tb tr" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></span></div>
-  <div class="qs sp">
-    <p class="q">Look at the matrix on the previous slide. Write one claim it seems to support.</p>
-    <p class="q" data-s="1">Which cell would you check first to see if you are wrong?</p>
+  <div class="mxa">
+    <div class="qs2">
+      <p class="q">Write one claim this table supports.</p>
+      <p class="q" data-s="1">Point to the cell that pushes hardest against it.</p>
+      <p class="q" data-s="2">How would you change the claim?</p>
+    </div>
+    <div class="mxcard">
+    <table class="tb mx">
+      <thead><tr><th>Student</th><th>Out of step</th><th>Cold-calling shuts down</th><th>A smaller self</th><th>Small groups help</th></tr></thead>
+      <tbody>
+        <tr><td>K</td><td><b>++</b> “Doesn’t fit”</td><td><b>++</b> “Face so hot”</td><td><b>+</b> Quiet in big group</td><td><b>+</b> Partner first</td></tr>
+        <tr><td>M</td><td><b>++</b> Rehearses</td><td class="ne"><b>0</b> Never called on</td><td><b>++</b> “Not who I am”</td><td class="ag up"><b>−</b> “Everyone is looking at me”</td></tr>
+        <tr><td>L</td><td><b>+</b> Fast debates</td><td><b>±</b> Blank, then fine</td><td><b>+</b> Some mention</td><td><b>++</b> “Groups of three”</td></tr>
+        <tr><td>N</td><td class="ag"><b>−</b> Keeps up now</td><td class="ag"><b>−</b> Likes being asked</td><td class="ag"><b>−</b> “Same person”</td><td><b>++</b> Speaks most in groups</td></tr>
+      </tbody>
+    </table>
+    <p class="lg">++ strong · + present · ± mixed · 0 no evidence · − evidence against</p>
+    </div>
   </div>
-  <aside class="notes">Go back one slide if needed (press left arrow, then A to show all). Likely assertions: students in Year 1, Semester 1 feel more out of step and more reduced; small groups help students who have been here longer. Push on the second question: Student N is the obvious check for any claim about anxiety. Also the time-in-the-UK split may be hiding something else, such as personality or what students were used to at home. That is an "another explanation" question, which comes up in part 4.</aside>
+  <aside class="notes">The matrix stays on screen so students can point to a cell rather than work from memory. Likely claims: students in Year 1, Semester 1 feel more out of step and more reduced; small groups help. For the small-group claim, push them to M's updated cell: why would a group of three feel worse? For any claim about anxiety or cold-calling, N's row is the obvious check; and M's 0 for cold-calling tells us nothing either way. The time-in-the-UK split may also be hiding something else, such as personality or what students were used to at home; that is an "another explanation" question. Take one or two answers to the third question, then move to the next slide for one worked answer.</aside>
 </div></section>
 
 <!-- 16 -->
-<section class="frame"><div data-n="16" class="slide part">
+<section class="frame"><div data-n="16" class="slide">
+  <h1 class="t">When the evidence changes the claim</h1>
+  <p class="ctx">For Student M, a group of three is <b>more exposing</b>, not less. So the explanation shifts: from <b>group size</b> to <b>feeling watched</b>.</p>
+  <div class="vc" style="--vc-gap:22px">
+  <div class="lad">
+    <div class="st" data-s="1"><p class="lv">1 · First-cycle codes</p><h2>What I labelled</h2><div><span class="chip">PAIRS BEFORE THE PLENARY</span><span class="chip iv">“IN GROUPS OF THREE IT’S EASY”</span><span class="chip r iv">“EVERYONE IS LOOKING AT ME”</span><span class="chip r iv">“IN THE BIG ROOM I CAN HIDE”</span></div><p class="ft"><b>Doesn’t fit:</b> new codes from M’s transcript.</p></div>
+    <div class="sa" aria-hidden="true" data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="st r" data-s="2"><p class="lv">2 · Pattern code (theme)</p><h2>The bigger idea I constructed</h2><p class="was">SMALL GROUPS HELP</p><p class="pc">IT DEPENDS WHO IS WATCHING</p><p class="ft"><b>Another explanation:</b> size was standing in for feeling watched.</p></div>
+    <div class="sa" aria-hidden="true" data-s="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="st g" data-s="3"><p class="lv">3 · Claim</p><h2>What I’m prepared to say in my findings</h2><p class="cl was">“Small groups make speaking easier.”</p><p class="cl">“Small groups help when students can try an idea <b>without feeling watched</b>.”</p><p class="ft"><b>Changed:</b> narrower, and now an if–then test is possible.</p></div>
+  </div>
+  <div class="band" data-s="4">One case that didn’t fit made the claim narrower and more useful. Usually a pattern is qualified rather than thrown away.</div>
+  </div>
+  <p class="src">Illustrative. Step 2.4 asks you to keep, change or drop each claim, with the checks you used and a reason.</p>
+  <aside class="notes">This is the centre of the lecture: the same three columns as the worked example earlier, now changed by evidence. Walk it slowly. What I labelled: rereading M gave two new codes that do not fit the theme. The bigger idea I constructed: if a small group can feel worse, then group size was not really the point; what matters is whether you feel watched while you try an idea. What I'm prepared to say: the claim gets narrower and testable (if feeling watched is the cause, then a small group where everyone looks at you should not help, and a whole-class activity where nobody is looking at you might). Dropping is also a legitimate outcome if the evidence was thin. This mirrors what students do in step 2.4, without giving away what is in Karim's transcript.</aside>
+</div></section>
+
+<!-- 17 -->
+<section class="frame"><div data-n="17" class="slide part">
   <div class="side">
     <p class="pn">3</p>
     <h1>Four ways to find meaning</h1>
@@ -629,8 +704,8 @@ table.tb.plan td:first-child{font-weight:600}
   <aside class="notes">About 10 minutes. Chapter 11 is the core of the book. The thirteen tactics run roughly from descriptive to explanatory; we use the first, most concrete few.</aside>
 </div></section>
 
-<!-- 17 -->
-<section class="frame"><div data-n="17" class="slide">
+<!-- 18 -->
+<section class="frame"><div data-n="18" class="slide">
   <h1 class="t">Four tactics for generating meaning</h1>
   <p class="ctx">Miles et al. list thirteen. These four are enough to start, and you can use all of them on your table in the seminar.</p>
   <div class="vc" style="--vc-gap:0px">
@@ -645,12 +720,12 @@ table.tb.plan td:first-child{font-weight:600}
   <aside class="notes">Counting: when we say something is "important" or "recurring", we are already counting, and counting keeps you honest against the vivid quote. Contrasts: check whether a difference is large enough to matter. The other nine tactics (plausibility, metaphors, partitioning, subsuming, factoring, relations between variables, intervening variables, chains of evidence, theoretical coherence) are worth reading about but are not needed for the seminar.</aside>
 </div></section>
 
-<!-- 18 -->
-<section class="frame"><div data-n="18" class="slide part">
+<!-- 19 -->
+<section class="frame"><div data-n="19" class="slide part">
   <div class="side">
     <p class="pn">4</p>
     <h1>Checking a claim</h1>
-    <p>Four checks to run on a claim before you trust it.</p>
+    <p>Four checks to run on a claim before you trust it. You have already seen three of them change the small-group claim.</p>
   </div>
   <div class="pic">
     <div class="paper" style="width:470px;transform:rotate(-1deg)">
@@ -660,41 +735,24 @@ table.tb.plan td:first-child{font-weight:600}
       <p style="margin-top:14px;font:700 18px/1 var(--sans);letter-spacing:.06em;color:var(--gold)">→ CHANGED</p>
     </div>
   </div>
-  <aside class="notes">About 20 minutes. Miles et al. open the testing section by noting that qualitative analyses can be evocative and illuminating, and still wrong.</aside>
-</div></section>
-
-<!-- 19 -->
-<section class="frame"><div data-n="19" class="slide">
-  <h1 class="t">Four checks for a claim</h1>
-  <p class="ctx">Miles et al. list thirteen tactics for testing findings. The workbook uses these four.</p>
-  <div class="vc" style="--vc-gap:0px">
-  <div class="tt3">
-    <div data-s="1"><span class="num">1</span><p><b>Look for evidence that doesn’t fit.</b> Search on purpose for data that goes against the claim, and ask what makes that case different. <i>Is there a student who finds being called on helpful?</i></p></div>
-    <div data-s="2"><span class="num">2</span><p><b>Weigh the evidence.</b> Does it come from several people or one? Did they raise it themselves, or only when asked? <i>One vivid quote is not a pattern.</i></p></div>
-    <div data-s="3"><span class="num">3</span><p><b>Think of another explanation.</b> What else could account for it? Keep the rival alive until the evidence decides. <i>Quiet because of English, or because the group is large?</i></p></div>
-    <div data-s="4"><span class="num">4</span><p><b>Try an if–then test.</b> If the claim is true, what else should you find? <i>If English is the cause, students should be quiet in small groups too.</i></p></div>
-  </div>
-  <p class="note" data-s="5" style="margin-top:26px"><b>In the seminar:</b> check your claim against both transcripts. Read them again: the data that doesn’t fit is often already there.</p>
-  </div>
-  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 294–310: looking for negative evidence, weighting the evidence, checking out rival explanations, making if-then tests. Examples illustrative.</p>
-  <aside class="notes">Do not reveal which passages complicate the obvious claim. The point to land: a case that does not fit is a gift. Analysts tend to explain away outliers; Miles et al. argue they often show the conditions under which a pattern holds. Looking for negative evidence is different from waiting for it: you search the data for it on purpose. The other nine testing tactics (representativeness, researcher effects, triangulating, outliers, extreme cases, surprises, spurious relations, replicating, participant feedback) are worth knowing about for a dissertation.</aside>
+  <aside class="notes">About 10 minutes. Miles et al. open the testing section by noting that qualitative analyses can be evocative and illuminating, and still wrong.</aside>
 </div></section>
 
 <!-- 20 -->
 <section class="frame"><div data-n="20" class="slide">
-  <h1 class="t">Checking one claim: a worked example</h1>
-  <p class="ctx">Claim: <b>“Small groups make speaking easier.”</b> Then Student M: “In a group of three, everyone is looking at me. In the big room I can hide.”</p>
+  <h1 class="t">Four checks for a claim</h1>
+  <p class="ctx">Miles et al. list thirteen tactics for testing findings. The workbook uses these four.</p>
   <div class="vc" style="--vc-gap:0px">
-  <div class="steps">
-    <div class="stp r" data-s="1"><span class="sn">1</span><h2>Doesn’t fit</h2><p>For M, the small group feels <b>more exposed</b>, so the claim is not true for everyone.</p></div>
-    <div class="sa" aria-hidden="true" data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
-    <div class="stp g" data-s="2"><span class="sn">2</span><h2>Another explanation</h2><p>Maybe it is not the size but <b>whether you feel watched</b> while you try an idea.</p></div>
-    <div class="sa" aria-hidden="true" data-s="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
-    <div class="stp" data-s="3"><span class="sn">3</span><h2>Change it</h2><p>“Small groups help when students can <b>try an idea without an audience</b>.” Now an if–then test is possible.</p></div>
+  <div class="tt3">
+    <div data-s="1"><span class="num">1</span><p><b>Look for evidence that doesn’t fit.</b> Search on purpose for data that goes against the claim, and ask what makes that case different. <i>Student M finds a group of three more exposing, not less.</i></p></div>
+    <div data-s="2"><span class="num">2</span><p><b>Weigh the evidence.</b> Does it come from several people or one? Did they raise it themselves, or only when asked? <i>Three students mention small groups helping. Is that a pattern, or one vivid quote and two passing remarks?</i></p></div>
+    <div data-s="3"><span class="num">3</span><p><b>Think of another explanation.</b> What else could account for it? Keep the rival alive until the evidence decides. <i>Is it group size, or whether you feel watched?</i></p></div>
+    <div data-s="4"><span class="num">4</span><p><b>Try an if–then test.</b> If the claim is true, what else should you find? <i>If feeling watched is what matters, a small group where everyone turns to look at you should not help.</i></p></div>
   </div>
+  <p class="note" data-s="5" style="margin-top:26px"><b>In the seminar:</b> check your claim against both transcripts. Read them again: the data that doesn’t fit is often already there.</p>
   </div>
-  <p class="src">Illustrative. Step 2.4 asks you to keep, change or drop each claim, with the checks you used and a reason.</p>
-  <aside class="notes">This mirrors what students do in step 2.4, without giving away what is in Karim's transcript. Note that the changed claim is narrower and more useful. Usually a pattern is qualified rather than thrown away. Dropping is also a legitimate outcome if the evidence was thin.</aside>
+  <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 294–310: looking for negative evidence, weighting the evidence, checking out rival explanations, making if-then tests. Examples illustrative.</p>
+  <aside class="notes">The examples recap the small-group case: checks 1, 3 and 4 are exactly what changed that claim. Do not reveal which passages in the workbook transcripts complicate the obvious claim. The point to land: a case that does not fit is a gift. Analysts tend to explain away outliers; Miles et al. argue they often show the conditions under which a pattern holds. Looking for negative evidence is different from waiting for it: you search the data for it on purpose. The other nine testing tactics (representativeness, researcher effects, triangulating, outliers, extreme cases, surprises, spurious relations, replicating, participant feedback) are worth knowing about for a dissertation.</aside>
 </div></section>
 
 <!-- 21 -->
@@ -702,9 +760,9 @@ table.tb.plan td:first-child{font-weight:600}
   <h1 class="t">Key takeaways</h1>
   <div class="vc" style="--vc-mb:28px">
   <ol class="kt">
-    <li data-s="1"><span class="num">1</span><div><b>Themes explain, not just sort.</b><p>Group codes by what they have in common, and say why.</p></div></li>
+    <li data-s="1"><span class="num">1</span><div><b>Keep three things apart.</b><p>What you labelled (codes), the bigger idea you constructed (a theme), what you are prepared to say (a claim).</p></div></li>
     <li data-s="2"><span class="num">2</span><div><b>Claims should be able to fail.</b><p>A good claim names what evidence would count against it.</p></div></li>
-    <li data-s="3"><span class="num">3</span><div><b>Compare cases without flattening them.</b><p>Combine case- and variable-oriented views; keep words in the cells.</p></div></li>
+    <li data-s="3"><span class="num">3</span><div><b>Compare cases without flattening them.</b><p>Keep words in the cells, and keep “no evidence” apart from “evidence against”.</p></div></li>
     <li data-s="4"><span class="num">4</span><div><b>Find meaning, then check it.</b><p>Look for what recurs and what differs; then search on purpose for what doesn’t fit.</p></div></li>
   </ol>
   </div>
@@ -799,7 +857,7 @@ table.tb.plan td:first-child{font-weight:600}
   var frames=[].slice.call(document.querySelectorAll('.frame'));
   var hint=document.querySelector('.hint'), spk=document.getElementById('spk'), spkt=document.getElementById('spkt');
   frames.forEach(function(f){var m=0;f.querySelectorAll('[data-s]').forEach(function(el){m=Math.max(m,+el.getAttribute('data-s'));});f._max=m;f._n=0;});
-  function show(f,n){f._n=n;f.querySelectorAll('[data-s]').forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-s')<=n);});}
+  function show(f,n){f._n=n;f.querySelectorAll('[data-s]').forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-s')<=n);});f.querySelectorAll('[data-x]').forEach(function(el){el.classList.toggle('gone',+el.getAttribute('data-x')<=n);});}
   var present=true, idx=0;
   function fit(){
     var s=present?Math.min(innerWidth/1280,innerHeight/720):Math.max(.16,Math.min(.24,(innerWidth-120)/(1280*4.4)));

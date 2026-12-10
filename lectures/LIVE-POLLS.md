@@ -9,15 +9,15 @@ Week 1 (`lectures/w1/index.html`) has three placeholder slides for live polls, i
 
 | Slide | id | Type | Display | Where |
 |---|---|---|---|---|
-| 2 | `w1-poll-1` | Multiple choice, one answer | Bar chart, revealed by tutor | Opener, before the session outline. Re-run on Key takeaways (slide 27) and show both rounds side by side |
-| 15 | `w1-poll-2` | Multiple choice, one answer | Bar chart, revealed by tutor | Right after "What is a code?" |
-| 16 | `w1-poll-3` | Open text, 1–3 words, up to 2 answers | Live word cloud, identical answers merged | Right after poll 2 |
+| 2 | `w1-poll-1` | Multiple choice, one answer | Bar chart, revealed by tutor | Opener, before the session outline. Re-run on Key takeaways (slide 28) and show both rounds side by side |
+| 16 | `w1-poll-2` | Multiple choice, one answer | Bar chart, revealed by tutor | After "What is a code?" and the worked example "Choosing a chunk and labelling it". Question: "Which code best captures what the student is doing?" Debrief on slide 17 ("Each code helps you notice something different") |
+| 18 | `w1-poll-3` | Open text, 1–3 words, up to 2 answers | Live word cloud, identical answers merged | Right after the poll 2 debrief |
 
 What the live version needs to do:
 
 1. Students join on their phones with the class code (same idea as the workbook sign-in), answers anonymous.
 2. The tutor opens and closes voting from the slide; results are hidden until the tutor reveals them (polls 1 and 2) or shown live (poll 3).
-3. Poll 1 keeps round 1 results so that a second round can be compared on slide 27.
+3. Poll 1 keeps round 1 results so that a second round can be compared on slide 28.
 4. Poll 3 results are kept so they can be shown again in seminar step 1.3.
 5. Replace the placeholder bar (`.popts .bar`) and word cloud box (`.pcloud`) with live results; keep the deck's keyboard controls, timer and print-to-PDF working.
 
