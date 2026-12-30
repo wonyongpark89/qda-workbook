@@ -86,6 +86,12 @@ ul.b.sp li{margin-bottom:20px}
 .row{display:flex;gap:40px}
 .ctx{font-size:var(--t-sub);line-height:1.5;color:var(--ink2);max-width:1150px;margin:-14px 0 24px;text-wrap:pretty}
 .ctx b{color:var(--ink);font-weight:650}
+.lead{font-size:23px;line-height:1.45;color:var(--ink2);max-width:1150px;margin:-10px 0 22px;text-wrap:pretty}
+.lead b{color:var(--ink);font-weight:650}
+.qcard{background:var(--tint);border-radius:4px;padding:18px 24px 18px;display:flex;gap:16px;align-items:baseline}
+.qcard .num{font-size:34px;flex:none}
+.qcard p{font:500 23px/1.35 var(--serif);color:var(--accent-d);text-wrap:pretty}
+.qcard.r{background:var(--rust-t)} .qcard.r .num{color:var(--rust)} .qcard.r p{color:var(--rust-d)}
 .vc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--vc-gap,34px);margin-bottom:var(--vc-mb,30px)}
 .colh{font:600 25px/1.25 var(--serif);color:var(--accent-d);margin:0 0 14px;text-wrap:balance}
 .colh.r{color:var(--rust-d)} .colh.g{color:#6B500E}
@@ -235,7 +241,7 @@ table.tb td i{font-style:normal;color:var(--ink)}
 .mg .on2{background:var(--tint)} .mg .on3{background:var(--rust-t)} .mg .on3 h2{color:var(--rust-d)}
 /* coding-method comparison rows */
 .cmp{display:grid;grid-template-columns:190px 1fr 1fr;gap:0 26px}
-.cmp>div{padding:13px 0;border-top:1px solid var(--rule)}
+.cmp>div{padding:var(--cmp-pad,13px) 0;border-top:1px solid var(--rule)}
 .cmp .k{font:650 20px/1.3 var(--sans);color:var(--accent-d)}
 .cmp .k small{display:block;font:400 15.5px/1.3 var(--sans);color:var(--ink2);margin-top:3px}
 .cmp .d{font-size:18.5px;line-height:1.4;color:var(--ink2)}
@@ -258,7 +264,7 @@ table.tb td i{font-style:normal;color:var(--ink)}
 /* code tree */
 .tree{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .tree>div{border-radius:4px;padding:16px 18px 18px;background:var(--panel)}
-.tree .rq{font:600 14px/1.35 var(--sans);color:var(--ink2);margin-bottom:10px;min-height:56px}
+.tree .rq{font:600 17px/1.35 var(--sans);color:var(--ink2);margin-bottom:10px;min-height:56px}
 .tree .mc{font:700 19px/1.2 var(--sans);letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:3px;padding:8px 10px;margin-bottom:10px}
 .tree ul{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid var(--sea)}
 .tree li{font:600 16.5px/1.25 var(--sans);letter-spacing:.02em;color:var(--ink);padding:6px 0 6px 10px}
@@ -453,7 +459,6 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 4 -->
 <section class="frame"><div data-n="4" class="slide">
   <h1 class="t">Our study for the next two weeks</h1>
-  <p class="ctx">The lecture examples and the seminar workbook use one <b>fictional study</b>, so each analytic step builds on the last.</p>
   <div class="row" style="gap:48px;flex:1;min-height:0;align-items:center;margin-bottom:30px">
     <div class="pnl t" style="flex:1.1" data-s="1">
       <p class="colh">Speaking up in seminars: international students’ experiences</p>
@@ -472,7 +477,7 @@ table.tb.plan td:first-child{font-weight:600}
     </div>
   </div>
   <p class="src">Students quoted on these slides are separate, invented students. They are not Mina or Karim from the workbook.</p>
-  <aside class="notes">Speaking in seminars is something every student here has experienced, and many have done it in a second language, so it is easy to code without background reading. The two research questions matter because, as Miles et al. argue, research questions are the best defence against data overload: they tell you what to code. Keep them in mind; the start list of codes later in the lecture is keyed to them.</aside>
+  <aside class="notes">The lecture examples and the seminar workbook use one fictional study, so each analytic step builds on the last. Speaking in seminars is something every student here has experienced, and many have done it in a second language, so it is easy to code without background reading. The two research questions matter because, as Miles et al. argue, research questions are the best defence against data overload: they tell you what to code. Keep them in mind; the start list of codes later in the lecture is keyed to them.</aside>
 </div></section>
 
 <!-- 5 -->
@@ -505,7 +510,7 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 7 -->
 <section class="frame"><div data-n="7" class="slide">
   <h1 class="t">What are qualitative data?</h1>
-  <p class="ctx">Miles et al. focus on <b>words</b>: extended text from observations, interviews, documents and artefacts. Images count too, but the book treats them only briefly.</p>
+  <p class="lead">This module focuses on analysing <b>text</b>: interview transcripts, field notes and documents.</p>
   <div class="vc" style="--vc-gap:0px">
   <dl class="tlist">
     <dt data-s="1">Processed, not raw</dt><dd data-s="1">Field notes must be written up; recordings must be transcribed and checked. Data arrive for analysis <b>already shaped</b> by someone.</dd>
@@ -565,7 +570,7 @@ table.tb.plan td:first-child{font-weight:600}
       <p class="dense" style="font-size:22px;margin-bottom:22px" data-s="1">Analysis is not a stage that starts once the data are in.</p>
       <ul class="b sp" style="color:var(--ink2)">
         <li data-s="2">The three analytic flows run <b>before, during and after</b> data collection.</li>
-        <li data-s="3">The researcher <b>shuttles</b> between all four nodes, in any order.</li>
+        <li data-s="3">Analysis is <b>iterative</b>: you move back and forth between all four, in any order.</li>
         <li data-s="4">Each flow is <b>part of</b> analysis, not preparation for it.</li>
       </ul>
     </div>
@@ -577,7 +582,7 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 10 -->
 <section class="frame"><div data-n="10" class="slide">
   <h1 class="t">Data condensation: making data stronger</h1>
-  <p class="ctx"><b>Selecting, focusing, simplifying, abstracting and transforming</b> the whole corpus of notes, transcripts and documents. Miles et al. avoid “data reduction”, which suggests losing something.</p>
+  <p class="lead">Selecting, focusing, simplifying and transforming the data, so that it becomes <b>stronger</b>, not just smaller.</p>
   <div class="vc" style="--vc-gap:26px">
   <div class="steps">
     <div class="stp" data-s="1"><span class="sn">1</span><h2>Before collection</h2><p>Anticipatory condensation: choosing a framework, <b>cases</b>, research questions and methods.</p></div>
@@ -648,7 +653,7 @@ table.tb.plan td:first-child{font-weight:600}
 <section class="frame"><div data-n="14" class="slide">
   <h1 class="t">What is a code?</h1>
   <div class="vc" style="--vc-gap:34px">
-  <div class="qbox" data-s="1"><p style="font-size:29px">A code is a label, usually a word or short phrase, that assigns symbolic meaning to a chunk of data, capturing its gist or essence.</p><cite>Paraphrasing Saldaña (2013), as cited in Miles, Huberman &amp; Saldaña (2014), pp. 71–72</cite></div>
+  <div class="qbox" data-s="1"><p style="font-size:29px">A code is a label, usually a word or short phrase, that assigns symbolic meaning to a chunk of data, capturing its gist or essence.</p><cite>Saldaña (2013), as cited in Miles, Huberman &amp; Saldaña (2014), pp. 71–72</cite></div>
   <div class="row" style="gap:28px;align-items:stretch">
     <div class="pnl t" style="flex:1" data-s="2"><p class="colh">Like a title</p><p>A code represents a chunk of data the way a <b>title</b> represents a book or a film.</p></div>
     <div class="pnl r" style="flex:1" data-s="3"><p class="colh r">Coding is analysis</p><p>Not technical preparation for later thinking, but <b>deep reflection</b> on what the data mean.</p></div>
@@ -662,7 +667,7 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 15 -->
 <section class="frame"><div data-n="15" class="slide">
   <h1 class="t">Choosing a chunk and labelling it</h1>
-  <p class="ctx">Find where <b>one idea starts and stops</b>, ask <b>what is going on</b> in that chunk, then write a short label. Miles et al. put the code <b>in capitals in the right margin</b>, numbered to its chunk.</p>
+  <p class="lead">Find where <b>one idea starts and stops</b>, ask <b>what is going on</b>, then write a short label in capitals beside it.</p>
   <div class="vc" style="--vc-gap:22px">
   <div class="ex" style="--cw:330px;grid-template-columns:1fr var(--cw)">
     <p class="tx"><span class="who">Student K, interview · lines 3–8</span><span class="h h1"><sup>1</sup>I prepare my point the night before, every week.</span> <span class="h h2"><sup>2</sup>But in the seminar the discussion goes somewhere else, and my point doesn’t fit any more. So I just sit there with my notes.</span> <span class="h h3"><sup>3</sup>Last week the tutor said, “Let’s hear from someone new,” and looked at me. I said one short sentence, and my face was so hot.</span></p>
@@ -695,16 +700,19 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 17 -->
 <section class="frame"><div data-n="17" class="slide">
   <h1 class="t">Each code helps you notice something different</h1>
-  <p class="ctx">Student L: “When the discussion is fast, I’m too busy preparing one sentence in my head. When it’s ready, they’re talking about something else.”</p>
-  <div class="vc" style="--vc-gap:24px">
-  <div class="cmp" style="grid-template-columns:330px 1fr 1fr">
+  <div class="vc" style="--vc-gap:20px">
+  <div class="qbox" style="padding:18px 30px 16px"><p style="font-size:26px;margin-bottom:6px">“When the discussion is fast, I’m too busy preparing one sentence in my head. When it’s ready, they’re talking about something else.”</p><cite>Student L, Year 1, Semester 2 (illustrative)</cite></div>
+  <div class="cmp" style="grid-template-columns:330px 1fr 1fr;--cmp-pad:9px">
     <div class="hd2">Code</div><div class="hd2">What it captures</div><div class="hd2">What it would help us notice</div>
     <div class="k" data-s="1">REHEARSING BEFORE SPEAKING</div><div class="d" data-s="1">An <b>action</b>: what she is doing</div><div class="d" data-s="1">How students get ready to speak, and what that costs them</div>
     <div class="k" data-s="2">LOSING THE THREAD</div><div class="d" data-s="2">A <b>consequence</b>: what happens as a result</div><div class="d" data-s="2">When and why students drop out of a discussion</div>
     <div class="k" data-s="3">ANXIETY</div><div class="d" data-s="3">An <b>inference</b>: she never says she is worried</div><div class="d" data-s="3">Feelings, but only if other lines support it</div>
     <div class="k" data-s="4">LANGUAGE PROFICIENCY</div><div class="d" data-s="4">The <b>researcher’s explanation</b></div><div class="d" data-s="4">A possible cause, which we would have to test</div>
   </div>
-  <div class="band" data-s="5">Ask two questions. Which code best captures what the student is doing? Then: what would the other code help us notice?</div>
+  <div class="row" style="gap:20px" data-s="5">
+    <div class="qcard" style="flex:1"><span class="num">1</span><p>Which code best captures what the student is <b>doing</b>?</p></div>
+    <div class="qcard r" style="flex:1"><span class="num">2</span><p>What would the <b>other</b> code help us notice?</p></div>
+  </div>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 71–73: codes are chosen to fit the study’s questions. Excerpt illustrative.</p>
   <aside class="notes">Debrief for live poll 2. The point: there is rarely one right code, but some codes are better for a particular purpose. If the research question is about what students do in seminars, REHEARSING BEFORE SPEAKING is the best fit, because it captures her action. LOSING THE THREAD is not wrong: it captures the consequence, and it would help us notice when and why students drop out. Both can go on the same line (simultaneous coding). ANXIETY and LANGUAGE PROFICIENCY move further from her words: one is our guess at a feeling, the other our guess at a cause. Keep them as questions to check against other data, not as codes for this line.</aside>
@@ -726,7 +734,6 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 19 -->
 <section class="frame"><div data-n="19" class="slide">
   <h1 class="t">Three methods to start with</h1>
-  <p class="ctx">Start with these three. They stay close to <b>what the student talks about, says and does</b>.</p>
   <div class="vc" style="--vc-gap:20px;--vc-mb:28px">
   <p class="ex"><span class="tx" style="display:block;grid-column:1/-1;font-size:21.5px;padding:16px 24px 18px">“I prepare my point the night before, every week. But in the seminar the discussion goes somewhere else, and my point doesn’t fit any more. So I just sit there with my notes. Last week the tutor said, “Let’s hear from someone new,” and looked at me. I said one short sentence, and my face was so hot.”</span></p>
   <div class="cmp">
@@ -737,13 +744,13 @@ table.tb.plan td:first-child{font-weight:600}
   </div>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 74–75. Excerpt illustrative.</p>
-  <aside class="notes">These are the three methods students need for the seminar. Compare with the labels from Activity 1 and with the word cloud from live poll 3: most of them fit one of these rows. Descriptive codes suit settings and topics better than social action. In Vivo is recommended for beginners and for studies that prioritise participants' voice; phrases that participants repeat are good leads to patterns. Process codes suit almost any study and especially grounded theory: they show what people do. Notice how each method makes a different study: a study of seminar routines, a study of how students put it in their own words, or a study of what students do.</aside>
+  <aside class="notes">Start with these three: they stay close to what the student talks about, says and does. These are the three methods students need for the seminar. Compare with the labels from Activity 1 and with the word cloud from live poll 3: most of them fit one of these rows. Descriptive codes suit settings and topics better than social action. In Vivo is recommended for beginners and for studies that prioritise participants' voice; phrases that participants repeat are good leads to patterns. Process codes suit almost any study and especially grounded theory: they show what people do. Notice how each method makes a different study: a study of seminar routines, a study of how students put it in their own words, or a study of what students do.</aside>
 </div></section>
 
 <!-- 20 -->
 <section class="frame"><div data-n="20" class="slide">
   <h1 class="t">Feelings and beliefs: how far from the words?</h1>
-  <p class="ctx">Affective methods (<b>Emotion</b>, <b>Values</b> and <b>Evaluation</b> coding) label subjective experience. They are useful, but they move away from what the student actually said. Mark how far.</p>
+  <p class="lead">Emotion, Values and Evaluation codes label feelings and beliefs. Mark <b>how far</b> each one sits from what the student said.</p>
   <div class="vc" style="--vc-gap:24px">
   <div class="steps">
     <div class="stp" data-s="1"><span class="sn">1</span><h2>What the student says</h2><p><span class="chip iv">“MY FACE WAS SO HOT”</span></p><p>It is in the transcript. Anyone can point to it.</p></div>
@@ -761,7 +768,7 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 21 -->
 <section class="frame"><div data-n="21" class="slide">
   <h1 class="t">For reference: the wider menu</h1>
-  <p class="ctx">Saldaña describes about 25 first-cycle methods, and Miles et al. pick out these. <b>You don’t need them for the seminar</b>: start with the three elemental methods.</p>
+  <p class="lead"><b>You don’t need these for the seminar.</b> Start with the three elemental methods.</p>
   <div class="vc" style="--vc-gap:0px">
   <div class="mg">
     <div class="on2"><h2>Elemental</h2><p>Foundation approaches</p><span class="chip">DESCRIPTIVE</span><span class="chip">IN VIVO</span><span class="chip">PROCESS</span></div>
@@ -801,19 +808,19 @@ table.tb.plan td:first-child{font-weight:600}
     </div>
   </div>
   <div data-s="3">
-    <p class="dense" style="margin-bottom:10px"><b>What a start list could look like</b>, drawn from our two research questions:</p>
-    <span class="chip">FEEL-WORRY</span><span class="chip">FEEL-FRUSTRATION</span><span class="chip r">EASIER-SMALL GROUPS</span><span class="chip r">EASIER-QUESTION IN ADVANCE</span><span class="chip g">HARDER-FAST PACE</span><span class="chip g">HARDER-COLD CALLING</span>
-    <p class="dense" style="font-size:18px;margin-top:6px">In the seminar you work <b>inductively</b>: no list. You make your own codes from the first answer you read.</p>
+    <p class="dense" style="margin-bottom:10px"><b>What a start list could look like</b> in a different study, of new teachers’ first term:</p>
+    <span class="chip">FEEL-OVERWHELMED</span><span class="chip">FEEL-ISOLATED</span><span class="chip r">EASIER-MENTOR TIME</span><span class="chip r">EASIER-SHARED PLANS</span><span class="chip g">HARDER-MARKING LOAD</span><span class="chip g">HARDER-BEHAVIOUR</span>
+    <p class="dense" style="margin-top:8px">In the seminar you work <b>inductively</b>: no list. You make your own codes from the first answer you read.</p>
   </div>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 81–82.</p>
-  <aside class="notes">Most real projects combine both. Miles and Huberman began their school-improvement study with a master code, TRANSFORMATION (TRANS), and subcodes such as TRANS-USER and TRANS-ORG, applied them to the first field notes, and revised quite a few. A start list of up to 50 codes fits in short-term memory only if it has a clear structure and rationale. The list on this slide is only an illustration. In the seminar there is no starter list: students make every code themselves, then turn them into a codebook. If someone reuses a code from this slide, ask which words in the transcript it comes from.</aside>
+  <aside class="notes">Most real projects combine both. Miles and Huberman began their school-improvement study with a master code, TRANSFORMATION (TRANS), and subcodes such as TRANS-USER and TRANS-ORG, applied them to the first field notes, and revised quite a few. A start list of up to 50 codes fits in short-term memory only if it has a clear structure and rationale. The list on this slide is only an illustration, deliberately from a different study (new teachers) so it does not hand students codes for the seminar transcripts. In the seminar there is no starter list: students make every code themselves, then turn them into a codebook. If someone reuses a code from this slide, ask which words in the transcript it comes from.</aside>
 </div></section>
 
 <!-- 24 -->
 <section class="frame"><div data-n="24" class="slide">
   <h1 class="t">Revising codes as you go</h1>
-  <p class="ctx">Codes will change: there is more going on in the data than any start list imagined.</p>
+  <p class="lead">Codes will change: there is more going on in the data than any start list imagined.</p>
   <div class="vc" style="--vc-gap:0px">
   <div class="trio3">
     <div class="pnl" data-s="1"><h2>Codes that don’t fit</h2><p>Nothing fits them, or they slice the data differently from how it appears. <b>Drop them</b> or change their type.</p><p style="margin-top:14px"><span class="chip s">LANGUAGE</span> → <span class="chip">CHECKING GRAMMAR IN MY HEAD</span></p></div>
@@ -828,17 +835,17 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 25 -->
 <section class="frame"><div data-n="25" class="slide">
   <h1 class="t">Structure and unity: a code list is a conceptual web</h1>
-  <p class="ctx">Codes should relate to one another in coherent, study-important ways. Keying them to <b>research questions</b> is one way to give them structure.</p>
+  <p class="lead">Codes should relate to one another. Keying them to <b>research questions</b> gives them structure. Example: a study of <b>new teachers’ first term</b>.</p>
   <div class="vc" style="--vc-gap:0px">
   <div class="tree">
-    <div data-s="1"><p class="rq">RQ1 Experience: how it feels</p><p class="mc">FEEL</p><ul><li>FEEL-WORRY</li><li>FEEL-FRUSTRATION</li><li>FEEL-RELIEF</li></ul></div>
-    <div class="t2" data-s="2"><p class="rq">RQ1 Experience: what they do</p><p class="mc">DO</p><ul><li>DO-REHEARSING</li><li>DO-STAYING QUIET</li><li>DO-FOLLOWING UP</li></ul></div>
-    <div class="t3" data-s="3"><p class="rq">RQ2 What makes it easier?</p><p class="mc">EASIER</p><ul><li>EASIER-PAIRS FIRST</li><li>EASIER-QUESTION IN ADVANCE</li><li>EASIER-SMALL GROUP</li></ul></div>
-    <div class="t4" data-s="4"><p class="rq">RQ2 What makes it harder?</p><p class="mc">HARDER</p><ul><li>HARDER-FAST PACE</li><li>HARDER-COLD CALLING</li><li>HARDER-JOKES AND IDIOMS</li></ul></div>
+    <div data-s="1"><p class="rq">RQ1 First term: how it feels</p><p class="mc">FEEL</p><ul><li>FEEL-OVERWHELMED</li><li>FEEL-ISOLATED</li><li>FEEL-PROUD</li></ul></div>
+    <div class="t2" data-s="2"><p class="rq">RQ1 First term: what they do</p><p class="mc">DO</p><ul><li>DO-PLANNING LATE</li><li>DO-ASKING A MENTOR</li><li>DO-REUSING RESOURCES</li></ul></div>
+    <div class="t3" data-s="3"><p class="rq">RQ2 What helps?</p><p class="mc">EASIER</p><ul><li>EASIER-MENTOR TIME</li><li>EASIER-SHARED PLANS</li><li>EASIER-SUPPORTIVE HEAD</li></ul></div>
+    <div class="t4" data-s="4"><p class="rq">RQ2 What gets in the way?</p><p class="mc">HARDER</p><ul><li>HARDER-MARKING LOAD</li><li>HARDER-BEHAVIOUR</li><li>HARDER-PAPERWORK</li></ul></div>
   </div>
   </div>
   <p class="src">After Miles, Huberman &amp; Saldaña (2014), Display 4.1, pp. 82–83. Your own list will start out flat. Look for groups like these as it grows.</p>
-  <aside class="notes">Miles et al.: an operative coding scheme is not a catalogue of disjointed descriptors but a conceptual web, with larger meanings and their parts. Adding, removing or reconfiguring codes is fine as long as some sense of belonging is kept. Here a master code (FEEL) has subcodes. Inductive codes you add should find a home in this structure, or prompt you to create a new branch, which is worth noticing.</aside>
+  <aside class="notes">Miles et al.: an operative coding scheme is not a catalogue of disjointed descriptors but a conceptual web, with larger meanings and their parts. Adding, removing or reconfiguring codes is fine as long as some sense of belonging is kept. Here a master code (FEEL) has subcodes. The example is a different study (new teachers’ first term), so it does not suggest codes for the seminar transcripts. Inductive codes you add should find a home in this structure, or prompt you to create a new branch, which is worth noticing.</aside>
 </div></section>
 
 <!-- 26 -->
@@ -855,7 +862,7 @@ table.tb.plan td:first-child{font-weight:600}
     <ul class="b" style="flex:1;color:var(--ink2)">
       <li data-s="2">A single term means different things to different coders. <b>Define every code</b>.</li>
       <li data-s="3">Definitions sharpen when <b>two people code the same data</b> and discuss where they disagree.</li>
-      <li data-s="4">Code the first pages <b>twice, a few days apart</b>, or with a partner. Miles et al. aim for 85–90% agreement.</li>
+      <li data-s="4">Code the first pages <b>twice, a few days apart</b>, or with a partner. A common target is 85–90% agreement.</li>
       <li data-s="5">In this approach, that figure checks that a <b>shared codebook is used consistently</b>. It does not tell you whether an interpretation is good.</li>
     </ul>
   </div>
