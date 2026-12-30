@@ -33,6 +33,7 @@ function highlightTurn(text, segs, state) {
 /**
  * opts: {
  *   script, state, segments (for this script),
+ *   only: [turnIndex],            // show just these turns
  *   codeable: bool,               // participant turns are selectable for coding
  *   margin: (turnIndex) => html,  // right-hand margin content per turn
  *   numberAction: bool,           // paragraph numbers are buttons (jottings)
@@ -40,8 +41,9 @@ function highlightTurn(text, segs, state) {
  * }
  */
 export function renderTranscript(opts) {
-  const { script, state, segments = [], codeable = false, margin, numberAction = false, extra } = opts;
+  const { script, state, segments = [], codeable = false, margin, only = null, numberAction = false, extra } = opts;
   const rows = script.turns.map((turn, i) => {
+    if (only && !only.includes(i)) return '';
     const isP = turn.s === 'P';
     const who = script.speakers[turn.s] || turn.s;
     const segs = isP ? segments.filter((s) => s.turn === i) : [];
@@ -117,10 +119,10 @@ export function openPicker({ rect, codes, title, allowFlag, onPick, onCreate, on
   pop.setAttribute('aria-label', 'Apply a code');
   pop.innerHTML = `
     <div class="picker-head">${esc(title || 'Apply a code')}</div>
-    <input class="picker-input" type="text" placeholder="Find or create a code" aria-label="Find or create a code" autocomplete="off" spellcheck="false">
+    <input class="picker-input" type="text" placeholder="${codes.length ? 'Find a code or type a new one' : 'Type a short label'}" aria-label="Find or create a code" autocomplete="off" spellcheck="false">
     <ul class="picker-list" role="listbox"></ul>
     ${allowFlag ? `<button class="picker-flag" type="button">${icon('flag')} Flag as “doesn’t fit”</button>` : ''}
-    <div class="picker-foot"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> apply · <kbd>Esc</kbd> close</div>`;
+    <div class="picker-foot"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> apply <kbd>Esc</kbd> close</div>`;
   document.body.appendChild(pop);
 
   const input = pop.querySelector('.picker-input');
@@ -143,7 +145,7 @@ export function openPicker({ rect, codes, title, allowFlag, onPick, onCreate, on
            <span class="picker-def">${esc(it.code.definition || '')}</span></li>`
       : `<li role="option" class="picker-item is-new${k === active ? ' is-active' : ''}" data-k="${k}" aria-selected="${k === active}">
            ${icon('plus')}<span class="picker-label">Create “${esc(it.label.toUpperCase())}”</span></li>`).join('')
-      || `<li class="picker-empty">No codes match. Keep typing to create one.</li>`;
+      || `<li class="picker-empty">What is going on in these words? Type a short label and press Enter to make it a code.</li>`;
   };
 
   const choose = (k) => {

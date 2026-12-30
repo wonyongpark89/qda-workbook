@@ -1,5 +1,4 @@
 {
-  "intro": "A starter list to get you going. It is deliberately imperfect: one code is very broad, one is doing two jobs, and some things in the transcripts have no code yet. Improving it is part of the task.",
   "palette": [
     "#2f7fb5",
     "#c2552d",
@@ -13,49 +12,5 @@
     "#8a5a3c",
     "#4a6b8a",
     "#c06d9b"
-  ],
-  "codes": [
-    {
-      "id": "rehearsing",
-      "label": "REHEARSING",
-      "type": "Process",
-      "color": "#2f7fb5",
-      "definition": "Preparing what to say in your head before speaking: building the sentence, checking the grammar, waiting for a gap."
-    },
-    {
-      "id": "worry-mistakes",
-      "label": "WORRY ABOUT MISTAKES",
-      "type": "Emotion",
-      "color": "#b23a4b",
-      "definition": "Fear of getting the English wrong, or of looking less able, in front of others."
-    },
-    {
-      "id": "fast-talk",
-      "label": "FAST DISCUSSION",
-      "type": "Descriptive",
-      "color": "#c2552d",
-      "definition": "The speed and turn-taking of seminar talk: how quickly it moves, interruptions, gaps."
-    },
-    {
-      "id": "tutor",
-      "label": "WHAT THE TUTOR DOES",
-      "type": "Descriptive",
-      "color": "#3c8d5a",
-      "definition": "Anything the tutor does that affects whether students speak."
-    },
-    {
-      "id": "smaller-me",
-      "label": "“A SMALLER VERSION OF ME”",
-      "type": "In vivo",
-      "color": "#a8478f",
-      "definition": "Feeling that, in English, others see a reduced version of who you are."
-    },
-    {
-      "id": "staying-quiet",
-      "label": "STAYING QUIET",
-      "type": "Process",
-      "color": "#b88a12",
-      "definition": "Not speaking in the seminar."
-    }
   ]
 }

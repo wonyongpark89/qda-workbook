@@ -40,14 +40,14 @@ export function portfolioHTML(s, scripts, content, { displayName } = {}) {
 
       <section><h2>Codebook</h2>
         <table class="table pf-codebook"><thead><tr><th>Code</th><th>Definition</th><th>Use when</th><th>Don’t use when</th><th>Uses</th></tr></thead>
-        <tbody>${store.activeCodes(s).map((k) => `<tr><td><span class="chip chip-sm" style="--c:${k.color}">${esc(k.label)}</span><div class="small muted">${esc(k.type || '')}${k.origin === 'student' ? ' · own code' : ''}</div></td><td>${esc(k.definition || '')}</td><td>${esc(k.whenUse || '')}</td><td>${esc(k.whenNot || '')}</td><td>${uses(k.id)}</td></tr>`).join('')}</tbody></table>
+        <tbody>${store.activeCodes(s).map((k) => `<tr><td><span class="chip chip-sm" style="--c:${k.color}">${esc(k.label)}</span><div class="small muted">${k.type && k.type !== 'Other' ? esc(k.type) : ''}</div></td><td>${esc(k.definition || '')}</td><td>${esc(k.whenUse || '')}</td><td>${esc(k.whenNot || '')}</td><td>${uses(k.id)}</td></tr>`).join('')}</tbody></table>
       </section>
 
       <section><h2>1.3 Comparison${cmp.partnerName ? ` with ${esc(cmp.partnerName)}` : ''}</h2>
-        ${(cmp.rows || []).filter((r) => r.para).length ? `<table class="table"><thead><tr><th>Para</th><th>My codes</th><th>Partner’s codes</th><th>Agreement</th><th>Why</th><th>Change</th></tr></thead><tbody>
+        ${(cmp.rows || []).filter((r) => r.para).length ? `<table class="table"><thead><tr><th>Para</th><th>My codes</th><th>Partner’s codes</th><th>What they noticed</th><th>What I’ll do</th></tr></thead><tbody>
           ${cmp.rows.filter((r) => r.para).map((r) => {
             const mine = [...new Set(s.segments.filter((g) => g.scriptId === '1' && g.turn === Number(r.para) - 1).flatMap((g) => g.codeIds.map(c)).filter(Boolean).map((k) => k.label))].join(', ');
-            return `<tr><td>${esc(r.para)}</td><td>${esc(mine)}</td><td>${esc(r.partnerCodes)}</td><td>${esc(r.agreement)}</td><td>${esc(r.why)}</td><td>${esc(r.change)}</td></tr>`;
+            return `<tr><td>${esc(r.para)}</td><td>${esc(mine)}</td><td>${esc(r.partnerCodes)}</td><td>${esc(r.noticed || r.why || '')}</td><td>${esc(r.change)}</td></tr>`;
           }).join('')}</tbody></table>` : ''}
         ${cmp.notes ? pre(cmp.notes) : ''}
         ${!(cmp.rows || []).some((r) => r.para) && !cmp.notes ? none() : ''}
@@ -69,7 +69,7 @@ export function portfolioHTML(s, scripts, content, { displayName } = {}) {
             <h3>${i + 1}. ${esc(a.text)}</h3>
             <p class="small">Evidence: ${a.evidenceIds.length} passage(s) from ${new Set(a.evidenceIds.map((id) => s.segments.find((g) => g.id === id)?.scriptId).filter(Boolean)).size} of ${SCRIPT_IDS.length} students.
             ${a.test?.decision ? `<br>After checking: <strong>${esc({ Kept: 'kept', Revised: 'changed', Dropped: 'dropped' }[a.test.decision] || a.test.decision)}</strong>${a.test.tactics?.length ? ` (${a.test.tactics.map((t) => esc(T[t] || t)).join('; ')})` : ''}.${a.test.reason ? ` Reason: ${esc(a.test.reason)}` : ''}` : '<br><span class="muted">Not checked yet.</span>'}
-            ${a.test?.decision === 'Revised' && a.test.revised ? `<br>New version: <em>${esc(a.test.revised)}</em>` : ''}</p>
+            ${a.test?.decision === 'Revised' && a.test.revised ? `<br>New version: <strong>${esc(a.test.revised)}</strong>` : ''}</p>
           </div>`).join('') : none()}
       </section>
 
@@ -78,7 +78,7 @@ export function portfolioHTML(s, scripts, content, { displayName } = {}) {
       ${SCRIPT_IDS.map((sid) => segsFor(sid).length ? `
         <section><h2>Coded passages: ${esc(scripts[sid].title)}</h2>
           <table class="table"><thead><tr><th>Para</th><th>Passage</th><th>Codes</th></tr></thead><tbody>
-            ${segsFor(sid).map((g) => `<tr><td>${g.turn + 1}</td><td>“${esc(g.text)}”</td><td>${g.codeIds.map(c).filter(Boolean).map((k) => esc(k.label)).join(', ')}${g.flag ? ' <em>(doesn’t fit)</em>' : ''}</td></tr>`).join('')}
+            ${segsFor(sid).map((g) => `<tr><td>${g.turn + 1}</td><td>“${esc(g.text)}”</td><td>${g.codeIds.map(c).filter(Boolean).map((k) => esc(k.label)).join(', ')}${g.flag ? ' (doesn’t fit)' : ''}</td></tr>`).join('')}
           </tbody></table>
         </section>` : '').join('')}
     </article>`;

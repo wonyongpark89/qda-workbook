@@ -122,7 +122,6 @@ store.onStatus((st) => {
 window.addEventListener('online', () => store.flush());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') store.flush(); });
 
-window.addEventListener('hashchange', route);
 window.addEventListener('beforeunload', () => store.flush());
 
 (async function start() {
@@ -133,5 +132,6 @@ window.addEventListener('beforeunload', () => store.flush());
     return;
   }
   await store.resume();
+  window.addEventListener('hashchange', route); // only once the saved workbook is loaded
   route();
 })();

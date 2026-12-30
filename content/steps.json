@@ -22,18 +22,29 @@
     {
       "id": "1",
       "title": "Coding",
-      "summary": "Session 1 seminar. Code both transcripts and improve your codes.",
+      "summary": "Session 1 seminar. Code both transcripts and build your own codebook.",
       "steps": [
         {
           "id": "1.1",
-          "title": "Meet the codebook",
+          "title": "First codes",
           "phase": "in",
           "minutes": 10,
-          "kind": "codebook",
+          "kind": "coding",
           "reading": "Ch. 4: First Cycle Codes and Coding",
+          "script": "1",
+          "turns": [
+            0,
+            1
+          ],
+          "prompts": [
+            "What is she doing?",
+            "What is she feeling?",
+            "What is getting in the way?"
+          ],
           "instructions": [
-            "A code is a short label for what a piece of the data is about. This starter codebook has six codes. Read each one and its definition.",
-            "You can add your own codes at any time. Every change you make is saved with your reason, so you can see later how your thinking changed."
+            "A code is a short label for what a piece of the data is about. There is no list to pick from: you make the codes yourself.",
+            "Read Mina’s first answer. Select some words that seem important, then type a short label for them. If you get stuck, use the three questions beside the text.",
+            "Make two to four codes. Rough names are fine, because you will tidy them up in 1.4."
           ]
         },
         {
@@ -44,10 +55,19 @@
           "kind": "coding",
           "script": "1",
           "reading": "Ch. 4: First Cycle Coding Examples",
+          "prompts": [
+            "What is she doing?",
+            "What is she feeling?",
+            "What is getting in the way?"
+          ],
+          "aim": [
+            8,
+            12
+          ],
           "instructions": [
-            "Read Mina’s interview once all the way through. Then go back and code it.",
-            "To code, select some of Mina’s words and pick a code from the list that appears. One passage can have more than one code.",
-            "If nothing fits, type a new code name and create it. Code a phrase, a sentence or a whole answer: just be ready to say why."
+            "Read Mina’s interview once all the way through. Then go back and code the rest of it.",
+            "When a passage fits a code you already have, use that code again. When it doesn’t, make a new one. One passage can have more than one code.",
+            "Aim for about 8 to 12 codes in total. Code a phrase, a sentence or a whole answer: just be ready to say why."
           ]
         },
         {
@@ -59,21 +79,21 @@
           "script": "1",
           "reading": "Ch. 4: Revising Codes",
           "instructions": [
-            "Sit with a partner and put your codings of Transcript 1 side by side.",
-            "Find two or three paragraphs where you coded differently and note them in the table.",
-            "For each one, ask: did we read the data differently, or is the code’s definition unclear? No partner? Use the sample coding instead."
+            "Sit with a partner and put your codings of Mina’s interview side by side. Your codes will have different names, and that is fine.",
+            "Ask each other: what did you notice that I didn’t? Write down two or three things in the table.",
+            "You can borrow an idea or a code name you like. No partner? Use the sample coding instead."
           ]
         },
         {
           "id": "1.4",
-          "title": "Improve your codes",
+          "title": "Build your codebook",
           "phase": "in",
           "minutes": 15,
           "kind": "revise",
           "reading": "Ch. 4: Definitions of Codes",
           "instructions": [
-            "Use what you found with your partner. For each code you used, write a clearer definition and say when to use it and when not to.",
-            "Merge codes that mean the same thing, split a code that is doing two jobs, and remove codes you didn’t need. Give a short reason each time."
+            "A codebook is your list of codes with what each one means. Tidy the list first: merge codes that mean the same thing, split a code that is doing two jobs, and remove codes you don’t need. Give a short reason each time.",
+            "Then write a definition for each code you keep, and say when to use it and when not to."
           ]
         },
         {
@@ -86,8 +106,8 @@
           "allowFlag": true,
           "reading": "Ch. 4: Coding Advice",
           "instructions": [
-            "Code Karim’s interview with your improved codes. Start in class and finish before Session 2.",
-            "If a passage seems important but no code fits, flag it as “doesn’t fit” instead of forcing a code onto it. These flags are often where the interesting ideas are."
+            "Code Karim’s interview with the codebook you just built. Start in class and finish before Session 2.",
+            "If something new comes up, add a code for it. If a passage seems important but you can’t name it yet, flag it as “doesn’t fit” instead of forcing a code onto it. These flags are often where the interesting ideas are."
           ]
         }
       ]
@@ -105,8 +125,8 @@
           "kind": "patterns",
           "reading": "Ch. 4: Second Cycle Coding: Pattern Codes",
           "instructions": [
-            "A theme pulls several codes together into a bigger idea. For example, REHEARSING and FAST DISCUSSION might belong to a theme about the seminar moving faster than you can prepare.",
-            "Make two or three themes. Give each a name, say in a sentence what it is about, and pick the codes that belong to it."
+            "A theme pulls several of your codes together into a bigger idea. In a study of people new to a city, for example, the codes CHECKING THE MAP and ASKING STRANGERS might belong to a theme called FINDING MY WAY.",
+            "Look through your codes and make two or three themes. Give each a name, say in a sentence what it is about, and pick the codes that belong to it."
           ]
         },
         {

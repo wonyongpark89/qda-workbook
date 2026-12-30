@@ -12,8 +12,12 @@ Live site: https://wonyongpark89.github.io/qda-workbook/ · Tutor view: add `#/t
 | Part | Steps |
 |---|---|
 | 0 Study brief (before Session 1) | Two research questions, the two students, clickable analysis model |
-| 1 Coding (Session 1) | 1.1 Meet the codebook · 1.2 Code Transcript 1 · 1.3 Compare with a partner (on-screen table + sample overlay) · 1.4 Improve your codes · 1.5 Code Transcript 2 |
+| 1 Coding (Session 1) | 1.1 First codes (Mina’s first answer, no list) · 1.2 Code Transcript 1 · 1.3 Compare with a partner (on-screen table + sample coding) · 1.4 Build your codebook · 1.5 Code Transcript 2 |
 | 2 From codes to claims (Session 2) | 2.1 Group codes into themes · 2.2 Compare the two students · 2.3 Write a claim · 2.4 Check your claim |
+
+Students make every code themselves. There is no starter list: three questions
+(`prompts` in `content/steps.json`) help anyone who is stuck. The only ready-made
+codes are in the sample coding in step 1.3.
 
 Transcript 2 (Karim) partly complicates the obvious claim that students stay
 quiet because of their English. That is what step 2.4 works on.
@@ -39,8 +43,8 @@ everything goes through functions that check the PIN or tutor password.
 | File | What it holds |
 |---|---|
 | `content/study.json` | Research questions, participants, the analysis model text |
-| `content/steps.json` | Parts, steps, phases, minutes, readings, instructions |
-| `content/codebook.json` | Starter codes (label, kind, colour, definition) and colour palette |
+| `content/steps.json` | Parts, steps, phases, minutes, readings, instructions, `prompts`, the `aim` for number of codes, and `turns` (which part of a transcript a step shows) |
+| `content/codebook.json` | Colour palette for students’ codes |
 | `content/tactics.json` | The four checks used in step 2.4 (condensed from Chapter 11) |
 | `content/scripts/1.json`, `2.json` | Transcripts: `turns` of `{ "s": "I" or "P", "t": "text" }` |
 | `content/samples/partner-1.json` | Sample coding of Transcript 1 used in step 1.3 |
@@ -51,6 +55,12 @@ Each ends with a seminar run sheet that follows `content/steps.json`.
 Coded segments are stored as character positions within a paragraph, so
 editing a transcript after students have started coding will shift their
 highlights. Finalise scripts before the session.
+
+## Design
+The interface was redesigned with the [unslop](https://github.com/heydamir/unslop)
+skill by Damir Sokolovsky (CC BY 4.0). Neutral ink on grey, with colour kept for
+students’ codes and a yellow highlighter stroke for “you are here”. Fonts
+(Newsreader, Public Sans, both SIL OFL) are in `assets/fonts/`.
 
 ## Running locally
 Any static server, e.g. `npx http-server .` then open http://localhost:8080.
