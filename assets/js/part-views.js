@@ -34,7 +34,7 @@ function patterns(body) {
           <li class="pat" data-pat="${p.id}">
             <div class="pat-top">
               <span class="pat-n">${n + 1}</span>
-              <div class="field grow"><label for="pn-${p.id}">Theme name</label><input id="pn-${p.id}" class="input pat-name" data-pf="name" value="${esc(p.name)}" placeholder="e.g. THE SEMINAR MOVES FASTER THAN I CAN PREPARE"></div>
+              <div class="field grow"><label for="pn-${p.id}">Theme name</label><input id="pn-${p.id}" class="input pat-name" data-pf="name" value="${esc(p.name)}" placeholder="A short name for the bigger idea"></div>
               <button class="btn-icon pat-del" data-delpat="${p.id}" aria-label="Delete theme">${icon('trash')}</button>
             </div>
             <div class="field"><label for="pd-${p.id}">What is this theme about?</label><textarea id="pd-${p.id}" class="input" rows="2" data-pf="description" placeholder="One sentence">${esc(p.description)}</textarea></div>
@@ -123,7 +123,7 @@ async function assertions(body) {
               ${ev.length ? `<ul class="ev-list">${ev.map((g) => `<li><span class="ev-q">“${esc(trunc(g.text, 220))}”</span> <span class="muted small">${segLabel(g)}</span> <button class="btn-icon" data-unev="${g.id}" aria-label="Remove evidence">${icon('x')}</button></li>`).join('')}</ul>` : '<p class="muted small">No evidence attached yet.</p>'}
               ${picking === a.id ? `
                 <div class="ev-picker">
-                  <label class="sr-only" for="evq">Search segments</label>
+                  <label class="sr-only" for="evq">Search passages</label>
                   <input id="evq" class="input input-sm" placeholder="Search text, code or student" value="${esc(q)}">
                   <ul class="seg-picks">${s.segments.filter((g) => {
                     if (!q) return true;
@@ -133,7 +133,7 @@ async function assertions(body) {
                   }).sort((x, y) => x.scriptId.localeCompare(y.scriptId) || x.turn - y.turn).map((g) => `
                     <li class="seg-pick"><label><input type="checkbox" data-ev="${g.id}" ${a.evidenceIds.includes(g.id) ? 'checked' : ''}>
                       <span class="seg-pick-body"><span class="seg-quote">“${esc(trunc(g.text))}”</span>
-                      <span class="seg-meta">${segLabel(g)} ${g.codeIds.map((id) => store.resolveCode(id, s)).filter(Boolean).map((c) => chip(c)).join('')}</span></span></label></li>`).join('') || '<li class="muted small">No segments match.</li>'}</ul>
+                      <span class="seg-meta">${segLabel(g)} ${g.codeIds.map((id) => store.resolveCode(id, s)).filter(Boolean).map((c) => chip(c)).join('')}</span></span></label></li>`).join('') || '<li class="muted small">No passages match.</li>'}</ul>
                 </div>` : ''}
             </div>
           </li>`;

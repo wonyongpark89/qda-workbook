@@ -3,7 +3,7 @@ import { esc, $, $$, fmtTime } from './util.js';
 import { icon } from './icons.js';
 import { getContent, notice } from './app.js';
 import { coding, compare } from './coding-views.js';
-import { codebookView, reviseView } from './codebook-views.js';
+import { reviseView } from './codebook-views.js';
 import { partViews } from './part-views.js';
 import { portfolioHTML } from './portfolio.js';
 import { allScripts } from './analysis.js';
@@ -21,8 +21,17 @@ function join(root) {
     <section class="join">
       <div class="join-intro">
         <p class="join-course">EDUC6530 · Qualitative data analysis</p>
-        <h1>Coding Workbook</h1>
-        <p class="lede">Work through a small interview study step by step: code two transcripts, find themes, and check what you think you found. Your work is saved as you go.</p>
+        <h1>Read two interviews and make sense of what people say</h1>
+        <p class="lede">You label the parts that matter, group your labels into themes, and check what you think you found.</p>
+        <figure class="sheet" aria-label="The start of Mina’s interview, with one phrase highlighted and an empty space for its code">
+          <p class="sheet-who">Interviewer</p>
+          <p class="sheet-q">Can you tell me what it is like for you when you have to speak in English in seminars?</p>
+          <p class="sheet-who">Mina</p>
+          <div class="sheet-row">
+            <p class="sheet-a">Honestly, it is <mark class="hi">the most stressful part of my week</mark>. Before the seminar I read everything, I make notes, I even write down questions.</p>
+            <span class="sheet-code">Your code</span>
+          </div>
+        </figure>
       </div>
       <form class="join-form" novalidate>
         <div class="field">
@@ -59,9 +68,9 @@ function join(root) {
     btn.disabled = true; btn.setAttribute('aria-busy', 'true');
     err.hidden = true;
     try {
-      const { resumed } = await store.signIn(cc, nm, pin, getContent().codebook.codes);
+      const { resumed } = await store.signIn(cc, nm, pin);
       location.hash = '#/';
-      if (resumed) notice(`Welcome back, ${esc(nm)}. Your saved work has been opened.`);
+      if (resumed) notice('Your saved work is open.');
     } catch (ex) {
       const msgs = {
         bad_pin: 'That PIN doesn’t match the one set for this name. Check your name is spelled the same as before, or ask your tutor to reset your PIN.',
@@ -92,21 +101,22 @@ function dashboard(root) {
 
   const stepRow = (st) => `
     <li>
-      <a class="step-row${isDone(st.id) ? ' is-done' : ''}" href="#/step/${st.id}">
-        <span class="step-status" aria-label="${isDone(st.id) ? 'Done' : 'Not done'}">${isDone(st.id) ? icon('check') : ''}</span>
-        <span class="step-id">${st.id === '0' ? '0' : st.id}</span>
-        <span class="step-title">${esc(st.title)}</span>
-        <span class="phase phase-${st.phase}">${esc(phaseLabel(st.phase))}</span>
+      <a class="step-row${isDone(st.id) ? ' is-done' : ''}${st.id === resumeId ? ' is-here' : ''}" href="#/step/${st.id}">
+        <span class="step-status" role="img" aria-label="${isDone(st.id) ? 'Done' : 'Not done'}">${isDone(st.id) ? icon('check') : ''}</span>
+        <span class="step-id">${st.id === '0' ? '' : st.id}</span>
+        <span class="step-title"><span${st.id === resumeId ? ' class="hi"' : ''}>${esc(st.title)}</span></span>
         <span class="step-min">${st.minutes} min</span>
       </a>
     </li>`;
+
+  const codes = store.activeCodes(s);
 
   root.innerHTML = `
     <div class="dash">
       <header class="dash-head">
         <div>
           <h1>${esc(s.identity.name)}’s workbook</h1>
-          <p class="muted">Class ${esc(s.identity.classCode)} · ${done} of ${all.length} steps done</p>
+          <p class="muted">Class ${esc(s.identity.classCode)}, ${done} of ${all.length} steps done</p>
         </div>
         ${resumeStep ? `<a class="btn btn-primary btn-lg" href="#/step/${resumeStep.id}">${s.lastStep ? 'Resume' : 'Start'}: ${esc(resumeStep.id === '0' ? '' : resumeStep.id + ' ')}${esc(resumeStep.title)} ${icon('arrowRight')}</a>` : ''}
       </header>
@@ -116,7 +126,7 @@ function dashboard(root) {
           ${steps.parts.map((p) => `
             <section class="part${isLocked(p.id) ? ' is-locked' : ''}">
               <div class="part-head">
-                <h2><span class="part-num">Part ${p.id}</span> ${esc(p.title)}</h2>
+                <h2>${p.id === '0' ? '' : `Part ${p.id}: `}${esc(p.title)}</h2>
                 <p>${esc(p.summary)}</p>
               </div>
               ${isLocked(p.id)
@@ -126,25 +136,20 @@ function dashboard(root) {
         </div>
 
         <aside class="dash-side">
-          <section class="side-block">
-            <h2>Your work</h2>
-            ${store.REMOTE
-              ? `<p>Saved to the course server as you work, and kept in this browser too, so nothing is lost if the connection drops.</p>
-                 <p>Open it on any computer with your class code, name and PIN. Your tutor can see your workbook and may show parts of it in class, without your name if you prefer.</p>`
-              : `<p>Saved automatically in this browser, last at ${fmtTime(s.updatedAt)}. Nothing is sent anywhere.</p>
-                 <p>Your work stays on this computer, so come back to the same computer and browser. Clearing browser data or using a private window will lose it.</p>`}
-            <p>To keep a copy or hand it in, print it or save it as a PDF.</p>
-            <div class="btn-col">
-              <a class="btn" href="#/print">${icon('printer')} Print or save as PDF</a>
-            </div>
+          <section class="side-block my-codebook">
+            <h2>Your codes</h2>
+            ${codes.length
+              ? `<ul class="mine">${codes.map((c) => `<li><span class="mcode" style="--c:${c.color}">${esc(c.label)}</span></li>`).join('')}</ul>
+                 <p class="muted small">${codes.length} code${codes.length === 1 ? '' : 's'} on ${s.segments.length} passage${s.segments.length === 1 ? '' : 's'}</p>`
+              : '<p class="muted">None yet. You make your first ones in <a href="#/step/1.1">1.1 First codes</a>, and they collect here.</p>'}
           </section>
           <section class="side-block">
-            <h2>So far</h2>
-            <dl class="tally">
-              <div><dt>Coded segments</dt><dd>${s.segments.length}</dd></div>
-              <div><dt>Codes in use</dt><dd>${new Set(s.segments.flatMap((x) => x.codeIds.map((id) => store.resolveCode(id)?.id))).size}</dd></div>
-              <div><dt>Codebook changes</dt><dd>${s.codebook.log.length}</dd></div>
-            </dl>
+            <h2>Saving your work</h2>
+            ${store.REMOTE
+              ? `<p>Your work saves as you go. Open it on any computer with your class code, name and PIN.</p>
+                 <p>Your tutor can see your workbook and may show parts of it in class, without your name if you prefer.</p>`
+              : `<p>Your work saves in this browser only, last at ${fmtTime(s.updatedAt)}. Come back to the same computer and browser. Clearing browser data or using a private window will lose it.</p>`}
+            <a class="btn" href="#/print">${icon('printer')} Print or save as PDF</a>
           </section>
         </aside>
       </div>
@@ -163,13 +168,14 @@ function stepShell(root, st, bodyHTML) {
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Dashboard</a><span aria-hidden="true">/</span><span>Part ${p.id}: ${esc(p.title)}</span></nav>
       ${p.steps.length > 1 ? `<ol class="strip" aria-label="Steps in this part">${p.steps.map((x) => `
         <li><a href="#/step/${x.id}" class="${x.id === st.id ? 'is-current' : ''}${isDone(x.id) ? ' is-done' : ''}" ${x.id === st.id ? 'aria-current="step"' : ''}>
-          <span class="strip-id">${isDone(x.id) ? icon('check') : x.id}</span><span class="strip-title">${esc(x.title)}</span></a></li>`).join('')}</ol>` : ''}
+          <span class="strip-id">${isDone(x.id) ? icon('check') : x.id}</span><span class="strip-title${x.id === st.id ? ' hi' : ''}">${esc(x.title)}</span></a></li>`).join('')}</ol>` : ''}
       <header class="step-head">
+        <div class="step-titles">
         <h1>${st.id === '0' ? '' : `<span class="step-num">${st.id}</span> `}${esc(st.title)}</h1>
         <div class="step-meta">
-          <span class="phase phase-${st.phase}">${esc(phaseLabel(st.phase))}</span>
-          <span>${icon('clock')} About ${st.minutes} min</span>
+          <span>${esc(phaseLabel(st.phase))}, about ${st.minutes} min</span>
           ${st.reading ? `<span class="reading">${icon('book')} ${esc(st.reading)}</span>` : ''}
+        </div>
         </div>
         <div class="instructions">${st.instructions.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
       </header>
@@ -200,7 +206,7 @@ function step(root, id) {
   store.update((s) => { s.lastStep = id; }, { silent: true });
   root.classList.add(`kind-${st.kind}`);
   const body = stepShell(root, st, '<div class="loading" aria-busy="true"><span></span><span></span><span></span></div>');
-  const kinds = { brief, codebook: codebookView, coding, compare, revise: reviseView, ...partViews };
+  const kinds = { brief, coding, compare, revise: reviseView, ...partViews };
   return kinds[st.kind](body, st);
 }
 

@@ -64,8 +64,25 @@ export function retireCode(id, reason) {
     const c = store.codeById(id, s);
     if (!c) return;
     c.status = 'retired';
-    store.logChange(s, 'retire', id, `Retired ${c.label}`, reason);
+    store.logChange(s, 'retire', id, `Removed ${c.label}`, reason);
   });
+}
+
+// Move some passages from a code to a new one.
+export function splitCode(id, label, segIds, reason) {
+  label = label.trim().toUpperCase();
+  const from = store.codeById(id);
+  if (!from || !label || findByLabel(label)) return null;
+  const newId = createCode({ label, type: from.type, reason: `Split from ${from.label}` });
+  store.update((s) => {
+    s.segments.filter((g) => segIds.includes(g.id)).forEach((g) => {
+      g.codeIds = [...new Set(g.codeIds.map((x) => (store.resolveCode(x, s)?.id === id ? newId : x)))];
+    });
+    const a = store.codeById(id, s);
+    if (segIds.includes(a.exampleSegmentId)) a.exampleSegmentId = null;
+    store.logChange(s, 'split', id, `Split ${a.label}: ${segIds.length} passage${segIds.length === 1 ? '' : 's'} moved to ${label}`, reason);
+  });
+  return newId;
 }
 
 export function restoreCode(id) {
@@ -75,7 +92,7 @@ export function restoreCode(id) {
     const wasMerged = c.status === 'merged';
     c.status = 'active';
     c.mergedInto = null;
-    store.logChange(s, 'restore', id, `Restored ${c.label}${wasMerged ? ' (segments merged earlier keep the other code)' : ''}`, '');
+    store.logChange(s, 'restore', id, `Restored ${c.label}${wasMerged ? ' (passages merged earlier keep the other code)' : ''}`, '');
   });
 }
 

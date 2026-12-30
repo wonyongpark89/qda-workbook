@@ -1,4 +1,4 @@
-// A small authored icon set: 24px grid, 1.6 stroke, round caps.
+// A small authored icon set: 24px grid, 1.5 stroke at 16px, round caps.
 const P = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
@@ -25,5 +25,5 @@ const P = {
 };
 
 export function icon(name, cls = '') {
-  return `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name] || ''}</svg>`;
+  return `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name] || ''}</svg>`;
 }

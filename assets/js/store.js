@@ -8,7 +8,7 @@
 
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 const PREFIX = 'qdaw:v1:';
 const CURRENT = 'qdaw:current';
 
@@ -22,7 +22,7 @@ export const normClass = (c) => c.trim().toUpperCase();
 export const normName = (n) => n.trim().toLowerCase().replace(/\s+/g, ' ');
 const keyFor = (classCode, name) => PREFIX + normClass(classCode) + ':' + normName(name);
 
-export function emptyState(classCode, name, starterCodes) {
+export function emptyState(classCode, name) {
   return ensureShape({
     schema: SCHEMA_VERSION,
     identity: { studentId: uid('stu'), classCode: normClass(classCode), name: name.trim(), joinedAt: now() },
@@ -30,12 +30,7 @@ export function emptyState(classCode, name, starterCodes) {
     progress: {},
     answers: {},
     jottings: [],
-    codebook: {
-      codes: starterCodes.map((c) => ({
-        ...c, origin: 'starter', status: 'active', mergedInto: null, whenUse: '', whenNot: '', exampleSegmentId: null,
-      })),
-      log: [],
-    },
+    codebook: { codes: [], log: [] }, // students make every code themselves
     segments: [],
     compare: {},
     memos: {},
@@ -55,7 +50,21 @@ export function ensureShape(s) {
   s.quality ||= {};         // standardId -> { rating, evidence }
   s.summary ||= { body: '', at: null };
   s.notes ||= {};           // free notes: patternmap, matrix
+  dropUntouchedStarters(s);
   return s;
+}
+
+// Workbooks made before 30 December 2026 began with six starter codes. Remove the
+// ones the student never used or changed; keep any that are part of their work.
+function dropUntouchedStarters(s) {
+  const touched = new Set([
+    ...s.segments.flatMap((g) => g.codeIds),
+    ...s.patterns.flatMap((p) => p.codeIds),
+    ...s.categories.flatMap((c) => c.codeIds),
+    ...s.codebook.codes.map((c) => c.mergedInto),
+    ...s.codebook.log.map((l) => l.codeId),
+  ]);
+  s.codebook.codes = s.codebook.codes.filter((c) => c.origin !== 'starter' || touched.has(c.id) || c.whenUse || c.whenNot);
 }
 
 // ---- server (Supabase RPC over fetch) -------------------------------------------
@@ -150,11 +159,11 @@ export function flush() {
  * Sign in. Returns { resumed } or throws Error with .code:
  * 'bad_pin' | 'no_class' | 'pin_required' | 'network'
  */
-export async function signIn(classCode, name, pinIn, starterCodes) {
+export async function signIn(classCode, name, pinIn) {
   const c = normClass(classCode);
   if (!REMOTE) {
     const existing = local.load(c, name);
-    state = ensureShape(existing || emptyState(c, name, starterCodes));
+    state = ensureShape(existing || emptyState(c, name));
     pin = null; locks = {};
     local.save(state);
     local.setCurrent(c, name, null);
@@ -178,7 +187,7 @@ export async function signIn(classCode, name, pinIn, starterCodes) {
       dirty = true;
     }
   } else {
-    state = (cached && ensureShape(cached)) || emptyState(c, name, starterCodes);
+    state = (cached && ensureShape(cached)) || emptyState(c, name);
     resumed = !!cached;
     dirty = true;
   }
@@ -246,7 +255,7 @@ export function resolveCode(id, s = state) {
   let c = codeById(id, s);
   let guard = 0;
   while (c && c.status === 'merged' && c.mergedInto && guard++ < 20) c = codeById(c.mergedInto, s);
-  return c;
+  return c?.status === 'retired' ? undefined : c; // removed codes stop showing on passages until restored
 }
 export function markDone(stepId, done = true) {
   update((s) => { s.progress[stepId] = { done, at: now() }; });
