@@ -12,6 +12,15 @@ import { tutorView } from './tutor.js';
 const phaseLabel = (p) => getContent().steps.phases[p] || p;
 const isDone = (id) => !!store.getState().progress[id]?.done;
 export const isLocked = (partId) => !!store.getLocks()[partId];
+// A step opens once the one before it is complete, in a part the tutor has opened.
+const isOpen = ({ id }) => {
+  const all = getContent().allSteps;
+  const i = all.findIndex((x) => x.id === id);
+  const st = all[i], prev = all[i - 1];
+  if (isLocked(st.part.id)) return false;
+  return !prev || isDone(prev.id) || isDone(st.id);
+};
+const stepName = (st) => (st.id === '0' ? '' : `${st.id} `) + st.title;
 
 // ===== Join ==========================================================================
 
@@ -95,11 +104,20 @@ function dashboard(root) {
   const { steps } = getContent();
   const all = getContent().allSteps.filter((x) => !isLocked(x.part.id));
   const done = all.filter((st) => isDone(st.id)).length;
-  const next = all.find((st) => !isDone(st.id));
-  const resumeId = s.lastStep && all.some((x) => x.id === s.lastStep) ? s.lastStep : next?.id;
+  const next = all.find((st) => !isDone(st.id) && isOpen(st));
+  const last = all.find((x) => x.id === s.lastStep && isOpen(x));
+  const resumeId = (last && !isDone(last.id) ? last : next || last)?.id;
   const resumeStep = all.find((x) => x.id === resumeId);
 
-  const stepRow = (st) => `
+  const stepRow = (st) => (!isOpen(st) ? `
+    <li>
+      <div class="step-row is-shut">
+        <span class="step-status" role="img" aria-label="Opens when you complete the step before it">${icon('lock')}</span>
+        <span class="step-id">${st.id}</span>
+        <span class="step-title">${esc(st.title)}</span>
+        <span class="step-min">${st.minutes} min</span>
+      </div>
+    </li>` : `
     <li>
       <a class="step-row${isDone(st.id) ? ' is-done' : ''}${st.id === resumeId ? ' is-here' : ''}" href="#/step/${st.id}">
         <span class="step-status" role="img" aria-label="${isDone(st.id) ? 'Done' : 'Not done'}">${isDone(st.id) ? icon('check') : ''}</span>
@@ -107,7 +125,7 @@ function dashboard(root) {
         <span class="step-title"><span${st.id === resumeId ? ' class="hi"' : ''}>${esc(st.title)}</span></span>
         <span class="step-min">${st.minutes} min</span>
       </a>
-    </li>`;
+    </li>`);
 
   const codes = store.activeCodes(s);
 
@@ -165,9 +183,9 @@ function focusShell(root, st, bodyHTML) {
   const prev = all[i - 1], next = all[i + 1];
   const steps = st.part.steps;
   const person = getContent().study.participants.find((x) => String(x.script) === String(st.script));
-  const samePart = next && next.part.id === st.part.id;
-  const label = samePart ? (isDone(st.id) ? 'Next step' : 'Done, next step') : (isDone(st.id) ? 'Back to the dashboard' : 'Done');
-  const after = samePart ? `#/step/${next.id}` : '#/';
+  const goesOn = next && !isLocked(next.part.id);
+  const label = goesOn ? (isDone(st.id) ? 'Next step' : 'Done, next step') : (isDone(st.id) ? 'Back to the dashboard' : 'Done');
+  const after = goesOn ? `#/step/${next.id}` : '#/';
   const labelHTML = (text, arrow) => `${text}${arrow ? ` ${icon('arrowRight')}` : ''}`;
   root.innerHTML = `
     <div class="step is-focus">
@@ -190,15 +208,28 @@ function focusShell(root, st, bodyHTML) {
       <footer class="step-foot">
         ${prev ? `<a class="btn btn-quiet" data-back href="#/step/${prev.id}">${icon('arrowLeft')} Back</a>` : '<span></span>'}
         <a class="foot-skip" data-skip href="${after}" hidden></a>
-        <a class="btn btn-primary btn-lg" data-next href="${after}">${labelHTML(label, samePart)}</a>
+        <a class="btn btn-primary btn-lg" data-next href="${after}">${labelHTML(label, goesOn)}</a>
       </footer>
     </div>`;
 
   // A step with several pages takes over the two footer links until its last page.
   let own = {};
   const nextLink = $('[data-next]', root), backLink = $('[data-back]', root), skipLink = $('[data-skip]', root);
-  const finish = () => { if (!isDone(st.id)) store.markDone(st.id, true); };
-  nextLink.addEventListener('click', (e) => { if (own.next) { e.preventDefault(); own.next(); } else finish(); });
+  // The first thing in st.needs that the student has not done yet, or nothing once the step is complete.
+  let counts = {};
+  const missing = () => (isDone(st.id) ? null : (st.needs || []).find((x) => Object.entries(x).some(([k, v]) => k !== 'text' && (counts[k] || 0) < v)));
+  const gated = () => !own.next || own.gate;
+  const showReady = () => nextLink.classList.toggle('is-waiting', gated() && !!missing());
+  const finish = (e) => {
+    const m = missing();
+    if (m) { e.preventDefault(); shell.say(m.text, true); } else if (!isDone(st.id)) store.markDone(st.id, true);
+  };
+  nextLink.addEventListener('click', (e) => {
+    if (!own.next) return finish(e);
+    e.preventDefault();
+    const m = own.gate && missing();
+    if (m) shell.say(m.text, true); else own.next();
+  });
   skipLink.addEventListener('click', finish);
   backLink?.addEventListener('click', (e) => { if (own.back) { e.preventDefault(); own.back(); } });
   const tips = [...root.querySelectorAll('.tip')];
@@ -212,17 +243,21 @@ function focusShell(root, st, bodyHTML) {
       line.classList.toggle('hi', !warn);
     },
     // Shows the last line in st.guide whose numbers have all been reached.
-    guide(counts) {
+    guide(now) {
+      counts = now;
+      showReady();
       const g = st.guide.filter((x) => Object.entries(x).every(([k, v]) => k === 'text' || (counts[k] || 0) >= v)).pop();
       if (g) shell.say(g.text.replace('{n}', counts.n));
     },
     nav(o) {
       own = o;
-      nextLink.innerHTML = o.next ? labelHTML(o.label, true) : labelHTML(label, samePart);
+      nextLink.innerHTML = o.next ? labelHTML(o.label, true) : labelHTML(label, goesOn);
+      showReady();
       skipLink.hidden = !o.skip;
       skipLink.textContent = o.skip || '';
     },
   };
+  showReady();
   return { body: $('.step-body', root), shell };
 }
 
@@ -230,6 +265,11 @@ function step(root, id) {
   const st = getContent().allSteps.find((x) => x.id === id);
   if (!st) { root.innerHTML = `<div class="empty"><h1>That step doesn’t exist</h1><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
   if (isLocked(st.part.id)) { root.innerHTML = `<div class="empty"><h1>Part ${st.part.id} isn’t open yet</h1><p>Your tutor will open it when it’s time.</p><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
+  if (!isOpen(st)) {
+    const todo = getContent().allSteps.find((x) => !isDone(x.id) && isOpen(x));
+    root.innerHTML = `<div class="empty"><h1>${esc(st.title)} isn’t open yet</h1><p>Each step opens when you complete the one before it. ${todo ? `Your next step is “${esc(stepName(todo))}”.` : ''}</p><p><a class="btn btn-primary" href="#/${todo ? `step/${todo.id}` : ''}">${todo ? "Go to your next step" : 'Back to the dashboard'}</a></p></div>`;
+    return;
+  }
   store.update((s) => { s.lastStep = id; }, { silent: true });
   root.classList.add(`kind-${st.kind}`);
   const { body, shell } = focusShell(root, st, '<div class="loading" aria-busy="true"><span></span><span></span><span></span></div>');
@@ -293,7 +333,7 @@ function brief(body) {
     $$('.model-node', body).forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-expanded', x === b); });
     const links = n.steps.map((sid) => all.find((x) => x.id === sid)).filter(Boolean);
     detail.innerHTML = `<h3>${esc(n.label)}</h3><p>${esc(n.summary)}</p>
-      ${links.length ? `<p class="model-steps">Where you do this: ${links.map((x) => `<a href="#/step/${x.id}">${x.id === '0' ? 'Study brief' : x.id + ' ' + esc(x.title)}</a>`).join('')}</p>` : ''}`;
+      ${links.length ? `<p class="model-steps">Where you do this: ${links.map((x) => (isOpen(x) ? `<a href="#/step/${x.id}">${esc(stepName(x))}</a>` : `<span>${esc(stepName(x))}</span>`)).join('')}</p>` : ''}`;
   }));
 }
 

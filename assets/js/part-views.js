@@ -30,7 +30,8 @@ function patterns(body, st, shell) {
   function drawSide() {
     $('.coder-side', body).innerHTML = sideList('Your themes', S().patterns.map((p) => ({ id: p.id, text: p.name })), at, 'New theme', 'Not named yet');
     const p = theme();
-    shell.guide({ codes: patternCodes(S(), p).length, name: p.name ? 1 : 0, about: p.description.trim() ? 1 : 0, themes: S().patterns.filter((x) => x.name).length, n: S().patterns.filter((x) => x.name).length });
+    const n = S().patterns.filter((x) => x.name && patternCodes(S(), x).length).length;
+    shell.guide({ codes: patternCodes(S(), p).length, name: p.name ? 1 : 0, about: p.description.trim() ? 1 : 0, themes: n, n });
   }
   function draw() {
     const p = theme();
@@ -146,7 +147,8 @@ async function assertions(body, st, shell) {
     const a = claim();
     $('.evidence', body).hidden = !a.text.trim() && !a.evidenceIds.length;
     $('.coder-side', body).innerHTML = sideList('Your claims', S().assertions.map((x) => ({ id: x.id, text: x.text })), at, 'New claim', 'Not written yet');
-    shell.guide({ claim: a.text.trim() ? 1 : 0, evidence: a.evidenceIds.filter((id) => S().segments.some((g) => g.id === id)).length });
+    const support = (x) => x.evidenceIds.filter((id) => S().segments.some((g) => g.id === id)).length;
+    shell.guide({ claim: a.text.trim() ? 1 : 0, evidence: support(a), ready: S().assertions.filter((x) => x.text.trim() && support(x)).length });
   }
   function draw() {
     const s = S(), a = claim();
@@ -238,7 +240,7 @@ async function testing(body, st, shell) {
     sizeAll(body);
     guide();
     shell.nav({
-      ...(i < ids.length - 1 ? { label: 'Next claim', next: () => show(i + 1) } : {}),
+      ...(i < ids.length - 1 ? { label: 'Next claim', gate: true, next: () => show(i + 1) } : {}),
       ...(i ? { back: () => show(i - 1) } : {}),
     });
   }

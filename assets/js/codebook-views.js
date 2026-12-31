@@ -74,7 +74,6 @@ export async function reviseView(body, st, shell) {
     const codes = byUse();
     const i = Math.max(codes.findIndex((c) => c.id === at), 0);
     const c = codes[i];
-    const defined = codes.filter((x) => x.definition).length;
     const segs = passages(c.id);
     body.innerHTML = `
       <div class="coder">
@@ -87,8 +86,17 @@ export async function reviseView(body, st, shell) {
         <aside class="coder-side"><h2>Where you used it</h2>${segs.length ? `<ul class="quotes">${segs.map(quote).join('')}</ul>` : '<p class="muted small">Not used yet</p>'}</aside>
       </div>`;
     $$('textarea', body).forEach(autosize);
-    shell.guide({ page: 2, codes: defined });
+    status();
+  }
+
+  function status() {
+    const codes = byUse();
+    const i = Math.max(codes.findIndex((c) => c.id === at), 0);
     const last = i === codes.length - 1;
+    // With fewer than three codes, defining all of them is enough.
+    const left = byUse().filter((x) => !x.definition?.trim()).length;
+    const defined = left ? codes.length - left : Math.max(codes.length, 3);
+    shell.guide({ page: 2, defined });
     shell.nav({
       ...(last ? {} : { label: 'Next code', next: () => { at = codes[i + 1].id; go('define'); } }),
       back: () => { if (i) { at = codes[i - 1].id; go('define'); } else go('tidy'); },
@@ -157,6 +165,7 @@ export async function reviseView(body, st, shell) {
     if (!f) return;
     autosize(e.target);
     store.update((s) => { store.codeById(at || e.target.closest('[data-code]').dataset.code, s)[f] = e.target.value; }, { silent: true });
+    status();
   });
   body.addEventListener('change', (e) => {
     if (e.target.dataset.f !== 'definition' || e.target.value === before) return;

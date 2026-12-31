@@ -12,14 +12,22 @@ Live site: https://wonyongpark89.github.io/qda-workbook/ · Tutor view: add `#/t
 | Part | Steps |
 |---|---|
 | 0 Study brief (before Session 1) | Two research questions, the two students, clickable analysis model |
-| 1 Coding (Session 1) | 1.1 First codes (Mina’s first answer, no list) · 1.2 Code Transcript 1 · 1.3 Compare with a partner (on-screen table + sample coding) · 1.4 Build your codebook · 1.5 Code Transcript 2 |
+| 1 Coding (Session 1) | 1.1 First codes (Mina’s first answer, no list) · 1.2 Code Transcript 1 · 1.3 Compare with a partner (notes under each answer + sample coding) · 1.4 Build your codebook · 1.5 Code Transcript 2 |
 | 2 From codes to claims (Session 2) | 2.1 Group codes into themes · 2.2 Compare the two students · 2.3 Write a claim · 2.4 Check your claim |
 
 Students make every code themselves. There is no starter list: three questions
 (`prompts` in `content/steps.json`) help anyone who is stuck. The only ready-made
 codes are in the sample coding in step 1.3.
 
-Transcript 2 (Karim) partly complicates the obvious claim that students stay
+Steps open in order. Each one opens when the step before it is complete, and what
+counts as complete is in `needs` in `content/steps.json`: 1.1 two codes, 1.2 five
+codes, 1.3 one note, 1.4 three codes defined, 1.5 five passages, 2.1 two themes,
+2.2 one written observation, 2.3 a claim with one passage of evidence, 2.4 two
+checks, a decision and a reason for every claim. The study brief only needs "Done".
+Part 2 also stays closed until the tutor opens it. A completed step stays open.
+
+The two students are Mina (first language Japanese, first semester) and Karim
+(first language Arabic, second semester). Transcript 2 (Karim) partly complicates the obvious claim that students stay
 quiet because of their English. That is what step 2.4 works on.
 
 Print view (`#/print`) turns everything into a portfolio; use the browser's "Save as PDF".
@@ -43,7 +51,7 @@ everything goes through functions that check the PIN or tutor password.
 | File | What it holds |
 |---|---|
 | `content/study.json` | Research questions, participants, the analysis model text |
-| `content/steps.json` | Parts, steps, phases, minutes, readings, instructions, `prompts`, and `turns` (which part of a transcript a step shows). `guide` is the one instruction on the page: the last line whose numbers have all been reached is shown (each view passes its own counts, such as `codes`, `notes` or `evidence`). `instructions` sits behind "Need help?" |
+| `content/steps.json` | Parts, steps, phases, minutes, readings, instructions, `prompts`, and `turns` (which part of a transcript a step shows). `guide` is the one instruction on the page: the last line whose numbers have all been reached is shown (each view passes its own counts, such as `codes`, `notes` or `evidence`). `instructions` sits behind "Need help?". `needs` is what a student must do before the next step opens, with the message shown if they try to move on early |
 | `content/codebook.json` | Colour palette for students’ codes |
 | `content/tactics.json` | The four checks used in step 2.4 (condensed from Chapter 11) |
 | `content/scripts/1.json`, `2.json` | Transcripts: `turns` of `{ "s": "I" or "P", "t": "text" }` |
