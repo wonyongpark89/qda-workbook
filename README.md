@@ -62,6 +62,12 @@ skill by Damir Sokolovsky (CC BY 4.0). Neutral ink on grey, with colour kept for
 students’ codes and a yellow highlighter stroke for “you are here”. Fonts
 (Newsreader, Public Sans, both SIL OFL) are in `assets/fonts/`.
 
+## Publishing
+GitHub Pages publishes `main` automatically, usually within a minute. Progress is
+under the repository's Actions tab ("pages build and deployment"). If a run stays
+queued with no jobs listed, cancel it and push a new commit: re-running it does
+not always start a new job.
+
 ## Running locally
 Any static server, e.g. `npx http-server .` then open http://localhost:8080.
 Opening `index.html` directly from disk will not work (content is fetched).
