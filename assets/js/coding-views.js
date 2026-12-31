@@ -4,6 +4,8 @@ import { icon } from './icons.js';
 import { getScript, notice } from './app.js';
 import { renderTranscript, readSelection, openPicker, openPassageMenu, closePicker } from './transcript.js';
 import * as ops from './ops.js';
+import { allScripts } from './analysis.js';
+import { defineCodes } from './codebook-views.js';
 
 
 // ===== 1.1 / 1.2 / 1.5 Coding ================================================================
@@ -13,6 +15,7 @@ import * as ops from './ops.js';
 
 export async function coding(body, st, shell) {
   const script = await getScript(st.script);
+  const scripts = st.defineNew ? await allScripts() : null;
   const questions = !!st.turns && !!st.prompts;   // 1.1 shows the questions, later steps the codes
 
   body.innerHTML = `
@@ -52,6 +55,21 @@ export async function coding(body, st, shell) {
     const used = new Set(list.flatMap((g) => codesOf(g).map((c) => c.id))).size;
     const passages = list.filter((g) => g.turn >= (st.newFrom || 0)).length;
     shell.guide({ codes: used, passages, n: used });
+    shell.nav(newCodes().length ? { label: 'Done coding', gate: true, next: () => define(passages) } : {});
+  }
+
+  // Codes made while coding this interview that nobody has said the meaning of yet.
+  function newCodes() {
+    if (!st.defineNew) return [];
+    return store.activeCodes().filter((c) => !c.definition?.trim() && ops.usage(c.id, undefined, script.id) && ops.usage(c.id) === ops.usage(c.id, undefined, script.id));
+  }
+  function define(passages) {
+    closePicker();
+    defineCodes({
+      body, shell, scripts, codes: newCodes(), back: () => { coding(body, st, shell); window.scrollTo(0, 0); },
+      onStatus() { shell.guide({ page: 2, passages }); return 'Finish later'; },
+    });
+    window.scrollTo(0, 0);
   }
   draw();
 

@@ -8,6 +8,7 @@ import { renderTranscript } from './transcript.js';
 
 const S = () => store.getState();
 const code = (c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`;
+const flagged = `<span class="mcode mcode-flag">${icon('flag')} doesn’t fit</span>`;
 const emptyBox = (html) => `<div class="empty-box">${html}</div>`;
 const sizeAll = (root) => $$('textarea', root).forEach(autosize);
 
@@ -27,8 +28,15 @@ function patterns(body, st, shell) {
   let at = (S().patterns.find((p) => !p.name) || S().patterns[0]).id;
   const theme = (s = S()) => s.patterns.find((p) => p.id === at);
 
+  // Open until the student has named a theme of their own, then out of the way.
+  const example = () => `<details class="theme-eg" ${S().patterns.some((p) => p.name) ? '' : 'open'}><summary>${esc(st.example.title)}</summary>
+    <p>${esc(st.example.intro)}</p><p class="eg-codes">${st.example.codes.map((x) => `<span>${esc(x)}</span>`).join('')}</p>
+    <dl>${st.example.themes.map((t) => `<dt>${esc(t.label)}: <strong>${esc(t.name)}</strong></dt><dd>${esc(t.why)}</dd>`).join('')}</dl></details>`;
   function drawSide() {
-    $('.coder-side', body).innerHTML = sideList('Your themes', S().patterns.map((p) => ({ id: p.id, text: p.name })), at, 'New theme', 'Not named yet');
+    $('.coder-side', body).innerHTML = sideList('Your themes', S().patterns.map((p) => ({ id: p.id, text: p.name })), at, 'New theme', 'Not named yet') + example();
+  }
+  function showName(name) {
+    $('.side-list .is-current', body).innerHTML = esc(name) || '<span class="muted">Not named yet</span>';
   }
   function guide() {
     const p = theme();
@@ -89,6 +97,8 @@ function patterns(body, st, shell) {
     }
   });
   body.addEventListener('input', (e) => {
+    // The list shows the name as it is typed; it is saved when the student leaves the box.
+    if (e.target.id === 'pn') { showName(e.target.value.trim().toUpperCase()); return; }
     if (e.target.id !== 'pd') return;
     autosize(e.target);
     store.update((s) => { theme(s).description = e.target.value; }, { silent: true });
@@ -101,8 +111,6 @@ function patterns(body, st, shell) {
     if (v === theme().name) return;
     store.update((s) => { const p = theme(s); store.logChange(s, 'pattern', p.id, p.name ? `Theme ${p.name} renamed to ${v}` : `Named theme ${v}`, ''); p.name = v; });
     guide();
-    // The click that ended this edit may be on the side list, so let it land before redrawing.
-    setTimeout(() => { if ($('.coder-side', body)) drawSide(); }, 200);
   });
 }
 
@@ -115,14 +123,22 @@ function matrix(body, st, shell) {
   const quotes = (segs) => segs.map((g) => `<p>“${esc(g.text)}”</p>`).join('');
   const cell = (segs) => `<td class="mx-quote">${segs.length ? `<p class="mx-n">${segs.length} passage${segs.length === 1 ? '' : 's'}</p>${quotes(segs.slice(0, 2))}
     ${segs.length > 2 ? `<details><summary>Show ${segs.length - 2} more</summary>${quotes(segs.slice(2))}</details>` : ''}` : '<p class="mx-n">Nothing coded</p>'}</td>`;
-  const guide = () => shell.guide({ note: S().notes.matrix?.trim() ? 1 : 0 });
+  const guide = () => shell.guide({ odd: S().segments.some((g) => g.flag) ? 1 : 0, note: S().notes.matrix?.trim() ? 1 : 0 });
+
+  // Passages set aside in 1.5 come back here, so the themes are read against them.
+  const names = Object.fromEntries(participants().map((p) => [String(p.script), p.name]));
+  const odd = s.segments.filter((g) => g.flag).sort((x, y) => x.scriptId.localeCompare(y.scriptId) || x.turn - y.turn || x.start - y.start);
 
   body.innerHTML = `
-    <div class="table-scroll">
+    <div class="${odd.length ? 'coder' : ''}">
+    <div class="table-scroll mx-box" tabindex="0" role="region" aria-label="Students and themes">
       <table class="table mx">
         <thead><tr><th scope="col"><span class="sr-only">Student</span></th>${pats.map((p) => `<th scope="col">${esc(p.name)}</th>`).join('')}</tr></thead>
         <tbody>${participants().map((p) => `<tr><th scope="row">${esc(p.name)}</th>${pats.map((pt) => cell(segsForCodes(s, patternCodes(s, pt), p.script))).join('')}</tr>`).join('')}</tbody>
       </table>
+    </div>
+    ${odd.length ? `<aside class="coder-side odd"><h2>${icon('flag')} You marked “Doesn’t fit”</h2>
+      <ul class="quotes">${odd.map((g) => `<li>“${esc(g.text)}” <span class="muted small">${esc(names[g.scriptId] || '')}</span></li>`).join('')}</ul></aside>` : ''}
     </div>
     <div class="field note-block"><label for="mxnote">What does the table show that you couldn’t see one transcript at a time?</label>
       <textarea id="mxnote" class="input" rows="3">${esc(s.notes.matrix || '')}</textarea></div>`;
@@ -137,6 +153,12 @@ function matrix(body, st, shell) {
 }
 
 // ===== 2.3 Claims =============================================================
+
+// A passage's codes, and whether it was marked as not fitting or has no code at all.
+const status = (g, s) => {
+  const codes = g.codeIds.map((id) => store.resolveCode(id, s)).filter(Boolean).map(code).join('');
+  return codes + (g.flag ? flagged : '') || '<span class="no-code">No code</span>';
+};
 
 const newAssertion = () => ({ id: store.uid('as'), text: '', kind: 'Claim', patternIds: [], evidenceIds: [], test: { tactics: [], decision: '', reason: '', revised: '' } });
 
@@ -166,7 +188,7 @@ async function assertions(body, st, shell) {
               <fieldset class="field"><legend>What ${esc(scripts[sid].participant)} said</legend>
                 <ul class="ex-list">${list(sid).map((g) => `
                   <li><label class="choice"><input type="checkbox" data-ev="${g.id}" ${a.evidenceIds.includes(g.id) ? 'checked' : ''}>
-                    <span>“${esc(g.text)}” <span class="ev-codes">${g.codeIds.map((id) => store.resolveCode(id, s)).filter(Boolean).map(code).join('')}</span></span></label></li>`).join('')}</ul>
+                    <span>“${esc(g.text)}” <span class="ev-codes">${status(g, s)}</span></span></label></li>`).join('')}</ul>
               </fieldset>`).join('') || '<p class="muted">You haven’t coded any passages yet.</p>'}
           </div>
           ${s.assertions.length > 1 ? '<button class="btn btn-quiet btn-sm btn-danger panel-del" data-del>Delete this claim</button>' : ''}
@@ -260,7 +282,8 @@ async function testing(body, st, shell) {
     const segments = S().segments.filter((g) => g.scriptId === script.id);
     dlg.innerHTML = `<div class="reader-top"><p>${esc(claim().text)}</p><button class="btn btn-sm" data-close>Close</button></div>${renderTranscript({
       script, state: S(), segments,
-      margin: (k) => [...new Map(segments.filter((g) => g.turn === k).flatMap((g) => g.codeIds.map((id) => store.resolveCode(id))).filter(Boolean).map((c) => [c.id, c])).values()].map(code).join(''),
+      margin: (k) => [...new Map(segments.filter((g) => g.turn === k).flatMap((g) => g.codeIds.map((id) => store.resolveCode(id))).filter(Boolean).map((c) => [c.id, c])).values()].map(code).join('')
+        + (segments.some((g) => g.turn === k && g.flag) ? flagged : ''),
     })}`;
     dlg.showModal();
     dlg.scrollTop = 0;
