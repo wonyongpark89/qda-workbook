@@ -32,6 +32,12 @@ open. A step still only gets its tick when it is complete. This is saved with th
 part locks in `classes.locks` under `letThrough`, by the workbook's random id, so
 no names are visible to the class and the database needs no change.
 
+Passages marked "Doesn't fit" in 1.5 come back beside the table in 2.2 and are
+labelled in the evidence list in 2.3 and the interviews in 2.4. Codes first made in
+1.5 are defined at the end of that step (`defineNew`), which students can put off.
+The weak and strong theme in 2.1 is `example` in `content/steps.json`; it comes from
+another topic so that it doesn't suggest themes for this study.
+
 The two students are Mina (first language Japanese, first semester) and Karim
 (first language Arabic, second semester). Transcript 2 (Karim) partly complicates the obvious claim that students stay
 quiet because of their English. That is what step 2.4 works on.

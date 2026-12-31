@@ -5,18 +5,87 @@ import { icon } from './icons.js';
 import * as ops from './ops.js';
 import { allScripts, segsForCodes } from './analysis.js';
 
+const code = (c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`;
+
+/* One code at a time, with the list beside it to go back to any of them. Used in 1.4 and at the end of 1.5.
+ * onStatus(defined, total) sets the guide line and returns the label of the skip link, or '' to hide it. */
+export function defineCodes({ body, shell, scripts, codes, at, back, onStatus }) {
+  let i = Math.max(codes.findIndex((c) => c.id === at), 0);
+  // A new element each time, so its listeners go when the page changes.
+  body.innerHTML = '<div></div>';
+  const host = body.firstElementChild;
+  const live = (id) => store.codeById(id);
+  const quote = (g) => `<li>“${esc(g.text)}” <span class="muted small">${esc(scripts[g.scriptId]?.participant || '')}</span></li>`;
+
+  const list = () => `<h2>Your codes</h2><ul class="side-list">${codes.map((c, k) => `
+    <li><button data-go="${k}" class="side-code${k === i ? ' is-current' : ''}" ${k === i ? 'aria-current="true"' : ''}>${code(c)}${live(c.id).definition?.trim() ? `${icon('check')}<span class="sr-only">defined</span>` : ''}</button></li>`).join('')}</ul>`;
+  const drawList = () => { $('.coder-side', host).innerHTML = list(); };
+
+  function status() {
+    const skip = onStatus(codes.filter((c) => live(c.id).definition?.trim()).length, codes.length);
+    const last = i === codes.length - 1;
+    shell.nav({
+      ...(last ? {} : { label: 'Next code', next: () => show(i + 1) }),
+      back: () => { if (i) show(i - 1); else back(); },
+      skip: last ? '' : skip,
+    });
+  }
+  function draw() {
+    const c = live(codes[i].id);
+    const segs = segsForCodes(store.getState(), [c.id]);
+    host.innerHTML = `
+      <div class="coder">
+        <section class="panel define" data-code="${c.id}">
+          <p class="define-n">Code ${i + 1} of ${codes.length}</p>
+          <h2>${code(c)}</h2>
+          ${segs.length ? `<ul class="quotes">${segs.slice(0, 2).map(quote).join('')}</ul>
+            ${segs.length > 2 ? `<details class="more-quotes"><summary>Show ${segs.length - 2} more</summary><ul class="quotes">${segs.slice(2).map(quote).join('')}</ul></details>` : ''}`
+            : '<p class="muted small">Not used yet</p>'}
+          <div class="field"><label for="r-def">What does it mean?</label><textarea id="r-def" class="input" rows="2" data-f="definition">${esc(c.definition || '')}</textarea></div>
+          <div class="field"><label for="r-not">When would you not use it?</label><textarea id="r-not" class="input" rows="2" data-f="whenNot">${esc(c.whenNot || '')}</textarea></div>
+        </section>
+        <aside class="coder-side">${list()}</aside>
+      </div>`;
+    $$('textarea', host).forEach(autosize);
+    status();
+  }
+  function show(k) { i = k; draw(); window.scrollTo(0, 0); }
+  draw();
+
+  host.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go]');
+    if (b) { show(Number(b.dataset.go)); $('#r-def', host).focus({ preventScroll: true }); }
+  });
+  // Save each keystroke, but log one change per edit.
+  let before = '';
+  host.addEventListener('focusin', (e) => { if (e.target.dataset.f) before = e.target.value; });
+  host.addEventListener('input', (e) => {
+    const f = e.target.dataset.f;
+    if (!f) return;
+    autosize(e.target);
+    const had = !!live(codes[i].id).definition?.trim();
+    store.update((s) => { store.codeById(codes[i].id, s)[f] = e.target.value; }, { silent: true });
+    if (had !== !!live(codes[i].id).definition?.trim()) drawList();
+    status();
+  });
+  host.addEventListener('change', (e) => {
+    if (e.target.dataset.f !== 'definition' || e.target.value === before) return;
+    const c = live(e.target.closest('[data-code]').dataset.code);
+    store.update((s) => store.logChange(s, 'edit', c.id, `${c.label}: ${before ? 'definition revised' : 'defined'}`, ''));
+    before = e.target.value;
+  });
+}
+
 export async function reviseView(body, st, shell) {
   const scripts = await allScripts();
   let page = 'tidy';
   let open = null;    // code being changed on the tidy page
   let acting = '';    // '' | 'rename' | 'merge' | 'split' | 'retire'
   let adding = false;
-  let at = null;      // code being defined
+  let at = null;      // code to define first
 
   const byUse = () => store.activeCodes().map((c) => ({ c, n: ops.usage(c.id) })).sort((a, b) => b.n - a.n).map(({ c }) => c);
   const passages = (id) => segsForCodes(store.getState(), [id]);
-  const quote = (g) => `<li>“${esc(g.text)}” <span class="muted small">${esc(scripts[g.scriptId]?.participant || '')}</span></li>`;
-  const code = (c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`;
 
   // ---- page 1: tidy ----
 
@@ -72,36 +141,14 @@ export async function reviseView(body, st, shell) {
   // ---- page 2: define ----
 
   function drawDefine() {
-    const codes = byUse();
-    const i = Math.max(codes.findIndex((c) => c.id === at), 0);
-    const c = codes[i];
-    const segs = passages(c.id);
-    body.innerHTML = `
-      <div class="coder">
-        <section class="panel define" data-code="${c.id}">
-          <p class="define-n">Code ${i + 1} of ${codes.length}</p>
-          <h2>${code(c)}</h2>
-          <div class="field"><label for="r-def">What does it mean?</label><textarea id="r-def" class="input" rows="2" data-f="definition">${esc(c.definition || '')}</textarea></div>
-          <div class="field"><label for="r-not">When would you not use it?</label><textarea id="r-not" class="input" rows="2" data-f="whenNot">${esc(c.whenNot || '')}</textarea></div>
-        </section>
-        <aside class="coder-side"><h2>Where you used it</h2>${segs.length ? `<ul class="quotes">${segs.map(quote).join('')}</ul>` : '<p class="muted small">Not used yet</p>'}</aside>
-      </div>`;
-    $$('textarea', body).forEach(autosize);
-    status();
-  }
-
-  function status() {
-    const codes = byUse();
-    const i = Math.max(codes.findIndex((c) => c.id === at), 0);
-    const last = i === codes.length - 1;
-    // With fewer than three codes, defining all of them is enough.
-    const left = byUse().filter((x) => !x.definition?.trim()).length;
-    const defined = left ? codes.length - left : Math.max(codes.length, 3);
-    shell.guide({ page: 2, defined });
-    shell.nav({
-      ...(last ? {} : { label: 'Next code', next: () => { at = codes[i + 1].id; go('define'); } }),
-      back: () => { if (i) { at = codes[i - 1].id; go('define'); } else go('tidy'); },
-      skip: !last && defined >= 3 ? 'Finish the rest later' : '',
+    defineCodes({
+      body, shell, scripts, codes: byUse(), at, back: () => go('tidy'),
+      onStatus(defined, total) {
+        // With fewer than three codes, defining all of them is enough.
+        const n = defined === total ? Math.max(total, 3) : defined;
+        shell.guide({ page: 2, defined: n });
+        return n >= 3 ? 'Finish the rest later' : '';
+      },
     });
   }
 
@@ -152,22 +199,5 @@ export async function reviseView(body, st, shell) {
     }
     open = null; acting = '';
     draw();
-  });
-
-  // Save each keystroke, but log one change per edit.
-  let before = '';
-  body.addEventListener('focusin', (e) => { if (e.target.dataset.f) before = e.target.value; });
-  body.addEventListener('input', (e) => {
-    const f = e.target.dataset.f;
-    if (!f) return;
-    autosize(e.target);
-    store.update((s) => { store.codeById(at || e.target.closest('[data-code]').dataset.code, s)[f] = e.target.value; }, { silent: true });
-    status();
-  });
-  body.addEventListener('change', (e) => {
-    if (e.target.dataset.f !== 'definition' || e.target.value === before) return;
-    const c = store.codeById(e.target.closest('[data-code]').dataset.code);
-    store.update((s) => store.logChange(s, 'edit', c.id, `${c.label}: ${before ? 'definition revised' : 'defined'}`, ''));
-    before = e.target.value;
   });
 }

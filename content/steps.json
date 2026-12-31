@@ -157,7 +157,8 @@
           "instructions": [
             "A codebook is your list of codes with what each one means. Tidy the list first, so you only define the codes you keep.",
             "Say why each time you merge, split or remove a code. Your reasons are kept with your work, and you can bring a code back.",
-            "Short of time? Define your three most-used codes and leave the rest for later. They come first."
+            "Short of time? Define your three most-used codes and leave the rest for later. They come first.",
+            "The list beside the page takes you back to any code, so you can change what you wrote."
           ],
           "guide": [
             {
@@ -187,8 +188,9 @@
           "reading": "Ch. 4: Coding Advice",
           "instructions": [
             "Start in class and finish before Session 2.",
-            "Choose “Doesn’t fit” when a passage seems important but none of your codes suit it. These passages are often where the interesting ideas are.",
-            "To change or remove a code, click it beside the text."
+            "Choose “Doesn’t fit” when a passage seems important but none of your codes suit it. These passages are often where the interesting ideas are. You’ll see them again in Part 2.",
+            "To change or remove a code, click it beside the text.",
+            "When you finish, you say what any new codes mean, as you did in 1.4."
           ],
           "guide": [
             {
@@ -197,6 +199,10 @@
             {
               "passages": 1,
               "text": "If something new comes up, make a code. If you can’t name it yet, choose “Doesn’t fit”."
+            },
+            {
+              "page": 2,
+              "text": "You made new codes for Karim. Say what each one means."
             }
           ],
           "needs": [
@@ -204,7 +210,8 @@
               "passages": 5,
               "text": "Code at least five passages in Karim’s interview before you move on."
             }
-          ]
+          ],
+          "defineNew": true
         }
       ]
     },
@@ -221,7 +228,8 @@
           "kind": "patterns",
           "reading": "Ch. 4: Second Cycle Coding: Pattern Codes",
           "instructions": [
-            "A theme pulls several of your codes together into a bigger idea. In a study of people new to a city, for example, the codes CHECKING THE MAP and ASKING STRANGERS might belong to a theme called FINDING MY WAY.",
+            "A theme pulls several of your codes together into a bigger idea.",
+            "To test a theme, say what it tells you about the students. If you can only name a topic, look again at what the codes have in common.",
             "A code can belong to more than one."
           ],
           "guide": [
@@ -263,7 +271,28 @@
               "themes": 2,
               "text": "Name at least two themes, with their codes, before you move on."
             }
-          ]
+          ],
+          "example": {
+            "title": "Weak or strong theme?",
+            "intro": "Three codes from a study of people new to a city:",
+            "codes": [
+              "CHECKING THE MAP",
+              "ASKING STRANGERS",
+              "MISSING THE STOP"
+            ],
+            "themes": [
+              {
+                "label": "Weak",
+                "name": "TRANSPORT",
+                "why": "It only names the topic. It could hold almost anything about getting around."
+              },
+              {
+                "label": "Strong",
+                "name": "LEARNING BY GETTING LOST",
+                "why": "It says something about the people: they get to know the city through small mistakes."
+              }
+            ]
+          }
         },
         {
           "id": "2.2",
@@ -274,11 +303,16 @@
           "reading": "Ch. 4: Within-Case and Cross-Case Analysis",
           "instructions": [
             "The table is built from your own coding. Each box holds what that student said under any of the theme’s codes.",
-            "Read the quotes, not just the numbers. With two students the numbers are small."
+            "Read the quotes, not just the numbers. With two students the numbers are small.",
+            "Passages you marked “Doesn’t fit” are beside the table. Ask what they say that your themes miss."
           ],
           "guide": [
             {
               "text": "Compare the two rows. Where are Mina and Karim alike, and where do they differ?"
+            },
+            {
+              "odd": 1,
+              "text": "Compare the two rows, then read what didn’t fit. What do your themes miss?"
             },
             {
               "note": 1,
@@ -301,7 +335,8 @@
           "reading": "Ch. 4: Assertions and Propositions",
           "instructions": [
             "A claim says what you think is going on, based on your themes. One or two claims are enough.",
-            "It should be possible for the interviews to prove it wrong. You check that in the next step."
+            "It should be possible for the interviews to prove it wrong. You check that in the next step.",
+            "Each passage shows its codes. “Doesn’t fit” and “No code” passages can be evidence too."
           ],
           "guide": [
             {
