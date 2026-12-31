@@ -1,196 +1,167 @@
+// 1.4 Build your codebook. Two pages: tidy the list, then define one code at a time.
 import * as store from './store.js';
-import { esc, $, $$, fmtTime } from './util.js';
+import { esc, $, $$, autosize } from './util.js';
 import { icon } from './icons.js';
 import * as ops from './ops.js';
-import { allScripts } from './analysis.js';
-import { autosize } from './views.js';
+import { allScripts, segsForCodes } from './analysis.js';
 
-const KIND_NOTES = {
-  'Descriptive': 'Names the topic of a passage in a word or short phrase.',
-  'In vivo': 'Uses the participant’s own words, in quotation marks.',
-  'Process': 'Something people do, often an -ing word (REHEARSING).',
-  'Emotion': 'A feeling the person describes.',
-};
-
-const kindOptions = (sel) => ops.KINDS.map((k) => `<option ${k === sel ? 'selected' : ''}>${k}</option>`).join('');
-
-function logList(s) {
-  if (!s.codebook.log.length) return '<p class="muted small">No changes yet. Every code you add, edit, merge, split or remove appears here with your reason.</p>';
-  return `<ol class="log">${[...s.codebook.log].reverse().map((l) => `
-    <li><span class="log-when">${fmtTime(l.at)}</span><span class="log-what">${esc(l.detail)}</span>${l.reason ? `<span class="log-why">${esc(l.reason)}</span>` : ''}</li>`).join('')}</ol>`;
-}
-
-// ===== 1.4 Build your codebook ==================================================================
-
-export async function reviseView(body) {
+export async function reviseView(body, st, shell) {
   const scripts = await allScripts();
-  let open = null;
-  let acting = '';   // action chosen for the open code: '' | 'retire' | 'split' | 'merge:<id>'
+  let page = 'tidy';
+  let open = null;    // code being changed on the tidy page
+  let acting = '';    // '' | 'rename' | 'merge' | 'split' | 'retire'
+  let adding = false;
+  let at = null;      // code being defined
 
-  function draw() {
-    const s = store.getState();
-    const codes = store.activeCodes(s).map((c) => ({ c, n: ops.usage(c.id, s) })).sort((a, b) => b.n - a.n);
-    const gone = s.codebook.codes.filter((c) => c.status !== 'active');
-    const filled = (c) => [c.definition, c.whenUse, c.whenNot, c.exampleSegmentId].filter(Boolean).length;
+  const byUse = () => store.activeCodes().map((c) => ({ c, n: ops.usage(c.id) })).sort((a, b) => b.n - a.n).map(({ c }) => c);
+  const passages = (id) => segsForCodes(store.getState(), [id]);
+  const quote = (g) => `<li>“${esc(g.text)}” <span class="muted small">${esc(scripts[g.scriptId]?.participant || '')}</span></li>`;
+  const code = (c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`;
 
-    if (!codes.length && !gone.length) {
-      body.innerHTML = `<div class="empty-box"><p><strong>You haven’t made any codes yet.</strong> Start with <a href="#/step/1.1">1.1 First codes</a>. Everything you make there appears here.</p></div>`;
-      return;
+  // ---- page 1: tidy ----
+
+  function changeForm(c, segs) {
+    const others = byUse().filter((x) => x.id !== c.id);
+    const reason = '<div class="field"><label for="r-why">Why?</label><input id="r-why" class="input" data-why autocomplete="off" placeholder="A few words"></div>';
+    const forms = {
+      rename: `<div class="field"><label for="r-label">New name</label><input id="r-label" class="input" value="${esc(c.label)}" autocomplete="off"></div>`,
+      merge: `<div class="field"><label for="r-into">Merge ${esc(c.label)} into</label><select id="r-into" class="input">${others.map((o) => `<option value="${o.id}">${esc(o.label)}</option>`).join('')}</select></div>${reason}`,
+      split: `<div class="field"><label for="r-split">Name of the new code</label><input id="r-split" class="input" autocomplete="off"></div>
+        <fieldset class="field"><legend>Which passages belong to it?</legend>
+          <ul class="ex-list">${segs.map((g) => `<li><label class="choice"><input type="checkbox" value="${g.id}" data-splitseg><span>“${esc(g.text)}”</span></label></li>`).join('')}</ul></fieldset>${reason}`,
+      retire: reason,
+    };
+    const names = { rename: 'Rename', merge: 'Merge', split: 'Split', retire: 'Remove' };
+    if (!acting) {
+      return `<div class="tidy-acts">${Object.keys(names).filter((k) => (k !== 'split' || segs.length > 1) && (k !== 'merge' || others.length))
+        .map((k) => `<button class="btn btn-sm" data-act="${k}">${names[k]}</button>`).join('')}</div>`;
     }
-    const isSplit = acting === 'split';
+    return `<form class="tidy-form" data-form="${acting}">${forms[acting]}
+      <p class="form-error" role="alert" hidden></p>
+      <div class="row"><button class="btn">${names[acting]}</button><button type="button" class="btn btn-quiet" data-cancel>Cancel</button></div></form>`;
+  }
+
+  function drawTidy() {
+    const codes = byUse();
+    const gone = store.getState().codebook.codes.filter((c) => c.status !== 'active');
     body.innerHTML = `
-      <div class="revise">
-        <p class="rev-count">${codes.length} code${codes.length === 1 ? '' : 's'}, ${codes.filter(({ c }) => c.definition).length} with a definition. Open a code to work on it.</p>
-        <ul class="rev-list">
-          ${codes.map(({ c, n }) => {
-            const isOpen = open === c.id;
-            const segs = s.segments.filter((g) => g.codeIds.some((id) => store.resolveCode(id, s)?.id === c.id));
-            const others = store.activeCodes(s).filter((x) => x.id !== c.id);
-            return `
-            <li class="rev${isOpen ? ' is-open' : ''}" data-code="${c.id}">
-              <button class="rev-head" data-open="${c.id}" aria-expanded="${isOpen}">
-                <span class="chip" style="--c:${c.color}">${esc(c.label)}</span>
-                <span class="rev-n">${n} passage${n === 1 ? '' : 's'}</span>
-                <span class="rev-fill" aria-label="${filled(c)} of 4 parts written">${[0, 1, 2, 3].map((k) => `<i class="${k < filled(c) ? 'on' : ''}"></i>`).join('')}</span>
-                <span class="rev-def${c.definition ? '' : ' muted'}">${esc(c.definition || 'No definition yet')}</span>
-              </button>
-              ${isOpen ? `
-              <div class="rev-body">
-                <div class="grid-2">
-                  <div class="field"><label for="r-label">Code</label><input id="r-label" class="input" data-f="label" value="${esc(c.label)}"></div>
-                  <div class="field"><label for="r-kind">Kind <span class="muted">(optional)</span></label><select id="r-kind" class="input" data-f="type">${kindOptions(c.type)}</select><p class="hint" data-kindnote>${esc(KIND_NOTES[c.type] || '')}</p></div>
-                </div>
-                <div class="field"><label for="r-def">Definition</label><textarea id="r-def" class="input" data-f="definition" rows="2" placeholder="What this code means, in one sentence">${esc(c.definition || '')}</textarea></div>
-                <div class="grid-2">
-                  <div class="field"><label for="r-use">Use when</label><textarea id="r-use" class="input" data-f="whenUse" rows="2" placeholder="The passage is about…">${esc(c.whenUse || '')}</textarea></div>
-                  <div class="field"><label for="r-not">Don’t use when</label><textarea id="r-not" class="input" data-f="whenNot" rows="2" placeholder="Use … instead if…">${esc(c.whenNot || '')}</textarea></div>
-                </div>
-                <fieldset class="field">
-                  <legend>Example from your coding</legend>
-                  ${segs.length ? `<ul class="ex-list">${segs.map((g) => `
-                    <li><label class="choice"><input type="radio" name="ex-${c.id}" value="${g.id}" ${c.exampleSegmentId === g.id ? 'checked' : ''} data-example="${c.id}">
-                      <span>“${esc(g.text.length > 200 ? g.text.slice(0, 200) + '…' : g.text)}” <span class="muted small">${esc(scripts[g.scriptId]?.participant || g.scriptId)}, para ${g.turn + 1}</span></span></label></li>`).join('')}</ul>`
-                    : '<p class="muted small">You haven’t used this code yet. If you don’t need it, remove it.</p>'}
-                </fieldset>
-                ${isSplit ? `
-                <fieldset class="field split">
-                  <legend>Split ${esc(c.label)} into two</legend>
-                  <label for="r-split">Name of the new code</label>
-                  <input id="r-split" class="input" data-splitname autocomplete="off" placeholder="SHORT LABEL">
-                  <p class="hint">Tick the passages that belong to the new code. The rest stay with ${esc(c.label)}.</p>
-                  <ul class="ex-list">${segs.map((g) => `<li><label class="choice"><input type="checkbox" value="${g.id}" data-splitseg><span>“${esc(g.text)}”</span></label></li>`).join('')}</ul>
-                  <p class="form-error" role="alert" hidden></p>
-                </fieldset>` : ''}
-                <div class="rev-actions">
-                  <label class="sr-only" for="r-act">Change to this code</label>
-                  <select id="r-act" class="input input-sm" data-act-sel>
-                    <option value="">Merge, split or remove</option>
-                    ${segs.length > 1 ? `<option value="split" ${isSplit ? 'selected' : ''}>Split into two codes</option>` : ''}
-                    <option value="retire" ${acting === 'retire' ? 'selected' : ''}>Remove this code</option>
-                    ${others.map((o) => `<option value="merge:${o.id}" ${acting === 'merge:' + o.id ? 'selected' : ''}>Merge into ${esc(o.label)}</option>`).join('')}
-                  </select>
-                  <label class="sr-only" for="r-why">Reason</label>
-                  <input id="r-why" class="input input-sm" data-why placeholder="Reason (required)">
-                  <button class="btn btn-sm" data-apply="${c.id}" disabled>Apply</button>
-                </div>
-              </div>` : ''}
-            </li>`;
-          }).join('')}
-        </ul>
+      <ul class="tidy">
+        ${codes.map((c) => {
+          const segs = passages(c.id);
+          const isOpen = open === c.id;
+          return `
+          <li class="tidy-row" data-code="${c.id}">
+            ${code(c)}
+            ${segs.length ? `<ul class="quotes">${segs.slice(0, 2).map((g) => `<li>“${esc(g.text)}”</li>`).join('')}${segs.length > 2 ? `<li class="muted small">and ${segs.length - 2} more</li>` : ''}</ul>` : '<p class="muted small">Not used yet</p>'}
+            <button class="btn btn-quiet btn-sm" data-open="${c.id}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : 'Change'} ${esc(c.label)}">${isOpen ? 'Close' : 'Change'}</button>
+            ${isOpen ? `<div class="tidy-change">${changeForm(c, segs)}</div>` : ''}
+          </li>`;
+        }).join('')}
+      </ul>
+      ${adding ? `<form class="tidy-add" data-form="add"><label class="sr-only" for="rqa">New code</label><input id="rqa" class="input" placeholder="Short label" autocomplete="off"><button class="btn">Add</button>
+          <p class="form-error" role="alert" hidden></p></form>`
+        : `<button class="btn btn-quiet tidy-new" data-new>${icon('plus')} Add a code</button>`}
+      ${gone.length ? `<details class="tidy-gone"><summary>Merged and removed codes (${gone.length})</summary>
+        <ul>${gone.map((c) => `<li>${code(c)} <span class="small muted">${c.status === 'merged' ? `merged into ${esc(store.codeById(c.mergedInto)?.label || '?')}` : 'removed'}</span>
+          <button class="btn btn-quiet btn-sm" data-restore="${c.id}">Restore</button></li>`).join('')}</ul></details>` : ''}`;
+    shell.guide({ page: 1 });
+    shell.nav(codes.length ? { label: 'Done tidying', next: () => { at = (codes.find((c) => !c.definition) || codes[0]).id; go('define'); } } : {});
+  }
 
-        ${gone.length ? `
-        <section class="rev-gone">
-          <h2>Removed and merged</h2>
-          <ul>${gone.map((c) => `<li><span class="chip chip-muted" style="--c:${c.color}">${esc(c.label)}</span>
-            <span class="small muted">${c.status === 'merged' ? `merged into ${esc(store.codeById(c.mergedInto, s)?.label || '?')}` : 'removed'}</span>
-            <button class="btn btn-quiet btn-sm" data-restore="${c.id}">${icon('restore')} Restore</button></li>`).join('')}</ul>
-        </section>` : ''}
+  // ---- page 2: define ----
 
-        <form class="quick-add rev-add">
-          <label for="rqa">Add a code</label>
-          <div class="row"><input id="rqa" class="input" placeholder="For example, one you borrowed from your partner" autocomplete="off"><button class="btn">${icon('plus')} Add</button></div>
-          <p class="form-error" role="alert" hidden></p>
-        </form>
-
-        <section class="rev-log">
-          <h2>Change log</h2>
-          ${logList(s)}
+  function drawDefine() {
+    const codes = byUse();
+    const i = Math.max(codes.findIndex((c) => c.id === at), 0);
+    const c = codes[i];
+    const defined = codes.filter((x) => x.definition).length;
+    const segs = passages(c.id);
+    body.innerHTML = `
+      <div class="coder">
+        <section class="panel define" data-code="${c.id}">
+          <p class="define-n">Code ${i + 1} of ${codes.length}</p>
+          <h2>${code(c)}</h2>
+          <div class="field"><label for="r-def">What does it mean?</label><textarea id="r-def" class="input" rows="2" data-f="definition">${esc(c.definition || '')}</textarea></div>
+          <div class="field"><label for="r-not">When would you not use it?</label><textarea id="r-not" class="input" rows="2" data-f="whenNot">${esc(c.whenNot || '')}</textarea></div>
         </section>
+        <aside class="coder-side"><h2>Where you used it</h2>${segs.length ? `<ul class="quotes">${segs.map(quote).join('')}</ul>` : '<p class="muted small">Not used yet</p>'}</aside>
       </div>`;
     $$('textarea', body).forEach(autosize);
+    shell.guide({ page: 2, codes: defined });
+    const last = i === codes.length - 1;
+    shell.nav({
+      ...(last ? {} : { label: 'Next code', next: () => { at = codes[i + 1].id; go('define'); } }),
+      back: () => { if (i) { at = codes[i - 1].id; go('define'); } else go('tidy'); },
+      skip: !last && defined >= 3 ? 'Finish the rest later' : '',
+    });
   }
+
+  function draw() {
+    if (!store.getState().codebook.codes.length) {
+      body.innerHTML = '<div class="empty-box"><p><strong>You haven’t made any codes yet.</strong> Start with <a href="#/step/1.1">First codes</a>. Everything you make there appears here.</p></div>';
+      return;
+    }
+    if (page === 'define') drawDefine(); else drawTidy();
+  }
+  function go(p) { page = p; open = null; acting = ''; adding = false; draw(); window.scrollTo(0, 0); }
   draw();
 
   body.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.open) { open = open === b.dataset.open ? null : b.dataset.open; acting = ''; draw(); $(`[data-code="${b.dataset.open}"] .rev-head`, body)?.focus(); }
+    if (b.dataset.open) { open = open === b.dataset.open ? null : b.dataset.open; acting = ''; draw(); $(`[data-code="${b.dataset.open}"] [data-open]`, body)?.focus(); }
+    if (b.dataset.act) { acting = b.dataset.act; draw(); $('.tidy-form input, .tidy-form select', body)?.focus(); }
+    if (b.hasAttribute('data-cancel')) { acting = ''; draw(); $(`[data-code="${open}"] [data-open]`, body)?.focus(); }
+    if (b.hasAttribute('data-new')) { adding = true; draw(); $('#rqa', body).focus(); }
     if (b.dataset.restore) { ops.restoreCode(b.dataset.restore); draw(); }
-    if (b.dataset.apply) {
-      const row = b.closest('.rev');
-      const act = $('[data-act-sel]', row).value, why = $('[data-why]', row).value.trim();
-      if (!act || !why) return;
-      if (act === 'split') {
-        const err = $('.split .form-error', row);
-        const label = $('[data-splitname]', row).value.trim();
-        const picked = $$('[data-splitseg]:checked', row).map((x) => x.value);
-        const msg = !label ? 'Name the new code.'
-          : ops.findByLabel(label) ? `${label.toUpperCase()} is already in your codebook.`
-          : !picked.length ? 'Tick at least one passage for the new code.'
-          : picked.length === $$('[data-splitseg]', row).length ? 'Leave at least one passage with the original code.' : '';
-        if (msg) { err.textContent = msg; err.hidden = false; return; }
-        ops.splitCode(b.dataset.apply, label, picked, why);
-      } else if (act === 'retire') ops.retireCode(b.dataset.apply, why);
-      else ops.mergeCode(b.dataset.apply, act.split(':')[1], why);
-      open = null; acting = '';
-      draw();
-    }
   });
+
   body.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!e.target.classList.contains('rev-add')) return;
-    const v = $('#rqa', body).value.trim();
-    if (!v) return;
-    const err = $('.rev-add .form-error', body);
-    if (ops.findByLabel(v)) { err.textContent = `${v.toUpperCase()} is already in your codebook.`; err.hidden = false; return; }
-    open = ops.createCode({ label: v, reason: 'Added while building the codebook' });
-    acting = '';
+    const f = e.target;
+    const fail = (msg) => { const p = $('.form-error', f); p.textContent = msg; p.hidden = false; };
+    const taken = (v) => { const x = ops.findByLabel(v); return x && x.id !== open ? `You already have a code called ${v.toUpperCase()}.` : ''; };
+    const why = $('[data-why]', f)?.value.trim();
+    const kind = f.dataset.form;
+    if (kind === 'add') {
+      const v = $('#rqa', f).value.trim();
+      if (!v || taken(v)) return fail(taken(v) || 'Type a name for the code.');
+      ops.createCode({ label: v, reason: 'Added while building the codebook' });
+      adding = false;
+      return draw();
+    }
+    if (kind === 'rename') {
+      const v = $('#r-label', f).value.trim();
+      if (!v || taken(v)) return fail(taken(v) || 'Type a name for the code.');
+      ops.editCode(open, { label: v });
+    } else if (kind === 'split') {
+      const v = $('#r-split', f).value.trim();
+      const all = $$('[data-splitseg]', f), picked = all.filter((x) => x.checked).map((x) => x.value);
+      const msg = !v ? 'Name the new code.' : ops.findByLabel(v) ? `You already have a code called ${v.toUpperCase()}.`
+        : !picked.length ? 'Tick at least one passage for the new code.' : picked.length === all.length ? 'Leave at least one passage with the original code.' : !why ? 'Say why, in a few words.' : '';
+      if (msg) return fail(msg);
+      ops.splitCode(open, v, picked, why);
+    } else {
+      if (!why) return fail('Say why, in a few words.');
+      if (kind === 'merge') ops.mergeCode(open, $('#r-into', f).value, why); else ops.retireCode(open, why);
+    }
+    open = null; acting = '';
     draw();
-    $(`[data-code="${open}"] #r-def`, body)?.focus();
   });
-  const syncApply = (row) => { const btn = $('[data-apply]', row); btn.disabled = !($('[data-act-sel]', row).value && $('[data-why]', row).value.trim()); };
+
+  // Save each keystroke, but log one change per edit.
+  let before = '';
+  body.addEventListener('focusin', (e) => { if (e.target.dataset.f) before = e.target.value; });
   body.addEventListener('input', (e) => {
-    const row = e.target.closest('.rev');
-    if (!row) return;
-    if (e.target.matches('[data-why]')) return syncApply(row);
     const f = e.target.dataset.f;
-    if (!f || f === 'label' || f === 'type' || f === 'definition') { if (e.target.tagName === 'TEXTAREA') autosize(e.target); return; }
+    if (!f) return;
     autosize(e.target);
-    store.update((s) => { const c = store.codeById(row.dataset.code, s); c[f] = e.target.value; }, { silent: true });
+    store.update((s) => { store.codeById(at || e.target.closest('[data-code]').dataset.code, s)[f] = e.target.value; }, { silent: true });
   });
-  // label / kind / definition are logged changes: commit on change (blur), not on every keystroke
   body.addEventListener('change', (e) => {
-    let row = e.target.closest('.rev');
-    if (!row) return;
-    if (e.target.matches('[data-act-sel]')) {
-      const why = $('[data-why]', row).value;
-      if ((acting === 'split') !== (e.target.value === 'split')) {
-        acting = e.target.value;
-        draw();
-        row = $(`[data-code="${open}"]`, body);
-        $('[data-why]', row).value = why;
-        (acting === 'split' ? $('[data-splitname]', row) : $('[data-act-sel]', row)).focus();
-      } else acting = e.target.value;
-      return syncApply(row);
-    }
-    if (e.target.dataset.example) { ops.editCode(e.target.dataset.example, { exampleSegmentId: e.target.value }); return; }
-    const f = e.target.dataset.f;
-    if (f === 'label') {
-      const clash = ops.findByLabel(e.target.value);
-      if (clash && clash.id !== row.dataset.code) { e.target.value = store.codeById(row.dataset.code).label; return; }
-      ops.editCode(row.dataset.code, { label: e.target.value }); draw();
-    }
-    if (f === 'type') $('[data-kindnote]', row).textContent = KIND_NOTES[e.target.value] || '';
-    if (f === 'type' || f === 'definition') ops.editCode(row.dataset.code, { [f]: e.target.value });
+    if (e.target.dataset.f !== 'definition' || e.target.value === before) return;
+    const c = store.codeById(e.target.closest('[data-code]').dataset.code);
+    store.update((s) => store.logChange(s, 'edit', c.id, `${c.label}: ${before ? 'definition revised' : 'defined'}`, ''));
+    before = e.target.value;
   });
 }

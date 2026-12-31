@@ -158,58 +158,21 @@ function dashboard(root) {
 
 // ===== Step shell =====================================================================
 
-function stepShell(root, st, bodyHTML) {
-  const p = st.part;
+// One task, one place to work, one next button. Everything else waits behind a link.
+function focusShell(root, st, bodyHTML) {
   const all = getContent().allSteps;
   const i = all.findIndex((x) => x.id === st.id);
   const prev = all[i - 1], next = all[i + 1];
-  if (st.guide) return focusShell(root, st, bodyHTML, prev, next);
-  root.innerHTML = `
-    <div class="step">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Dashboard</a><span aria-hidden="true">/</span><span>Part ${p.id}: ${esc(p.title)}</span></nav>
-      ${p.steps.length > 1 ? `<ol class="strip" aria-label="Steps in this part">${p.steps.map((x) => `
-        <li><a href="#/step/${x.id}" class="${x.id === st.id ? 'is-current' : ''}${isDone(x.id) ? ' is-done' : ''}" ${x.id === st.id ? 'aria-current="step"' : ''}>
-          <span class="strip-id">${isDone(x.id) ? icon('check') : x.id}</span><span class="strip-title${x.id === st.id ? ' hi' : ''}">${esc(x.title)}</span></a></li>`).join('')}</ol>` : ''}
-      <header class="step-head">
-        <div class="step-titles">
-        <h1>${st.id === '0' ? '' : `<span class="step-num">${st.id}</span> `}${esc(st.title)}</h1>
-        <div class="step-meta">
-          <span>${esc(phaseLabel(st.phase))}, about ${st.minutes} min</span>
-          ${st.reading ? `<span class="reading">${icon('book')} ${esc(st.reading)}</span>` : ''}
-        </div>
-        </div>
-        <div class="instructions">${st.instructions.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
-      </header>
-      <div class="step-body">${bodyHTML}</div>
-      <footer class="step-foot">
-        ${prev ? `<a class="btn btn-quiet" href="#/step/${prev.id}">${icon('arrowLeft')} ${esc(prev.id === '0' ? 'Study brief' : prev.id + ' ' + prev.title)}</a>` : '<span></span>'}
-        <button class="btn done-toggle${isDone(st.id) ? ' is-done' : ''}" data-done aria-pressed="${isDone(st.id)}">${icon('check')} <span>${isDone(st.id) ? 'Done' : 'Mark as done'}</span></button>
-        ${next ? `<a class="btn btn-quiet" href="#/step/${next.id}">${esc(next.id + ' ' + next.title)} ${icon('arrowRight')}</a>` : '<a class="btn btn-quiet" href="#/">Dashboard</a>'}
-      </footer>
-    </div>`;
-  $('[data-done]', root).onclick = (e) => {
-    const b = e.currentTarget;
-    const v = !isDone(st.id);
-    store.markDone(st.id, v);
-    b.classList.toggle('is-done', v);
-    b.setAttribute('aria-pressed', v);
-    b.querySelector('span').textContent = v ? 'Done' : 'Mark as done';
-    const chip = $(`.strip a[href="#/step/${st.id}"]`, root);
-    if (chip) { chip.classList.toggle('is-done', v); chip.querySelector('.strip-id').innerHTML = v ? icon('check') : st.id; }
-  };
-  return $('.step-body', root);
-}
-
-// One task, one place to work, one next button. Everything else waits behind a link.
-function focusShell(root, st, bodyHTML, prev, next) {
   const steps = st.part.steps;
   const person = getContent().study.participants.find((x) => String(x.script) === String(st.script));
   const samePart = next && next.part.id === st.part.id;
   const label = samePart ? (isDone(st.id) ? 'Next step' : 'Done, next step') : (isDone(st.id) ? 'Back to the dashboard' : 'Done');
+  const after = samePart ? `#/step/${next.id}` : '#/';
+  const labelHTML = (text, arrow) => `${text}${arrow ? ` ${icon('arrowRight')}` : ''}`;
   root.innerHTML = `
     <div class="step is-focus">
       <header class="focus-head">
-        <div><p class="focus-count">Step ${steps.findIndex((x) => x.id === st.id) + 1} of ${steps.length}</p><h1>${esc(st.title)}</h1></div>
+        <div><p class="focus-count">${steps.length > 1 ? `Step ${steps.findIndex((x) => x.id === st.id) + 1} of ${steps.length}` : esc(phaseLabel(st.phase))}</p><h1>${esc(st.title)}</h1></div>
         <details class="tip"><summary>About</summary><div class="tip-body">
           ${person ? `<p>${esc(person.name)}: first language ${esc(person.firstLanguage)}, ${esc(person.programme)}, ${esc(person.time)}.</p>` : ''}
           <p>This step takes about ${st.minutes} minutes.</p>
@@ -225,15 +188,42 @@ function focusShell(root, st, bodyHTML, prev, next) {
       </div>
       <div class="step-body">${bodyHTML}</div>
       <footer class="step-foot">
-        ${prev ? `<a class="btn btn-quiet" href="#/step/${prev.id}">${icon('arrowLeft')} Back</a>` : '<span></span>'}
-        <a class="btn btn-primary btn-lg" data-next href="${samePart ? `#/step/${next.id}` : '#/'}">${label} ${samePart ? icon('arrowRight') : ''}</a>
+        ${prev ? `<a class="btn btn-quiet" data-back href="#/step/${prev.id}">${icon('arrowLeft')} Back</a>` : '<span></span>'}
+        <a class="foot-skip" data-skip href="${after}" hidden></a>
+        <a class="btn btn-primary btn-lg" data-next href="${after}">${labelHTML(label, samePart)}</a>
       </footer>
     </div>`;
-  $('[data-next]', root).addEventListener('click', () => { if (!isDone(st.id)) store.markDone(st.id, true); });
+
+  // A step with several pages takes over the two footer links until its last page.
+  let own = {};
+  const nextLink = $('[data-next]', root), backLink = $('[data-back]', root), skipLink = $('[data-skip]', root);
+  const finish = () => { if (!isDone(st.id)) store.markDone(st.id, true); };
+  nextLink.addEventListener('click', (e) => { if (own.next) { e.preventDefault(); own.next(); } else finish(); });
+  skipLink.addEventListener('click', finish);
+  backLink?.addEventListener('click', (e) => { if (own.back) { e.preventDefault(); own.back(); } });
   const tips = [...root.querySelectorAll('.tip')];
   root.querySelector('.step').addEventListener('click', (e) => tips.forEach((d) => { if (!d.contains(e.target)) d.open = false; }));
   tips.forEach((d) => d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { d.open = false; d.querySelector('summary').focus(); } }));
-  return $('.step-body', root);
+  const line = $('.guide-text', root);
+  const shell = {
+    say(text, warn = false) {
+      if (line.textContent !== text) line.textContent = text;
+      line.classList.toggle('is-warn', warn);
+      line.classList.toggle('hi', !warn);
+    },
+    // Shows the last line in st.guide whose numbers have all been reached.
+    guide(counts) {
+      const g = st.guide.filter((x) => Object.entries(x).every(([k, v]) => k === 'text' || (counts[k] || 0) >= v)).pop();
+      if (g) shell.say(g.text.replace('{n}', counts.n));
+    },
+    nav(o) {
+      own = o;
+      nextLink.innerHTML = o.next ? labelHTML(o.label, true) : labelHTML(label, samePart);
+      skipLink.hidden = !o.skip;
+      skipLink.textContent = o.skip || '';
+    },
+  };
+  return { body: $('.step-body', root), shell };
 }
 
 function step(root, id) {
@@ -242,9 +232,9 @@ function step(root, id) {
   if (isLocked(st.part.id)) { root.innerHTML = `<div class="empty"><h1>Part ${st.part.id} isn’t open yet</h1><p>Your tutor will open it when it’s time.</p><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
   store.update((s) => { s.lastStep = id; }, { silent: true });
   root.classList.add(`kind-${st.kind}`);
-  const body = stepShell(root, st, '<div class="loading" aria-busy="true"><span></span><span></span><span></span></div>');
+  const { body, shell } = focusShell(root, st, '<div class="loading" aria-busy="true"><span></span><span></span><span></span></div>');
   const kinds = { brief, coding, compare, revise: reviseView, ...partViews };
-  return kinds[st.kind](body, st);
+  return kinds[st.kind](body, st, shell);
 }
 
 // ===== Part 0: brief ===================================================================
@@ -307,10 +297,6 @@ function brief(body) {
   }));
 }
 
-export function autosize(el) {
-  el.style.height = 'auto';
-  el.style.height = el.scrollHeight + 2 + 'px';
-}
 
 // ===== Print / portfolio =================================================================
 

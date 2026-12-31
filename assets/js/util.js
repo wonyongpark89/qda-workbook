@@ -54,3 +54,8 @@ export async function getJSON(path) {
   }
   return cache.get(path);
 }
+
+export function autosize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 2 + 'px';
+}

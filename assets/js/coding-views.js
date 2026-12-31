@@ -1,18 +1,17 @@
 import * as store from './store.js';
-import { esc, $, $$, getJSON } from './util.js';
+import { esc, $, $$, getJSON, autosize } from './util.js';
 import { icon } from './icons.js';
 import { getScript, notice } from './app.js';
 import { renderTranscript, readSelection, openPicker, openPassageMenu, closePicker } from './transcript.js';
 import * as ops from './ops.js';
 
-const chip = (c, extra = '') => `<span class="chip" style="--c:${c.color}" ${extra}>${esc(c.label)}</span>`;
 
 // ===== 1.1 / 1.2 / 1.5 Coding ================================================================
 // The transcript is the page. st.turns limits it to part of the interview (1.1 uses the first
 // answer only), st.guide is the one line of instruction that changes as the student works, and
 // st.newFrom is the first turn whose passages count as work done in this step.
 
-export async function coding(body, st) {
+export async function coding(body, st, shell) {
   const script = await getScript(st.script);
   const questions = !!st.turns && !!st.prompts;   // 1.1 shows the questions, later steps the codes
 
@@ -24,16 +23,9 @@ export async function coding(body, st) {
         : '<h2>Your codes</h2><div class="side-body"></div>'}</aside>
     </div>`;
 
-  const guideEl = $('.guide-text');
   const textEl = $('.coder-transcript', body);
   const segs = () => store.getState().segments.filter((g) => g.scriptId === script.id && (!st.turns || st.turns.includes(g.turn)));
   const codesOf = (g) => [...new Map(g.codeIds.map((id) => store.resolveCode(id)).filter(Boolean).map((c) => [c.id, c])).values()];
-
-  function setGuide(text, warn = false) {
-    if (guideEl.textContent !== text) guideEl.textContent = text;
-    guideEl.classList.toggle('is-warn', warn);
-    guideEl.classList.toggle('hi', !warn);
-  }
 
   function draw() {
     const list = segs();
@@ -59,8 +51,7 @@ export async function coding(body, st) {
 
     const used = new Set(list.flatMap((g) => codesOf(g).map((c) => c.id))).size;
     const passages = list.filter((g) => g.turn >= (st.newFrom || 0)).length;
-    const line = st.guide.filter((g) => used >= (g.codes || 0) && passages >= (g.passages || 0)).pop();
-    setGuide(line.text.replace('{n}', used));
+    shell.guide({ codes: used, passages, n: used });
   }
   draw();
 
@@ -101,7 +92,7 @@ export async function coding(body, st) {
   const trySelection = () => {
     const sel = readSelection(textEl);
     if (!sel) return;
-    if (sel.error) { setGuide(sel.error, true); return; }
+    if (sel.error) { shell.say(sel.error, true); return; }
     draw();
     codeSelection(sel);
   };
@@ -122,143 +113,73 @@ export async function coding(body, st) {
 }
 
 // ===== 1.3 Compare ===========================================================================
+// The student's own coding stays on the page, and what a partner noticed is written under the answer it is about.
 
-export async function compare(body, st) {
+export async function compare(body, st, shell) {
   const script = await getScript(st.script);
   const sid = script.id;
-  const newRow = () => ({ id: store.uid('row'), para: '', partnerCodes: '', noticed: '', change: '' });
+  const sample = await getJSON('content/samples/partner-1.json');
+  let showSample = false;
 
-  const cmp = () => store.getState().compare[sid] || {};
-  const ensure = (s) => {
-    s.compare[sid] = s.compare[sid] || {};
-    const c = s.compare[sid];
-    if (!c.rows) c.rows = [newRow(), newRow(), newRow()];
-    return c;
-  };
-  if (!cmp().rows) store.update((s) => { ensure(s); }, { silent: true });
+  const rows = (s = store.getState()) => s.compare[sid]?.rows || [];
+  const written = (r) => [r.partnerCodes, r.noticed, r.change].some((x) => x?.trim());
+  const row = (s, id) => rows(s).find((r) => r.id === id);
 
-  const codesAt = (segments, turn, resolver) =>
-    [...new Map(segments.filter((g) => g.scriptId === sid && g.turn === turn).sort((x, y) => x.start - y.start)
-      .flatMap((g) => g.codeIds.map(resolver)).filter(Boolean).map((c) => [c.id, c])).values()];
-  const myChips = (para) => {
-    if (!para) return '<span class="muted small">Pick a paragraph</span>';
-    const mine = codesAt(store.getState().segments, Number(para) - 1, (id) => store.resolveCode(id));
-    return mine.length ? mine.map((c) => chip(c)).join(' ') : '<span class="muted small">Nothing coded here</span>';
-  };
-  const pTurns = script.turns.map((t, i) => (t.s === 'P' ? i + 1 : null)).filter(Boolean);
+  const chips = (segments, turn, state) => [...new Map(segments.filter((g) => g.scriptId === sid && g.turn === turn).sort((x, y) => x.start - y.start)
+    .flatMap((g) => g.codeIds.map((id) => store.resolveCode(id, state))).filter(Boolean).map((c) => [c.id, c])).values()]
+    .map((c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`).join('');
+  const group = (name, html) => `<div class="mgroup"><span class="mgroup-name">${name}</span>${html || '<span class="muted small">None</span>'}</div>`;
 
-  function rowHTML(r, k) {
-    return `
-      <tr data-row="${r.id}">
-        <td>
-          <label class="sr-only" for="para-${r.id}">Paragraph for row ${k + 1}</label>
-          <select id="para-${r.id}" class="input input-sm" data-f="para">
-            <option value="">Pick</option>
-            ${pTurns.map((n) => `<option ${String(n) === String(r.para) ? 'selected' : ''}>${n}</option>`).join('')}
-          </select>
-        </td>
-        <td class="my-codes">${myChips(r.para)}</td>
-        <td><label class="sr-only" for="pc-${r.id}">Partner’s codes</label><textarea id="pc-${r.id}" class="input input-sm" rows="1" data-f="partnerCodes" placeholder="Copy from their screen">${esc(r.partnerCodes)}</textarea></td>
-        <td><label class="sr-only" for="no-${r.id}">What they noticed that you didn’t</label><textarea id="no-${r.id}" class="input input-sm" rows="1" data-f="noticed" placeholder="They saw that…">${esc(r.noticed ?? r.why ?? '')}</textarea></td>
-        <td><label class="sr-only" for="ch-${r.id}">What you’ll do about it</label><textarea id="ch-${r.id}" class="input input-sm" rows="1" data-f="change" placeholder="Add a code, rename one, or keep mine">${esc(r.change)}</textarea></td>
-        <td><button class="btn-icon" data-delrow="${r.id}" aria-label="Remove row">${icon('x')}</button></td>
-      </tr>`;
-  }
+  const noteHTML = (r) => `
+    <div class="cmp-note" data-row="${r.id}">
+      <div class="field"><label for="no-${r.id}">What did your partner notice here?</label><textarea id="no-${r.id}" class="input" rows="1" data-f="noticed">${esc(r.noticed || r.why || '')}</textarea></div>
+      <div class="field"><label for="ch-${r.id}">What will you do about it?</label><textarea id="ch-${r.id}" class="input" rows="1" data-f="change" placeholder="Add a code, rename one, or keep yours">${esc(r.change || '')}</textarea></div>
+      <button class="btn btn-quiet btn-sm btn-danger" data-delrow="${r.id}">Delete note</button>
+    </div>`;
+
+  const guide = () => { const n = rows().filter((r) => r.para && written(r)).length; shell.guide({ notes: n, n }); };
 
   function draw() {
-    const c = cmp();
-    body.innerHTML = `
-      <section class="cmp-partner">
-        <div class="cmp-head">
-          <h2>What did your partner notice that you didn’t?</h2>
-          <div class="row"><label class="small" for="pname">Partner’s name</label>
-          <input id="pname" class="input input-sm pname" value="${esc(c.partnerName || '')}" placeholder="Optional"></div>
-        </div>
-        <div class="table-scroll">
-          <table class="table cmp-rows">
-            <thead><tr><th scope="col">Paragraph</th><th scope="col">Your codes</th><th scope="col">Partner’s codes</th><th scope="col">What they noticed</th><th scope="col">What you’ll do about it</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
-            <tbody>${c.rows.map(rowHTML).join('')}</tbody>
-          </table>
-        </div>
-        <button class="btn btn-sm cmp-add" data-addrow>${icon('plus')} Add a row</button>
-      </section>
-
-      <section class="cmp-sample">
-        <div class="cmp-head">
-          <div>
-            <h2>Sample coding</h2>
-            <p class="hint">One way someone else coded Mina’s interview. It is not an answer key. Look at it after you have coded for yourself.</p>
-          </div>
-          <button class="btn${c.sampleOn ? ' is-on' : ''}" data-sample aria-pressed="${!!c.sampleOn}">${c.sampleOn ? 'Hide the sample' : 'Show the sample'}</button>
-        </div>
-        <div class="cmp-sample-body"></div>
-      </section>
-
-      <section class="cmp-notes">
-        <h2><label for="cmpnotes">What will you take into your codebook?</label></h2>
-        <p class="hint">Was there something in the interview that neither of you coded?</p>
-        <textarea id="cmpnotes" class="input" rows="4">${esc(c.notes || '')}</textarea>
-      </section>`;
-    $$('textarea', body).forEach(autosizeLocal);
-    if (c.sampleOn) drawSample();
-  }
-
-  async function drawSample() {
-    const host = $('.cmp-sample-body', body);
-    const data = await getJSON('content/samples/partner-1.json');
     const s = store.getState();
-    const pState = { codebook: { codes: data.codebook.codes } };
-    const mine = s.segments.filter((g) => g.scriptId === sid);
-    const theirs = data.segments.filter((g) => g.scriptId === sid);
-
-    host.innerHTML = `
-      <div class="seg-toggle" role="group" aria-label="Highlights in the text"><span class="small muted">Highlights</span>
-        <button class="btn btn-sm" data-hl="mine" aria-pressed="false">Yours</button><button class="btn btn-sm is-on" data-hl="theirs" aria-pressed="true">Sample</button>
-      </div>
-      <div class="cmp-text"></div>`;
-
-    const group = (name, codes) => `<div class="mgroup"><span class="mgroup-name">${name}</span>${codes.length
-      ? codes.map((c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`).join('') : '<span class="muted small">None</span>'}</div>`;
-    const drawText = (whose) => {
-      $('.cmp-text', host).innerHTML = renderTranscript({
-        script, state: whose === 'mine' ? s : pState, segments: whose === 'mine' ? mine : theirs,
-        margin: (i) => script.turns[i].s !== 'P' ? ''
-          : group('You', codesAt(mine, i, (id) => store.resolveCode(id, s))) + group('Sample', codesAt(theirs, i, (id) => store.resolveCode(id, pState))),
-      });
-    };
-    drawText('theirs');
-    $$('[data-hl]', host).forEach((b) => b.onclick = () => {
-      $$('[data-hl]', host).forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
-      drawText(b.dataset.hl);
-    });
+    const theirs = { codebook: sample.codebook };
+    body.innerHTML = `
+      <div class="coder">
+        <div>${renderTranscript({
+          script, state: showSample ? theirs : s, segments: (showSample ? sample : s).segments.filter((g) => g.scriptId === sid),
+          margin: (i) => (script.turns[i].s !== 'P' ? '' : showSample
+            ? group('You', chips(s.segments, i, s)) + group('Sample', chips(sample.segments, i, theirs)) : chips(s.segments, i, s)),
+          extra: (i) => {
+            if (script.turns[i].s !== 'P') return '';
+            const here = rows(s).filter((r) => Number(r.para) === i + 1);
+            return here.map(noteHTML).join('') || `<button class="btn btn-quiet btn-sm cmp-add" data-addnote="${i + 1}">${icon('plus')} Add a note</button>`;
+          },
+        })}</div>
+        <aside class="coder-side"><h2>No partner today?</h2>
+          <p class="small">Compare with how someone else coded it. It isn’t an answer key.</p>
+          <button class="btn btn-sm" data-sample>${showSample ? 'Back to your coding' : 'Show their coding'}</button></aside>
+      </div>`;
+    $$('textarea', body).forEach(autosize);
+    guide();
   }
-
   draw();
 
-  const rowOf = (s, el) => ensure(s).rows.find((r) => r.id === el.closest('[data-row]')?.dataset.row);
   body.addEventListener('click', (e) => {
-    const t = e.target.closest('button');
-    if (!t) return;
-    if (t.hasAttribute('data-addrow')) {
-      store.update((s) => { ensure(s).rows.push(newRow()); });
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.addnote) {
+      const r = { id: store.uid('row'), para: b.dataset.addnote, partnerCodes: '', noticed: '', change: '' };
+      store.update((s) => { s.compare[sid] ||= {}; (s.compare[sid].rows ||= []).push(r); });
       draw();
-      $('.cmp-rows tbody tr:last-child select', body)?.focus();
+      $(`#no-${r.id}`, body).focus();
     }
-    if (t.dataset.delrow) { store.update((s) => { const c = ensure(s); c.rows = c.rows.filter((r) => r.id !== t.dataset.delrow); }); draw(); }
-    if (t.hasAttribute('data-sample')) { store.update((s) => { const c = ensure(s); c.sampleOn = !c.sampleOn; }); draw(); }
+    if (b.dataset.delrow) { store.update((s) => { s.compare[sid].rows = rows(s).filter((r) => r.id !== b.dataset.delrow); }); draw(); }
+    if (b.hasAttribute('data-sample')) { showSample = !showSample; draw(); $('[data-sample]', body).focus(); }
   });
   body.addEventListener('input', (e) => {
     const f = e.target.dataset.f;
-    if (e.target.tagName === 'TEXTAREA') autosizeLocal(e.target);
-    if (e.target.id === 'cmpnotes') store.update((s) => { ensure(s).notes = e.target.value; }, { silent: true });
-    else if (e.target.id === 'pname') store.update((s) => { ensure(s).partnerName = e.target.value; }, { silent: true });
-    else if (f && f !== 'para') store.update((s) => { const r = rowOf(s, e.target); if (r) r[f] = e.target.value; }, { silent: true });
-  });
-  body.addEventListener('change', (e) => {
-    if (e.target.dataset.f !== 'para') return;
-    store.update((s) => { const r = rowOf(s, e.target); if (r) r.para = e.target.value; });
-    $('.my-codes', e.target.closest('tr')).innerHTML = myChips(e.target.value);
+    if (!f) return;
+    autosize(e.target);
+    store.update((s) => { row(s, e.target.closest('[data-row]').dataset.row)[f] = e.target.value; }, { silent: true });
+    guide();
   });
 }
-
-function autosizeLocal(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }

@@ -28,6 +28,8 @@ export function portfolioHTML(s, scripts, content, { displayName } = {}) {
   const pats = s.patterns.filter((p) => p.name);
   const claims = s.assertions.filter((a) => a.text.trim());
   const cmp = s.compare['1'] || {};
+  const notes = (cmp.rows || []).filter((r) => r.para && [r.partnerCodes, r.noticed, r.why, r.change].some((x) => x?.trim()));
+  const anyUse = store.activeCodes(s).some((k) => k.whenUse);
 
   return `
     <article class="portfolio">
@@ -39,18 +41,18 @@ export function portfolioHTML(s, scripts, content, { displayName } = {}) {
       </header>
 
       <section><h2>Codebook</h2>
-        <table class="table pf-codebook"><thead><tr><th>Code</th><th>Definition</th><th>Use when</th><th>Don’t use when</th><th>Uses</th></tr></thead>
-        <tbody>${store.activeCodes(s).map((k) => `<tr><td><span class="chip chip-sm" style="--c:${k.color}">${esc(k.label)}</span><div class="small muted">${k.type && k.type !== 'Other' ? esc(k.type) : ''}</div></td><td>${esc(k.definition || '')}</td><td>${esc(k.whenUse || '')}</td><td>${esc(k.whenNot || '')}</td><td>${uses(k.id)}</td></tr>`).join('')}</tbody></table>
+        <table class="table pf-codebook"><thead><tr><th>Code</th><th>What it means</th>${anyUse ? '<th>Use when</th>' : ''}<th>When not to use it</th><th>Uses</th></tr></thead>
+        <tbody>${store.activeCodes(s).map((k) => `<tr><td><span class="chip chip-sm" style="--c:${k.color}">${esc(k.label)}</span><div class="small muted">${k.type && k.type !== 'Other' ? esc(k.type) : ''}</div></td><td>${esc(k.definition || '')}</td>${anyUse ? `<td>${esc(k.whenUse || '')}</td>` : ''}<td>${esc(k.whenNot || '')}</td><td>${uses(k.id)}</td></tr>`).join('')}</tbody></table>
       </section>
 
       <section><h2>1.3 Comparison${cmp.partnerName ? ` with ${esc(cmp.partnerName)}` : ''}</h2>
-        ${(cmp.rows || []).filter((r) => r.para).length ? `<table class="table"><thead><tr><th>Para</th><th>My codes</th><th>Partner’s codes</th><th>What they noticed</th><th>What I’ll do</th></tr></thead><tbody>
-          ${cmp.rows.filter((r) => r.para).map((r) => {
+        ${notes.length ? `<table class="table"><thead><tr><th>Para</th><th>My codes</th><th>What my partner noticed</th><th>What I’ll do</th></tr></thead><tbody>
+          ${notes.map((r) => {
             const mine = [...new Set(s.segments.filter((g) => g.scriptId === '1' && g.turn === Number(r.para) - 1).flatMap((g) => g.codeIds.map(c)).filter(Boolean).map((k) => k.label))].join(', ');
-            return `<tr><td>${esc(r.para)}</td><td>${esc(mine)}</td><td>${esc(r.partnerCodes)}</td><td>${esc(r.noticed || r.why || '')}</td><td>${esc(r.change)}</td></tr>`;
+            return `<tr><td>${esc(r.para)}</td><td>${esc(mine)}</td><td>${esc([r.partnerCodes, r.noticed || r.why].filter(Boolean).join(': '))}</td><td>${esc(r.change)}</td></tr>`;
           }).join('')}</tbody></table>` : ''}
         ${cmp.notes ? pre(cmp.notes) : ''}
-        ${!(cmp.rows || []).some((r) => r.para) && !cmp.notes ? none() : ''}
+        ${!notes.length && !cmp.notes ? none() : ''}
       </section>
 
       <section><h2>2.1 Themes</h2>
