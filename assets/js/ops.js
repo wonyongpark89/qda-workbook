@@ -131,6 +131,26 @@ export function removeCodeFromSeg(segId, codeId) {
   });
 }
 
+// Swap one code for another on a single passage.
+export function changeCodeOnSeg(segId, fromId, toId) {
+  store.update((s) => {
+    const g = s.segments.find((x) => x.id === segId);
+    if (g) g.codeIds = [...new Set(g.codeIds.map((x) => (x === fromId ? toId : x)))];
+  });
+}
+
+// A code whose last passage has gone, and that nobody has worked on, was a slip: forget it.
+export function dropIfUnused(id) {
+  const s0 = store.getState();
+  const c = store.codeById(id, s0);
+  if (!c || c.origin !== 'student' || c.status !== 'active' || c.definition || c.whenUse || c.whenNot) return;
+  if (usage(id, s0) || s0.codebook.codes.some((x) => x.mergedInto === id) || JSON.stringify(s0.patterns || []).includes(id)) return;
+  store.update((s) => {
+    s.codebook.codes = s.codebook.codes.filter((x) => x.id !== id);
+    s.codebook.log = s.codebook.log.filter((e) => e.codeId !== id);
+  });
+}
+
 export function toggleFlag(segId) {
   store.update((s) => {
     const g = s.segments.find((x) => x.id === segId);

@@ -163,6 +163,7 @@ function stepShell(root, st, bodyHTML) {
   const all = getContent().allSteps;
   const i = all.findIndex((x) => x.id === st.id);
   const prev = all[i - 1], next = all[i + 1];
+  if (st.guide) return focusShell(root, st, bodyHTML, prev, next);
   root.innerHTML = `
     <div class="step">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Dashboard</a><span aria-hidden="true">/</span><span>Part ${p.id}: ${esc(p.title)}</span></nav>
@@ -196,6 +197,42 @@ function stepShell(root, st, bodyHTML) {
     const chip = $(`.strip a[href="#/step/${st.id}"]`, root);
     if (chip) { chip.classList.toggle('is-done', v); chip.querySelector('.strip-id').innerHTML = v ? icon('check') : st.id; }
   };
+  return $('.step-body', root);
+}
+
+// One task, one place to work, one next button. Everything else waits behind a link.
+function focusShell(root, st, bodyHTML, prev, next) {
+  const steps = st.part.steps;
+  const person = getContent().study.participants.find((x) => String(x.script) === String(st.script));
+  const samePart = next && next.part.id === st.part.id;
+  const label = samePart ? (isDone(st.id) ? 'Next step' : 'Done, next step') : (isDone(st.id) ? 'Back to the dashboard' : 'Done');
+  root.innerHTML = `
+    <div class="step is-focus">
+      <header class="focus-head">
+        <div><p class="focus-count">Step ${steps.findIndex((x) => x.id === st.id) + 1} of ${steps.length}</p><h1>${esc(st.title)}</h1></div>
+        <details class="tip"><summary>About</summary><div class="tip-body">
+          ${person ? `<p>${esc(person.name)}: first language ${esc(person.firstLanguage)}, ${esc(person.programme)}, ${esc(person.time)}.</p>` : ''}
+          <p>This step takes about ${st.minutes} minutes.</p>
+          ${st.reading ? `<p>Reading: ${esc(st.reading)}</p>` : ''}
+        </div></details>
+      </header>
+      <div class="guide">
+        <p class="guide-line" role="status"><span class="guide-text hi">${esc(st.guide[0].text)}</span></p>
+        <details class="tip"><summary>Need help?</summary><div class="tip-body">
+          ${st.instructions.map((t) => `<p>${esc(t)}</p>`).join('')}
+          ${st.prompts && !st.turns ? `<p>Stuck? Ask yourself:</p><ul>${st.prompts.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
+        </div></details>
+      </div>
+      <div class="step-body">${bodyHTML}</div>
+      <footer class="step-foot">
+        ${prev ? `<a class="btn btn-quiet" href="#/step/${prev.id}">${icon('arrowLeft')} Back</a>` : '<span></span>'}
+        <a class="btn btn-primary btn-lg" data-next href="${samePart ? `#/step/${next.id}` : '#/'}">${label} ${samePart ? icon('arrowRight') : ''}</a>
+      </footer>
+    </div>`;
+  $('[data-next]', root).addEventListener('click', () => { if (!isDone(st.id)) store.markDone(st.id, true); });
+  const tips = [...root.querySelectorAll('.tip')];
+  root.querySelector('.step').addEventListener('click', (e) => tips.forEach((d) => { if (!d.contains(e.target)) d.open = false; }));
+  tips.forEach((d) => d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { d.open = false; d.querySelector('summary').focus(); } }));
   return $('.step-body', root);
 }
 
