@@ -43,8 +43,21 @@
           ],
           "instructions": [
             "A code is a short label for what a piece of the data is about. There is no list to pick from: you make the codes yourself.",
-            "Read Mina’s first answer. Select some words that seem important, then type a short label for them. If you get stuck, use the three questions beside the text.",
-            "Make two to four codes. Rough names are fine, because you will tidy them up in 1.4."
+            "Drag across some of Mina’s words, then type your label. Two to four codes are enough. Rough names are fine, because you will tidy them up in step 4.",
+            "To change or remove a code, click it beside the text."
+          ],
+          "guide": [
+            {
+              "text": "Select words that seem important and give them a short label."
+            },
+            {
+              "codes": 1,
+              "text": "That label is your first code. Make one or two more."
+            },
+            {
+              "codes": 2,
+              "text": "You have {n} codes, so you can move on. Add another if something stands out."
+            }
           ]
         },
         {
@@ -60,14 +73,29 @@
             "What is she feeling?",
             "What is getting in the way?"
           ],
-          "aim": [
-            8,
-            12
-          ],
           "instructions": [
-            "Read Mina’s interview once all the way through. Then go back and code the rest of it.",
-            "When a passage fits a code you already have, use that code again. When it doesn’t, make a new one. One passage can have more than one code.",
-            "Aim for about 8 to 12 codes in total. Code a phrase, a sentence or a whole answer: just be ready to say why."
+            "Code a phrase, a sentence or a whole answer: just be ready to say why. One passage can have more than one code.",
+            "To change or remove a code, or add a second one, click it beside the text."
+          ],
+          "newFrom": 2,
+          "guide": [
+            {
+              "text": "Read the interview once. Then go back, select words and code them."
+            },
+            {
+              "passages": 1,
+              "text": "Use a code again when it fits, and make a new one when it doesn’t. Aim for 8 to 12."
+            },
+            {
+              "passages": 1,
+              "codes": 8,
+              "text": "You have {n} codes, which is about right. Keep using them to the end of the interview."
+            },
+            {
+              "passages": 1,
+              "codes": 13,
+              "text": "You have {n} codes. Before you make another, check whether one you have already fits."
+            }
           ]
         },
         {
@@ -106,8 +134,18 @@
           "allowFlag": true,
           "reading": "Ch. 4: Coding Advice",
           "instructions": [
-            "Code Karim’s interview with the codebook you just built. Start in class and finish before Session 2.",
-            "If something new comes up, add a code for it. If a passage seems important but you can’t name it yet, flag it as “doesn’t fit” instead of forcing a code onto it. These flags are often where the interesting ideas are."
+            "Start in class and finish before Session 2.",
+            "Choose “Doesn’t fit” when a passage seems important but none of your codes suit it. These passages are often where the interesting ideas are.",
+            "To change or remove a code, click it beside the text."
+          ],
+          "guide": [
+            {
+              "text": "Code Karim’s interview with the codes you already have."
+            },
+            {
+              "passages": 1,
+              "text": "If something new comes up, make a code. If you can’t name it yet, choose “Doesn’t fit”."
+            }
           ]
         }
       ]

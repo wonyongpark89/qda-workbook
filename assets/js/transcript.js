@@ -121,8 +121,7 @@ export function openPicker({ rect, codes, title, allowFlag, onPick, onCreate, on
     <div class="picker-head">${esc(title || 'Apply a code')}</div>
     <input class="picker-input" type="text" placeholder="${codes.length ? 'Find a code or type a new one' : 'Type a short label'}" aria-label="Find or create a code" autocomplete="off" spellcheck="false">
     <ul class="picker-list" role="listbox"></ul>
-    ${allowFlag ? `<button class="picker-flag" type="button">${icon('flag')} Flag as “doesn’t fit”</button>` : ''}
-    <div class="picker-foot"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> apply <kbd>Esc</kbd> close</div>`;
+    ${allowFlag ? `<button class="picker-flag" type="button">${icon('flag')} Doesn’t fit</button>` : ''}`;
   document.body.appendChild(pop);
 
   const input = pop.querySelector('.picker-input');
@@ -171,20 +170,57 @@ export function openPicker({ rect, codes, title, allowFlag, onPick, onCreate, on
 
   draw();
 
-  // position: below the selection, kept inside the viewport
-  const W = 340, margin = 8;
-  const h = pop.offsetHeight;
-  let left = Math.min(Math.max(rect.left, margin), window.innerWidth - W - margin);
+  place(rect);
+  input.focus({ preventScroll: true });
+}
+
+// Put the open popover below rect, inside the viewport, and close it on an outside click or scroll.
+function place(rect) {
+  const margin = 8;
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  const left = Math.max(Math.min(rect.left, window.innerWidth - w - margin), margin);
   let top = rect.bottom + 8;
   if (top + h > window.innerHeight - margin) top = rect.top - h - 8;
-  top = Math.min(Math.max(top, margin), window.innerHeight - h - margin);
+  top = Math.max(Math.min(top, window.innerHeight - h - margin), margin);
   pop.style.left = left + 'px';
   pop.style.top = top + 'px';
-  input.focus({ preventScroll: true });
 
   const outside = (e) => { if (pop && !pop.contains(e.target)) closePicker(); };
   const onScroll = () => closePicker();
   setTimeout(() => document.addEventListener('mousedown', outside), 0);
   window.addEventListener('scroll', onScroll, { passive: true, once: true });
   popCleanup = () => { document.removeEventListener('mousedown', outside); window.removeEventListener('scroll', onScroll); };
+}
+
+/**
+ * What a student can do to a passage they have coded.
+ * codes: its codes. on: { change(id), remove(id), add(), flag(), del() }; leave flag out to hide it.
+ */
+export function openPassageMenu({ rect, text, codes, flagged, on, onEscape }) {
+  closePicker();
+  pop = document.createElement('div');
+  pop.className = 'picker passage-menu';
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-label', 'Change the codes on this passage');
+  pop.innerHTML = `
+    <div class="picker-head">“${esc(text)}”</div>
+    ${codes.map((c) => `
+      <div class="pm-row"><span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>
+        <button class="btn btn-quiet btn-sm" data-act="change" data-id="${c.id}" aria-label="Change ${esc(c.label)}">Change</button>
+        <button class="btn btn-quiet btn-sm btn-danger" data-act="remove" data-id="${c.id}" aria-label="Remove ${esc(c.label)}">Remove</button></div>`).join('')}
+    ${flagged ? `<div class="pm-row"><span class="mcode mcode-flag">${icon('flag')} doesn’t fit</span>
+        <button class="btn btn-quiet btn-sm btn-danger" data-act="flag" aria-label="Remove “doesn’t fit”">Remove</button></div>` : ''}
+    <button class="picker-flag" data-act="add">${icon('plus')} ${codes.length ? 'Add another code' : 'Add a code'}</button>
+    ${on.flag && !flagged ? `<button class="picker-flag" data-act="flag">${icon('flag')} Doesn’t fit</button>` : ''}
+    ${!codes.length && !flagged ? `<button class="picker-flag" data-act="del">${icon('trash')} Remove highlight</button>` : ''}`;
+  document.body.appendChild(pop);
+  pop.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    closePicker();
+    on[b.dataset.act](b.dataset.id);
+  });
+  pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePicker(); onEscape?.(); } });
+  place(rect);
+  pop.querySelector('button').focus({ preventScroll: true });
 }

@@ -2,218 +2,120 @@ import * as store from './store.js';
 import { esc, $, $$, getJSON } from './util.js';
 import { icon } from './icons.js';
 import { getScript, notice } from './app.js';
-import { renderTranscript, readSelection, openPicker, closePicker } from './transcript.js';
+import { renderTranscript, readSelection, openPicker, openPassageMenu, closePicker } from './transcript.js';
 import * as ops from './ops.js';
 
 const chip = (c, extra = '') => `<span class="chip" style="--c:${c.color}" ${extra}>${esc(c.label)}</span>`;
 
-// ===== 1.1 / 1.2 / 1.5 Coding ==
-// st.turns limits the step to part of the transcript (1.1 uses the first answer only).==================================================================
+// ===== 1.1 / 1.2 / 1.5 Coding ================================================================
+// The transcript is the page. st.turns limits it to part of the interview (1.1 uses the first
+// answer only), st.guide is the one line of instruction that changes as the student works, and
+// st.newFrom is the first turn whose passages count as work done in this step.
 
 export async function coding(body, st) {
   const script = await getScript(st.script);
-  let filter = '';          // code id to filter the segment list
-  let tab = 'segments';
-  let selected = [];        // segment ids highlighted in the side panel
+  const questions = !!st.turns && !!st.prompts;   // 1.1 shows the questions, later steps the codes
 
   body.innerHTML = `
-    <div class="coder">
-      <div class="coder-text">
-        <div class="reader-head">
-          <div><h2>${esc(script.title)}</h2><p class="muted small">${esc(script.meta)}</p></div>
-          <p class="count" aria-live="polite"></p>
-        </div>
-        <p class="coder-hint" role="status"></p>
-        <div class="coder-transcript"></div>
-      </div>
-      <aside class="coder-side" aria-label="Coding panel">
-        ${st.prompts ? `<details class="ask" ${st.turns ? 'open' : ''}>
-          <summary>${st.prompts.length === 3 ? 'Three questions' : 'Questions'} to ask</summary>
-          <ul>${st.prompts.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
-        </details>` : ''}
-        <div class="tabs" role="tablist">
-          <button role="tab" data-tab="segments">Passages</button>
-          <button role="tab" data-tab="codes">Your codes</button>
-        </div>
-        <div class="side-body"></div>
-      </aside>
+    <div class="coder${questions ? ' has-questions' : ''}">
+      <div class="coder-transcript"></div>
+      <aside class="coder-side">${questions
+        ? `<h2>Ask yourself</h2><ul class="ask">${st.prompts.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>`
+        : '<h2>Your codes</h2><div class="side-body"></div>'}</aside>
     </div>`;
 
-  const segs = () => store.getState().segments.filter((g) => g.scriptId === script.id && (!st.turns || st.turns.includes(g.turn)));
-  const hint = (msg, kind = '') => {
-    const h = $('.coder-hint', body);
-    h.textContent = msg || 'Select some of the participant’s words to code them.';
-    h.className = 'coder-hint' + (kind ? ' is-' + kind : '');
-  };
-
-  function drawText() {
-    const s = store.getState();
-    const list = segs();
-    const used = new Set(list.flatMap((g) => g.codeIds.map((id) => store.resolveCode(id)?.id)).filter(Boolean));
-    $('.count', body).textContent = `${list.length} passage${list.length === 1 ? '' : 's'}, ${used.size} code${used.size === 1 ? '' : 's'}`
-      + (st.aim ? ` (aim for about ${st.aim[0]} to ${st.aim[1]})` : '');
-    $('.coder-transcript', body).innerHTML = renderTranscript({
-      script, state: s, segments: list, codeable: true, only: st.turns,
-      margin: (i) => {
-        const here = list.filter((g) => g.turn === i).sort((x, y) => x.start - y.start);
-        const codes = [...new Map(here.flatMap((g) => g.codeIds.map((id) => store.resolveCode(id))).filter(Boolean).map((c) => [c.id, c])).values()];
-        const flag = here.some((g) => g.flag);
-        return codes.map((c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`).join('')
-          + (flag ? `<span class="mcode mcode-flag">${icon('flag')} doesn’t fit</span>` : '');
-      },
-    });
-    selected.forEach((id) => $$(`mark[data-segs~="${id}"]`, body).forEach((m) => m.classList.add('is-selected')));
-  }
-
-  function segRow(g) {
-    const codes = g.codeIds.map((id) => store.resolveCode(id)).filter(Boolean);
-    return `
-      <li class="seg${selected.includes(g.id) ? ' is-selected' : ''}" data-seg="${g.id}">
-        <button class="seg-jump" data-jump="${g.id}" aria-label="Show in transcript, paragraph ${g.turn + 1}">
-          <span class="seg-para">${g.turn + 1}</span>
-          <span class="seg-quote">${esc(g.text.length > 180 ? g.text.slice(0, 180) + '…' : g.text)}</span>
-        </button>
-        <div class="seg-codes">
-          ${codes.map((c) => `<span class="chip chip-x" style="--c:${c.color}">${esc(c.label)}<button data-uncode="${g.id}|${c.id}" aria-label="Remove ${esc(c.label)}">${icon('x')}</button></span>`).join('')}
-          ${g.flag ? `<span class="chip chip-flag chip-x">${icon('flag')} doesn’t fit<button data-flag="${g.id}" aria-label="Remove flag">${icon('x')}</button></span>` : ''}
-        </div>
-        <div class="seg-actions">
-          <button class="btn btn-quiet btn-sm" data-addcode="${g.id}">${icon('plus')} Code</button>
-          ${st.allowFlag && !g.flag ? `<button class="btn btn-quiet btn-sm" data-flag="${g.id}">${icon('flag')} Doesn’t fit</button>` : ''}
-          <button class="btn btn-quiet btn-sm btn-danger" data-del="${g.id}">${icon('trash')} Delete</button>
-        </div>
-      </li>`;
-  }
-
-  function drawSide() {
-    $$('.tabs [data-tab]', body).forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
-    const side = $('.side-body', body);
-    const s = store.getState();
-    const codes = store.activeCodes(s);
-    if (tab === 'segments') {
-      const all = segs().sort((a, b) => a.turn - b.turn || a.start - b.start);
-      const list = filter === '__flag' ? all.filter((g) => g.flag)
-        : filter ? all.filter((g) => g.codeIds.some((id) => store.resolveCode(id)?.id === filter)) : all;
-      const opts = store.activeCodes(s).filter((c) => ops.usage(c.id, s, script.id));
-      side.innerHTML = `
-        <div class="side-filter">
-          <label for="segfilter" class="small muted">Show</label>
-          <select id="segfilter" class="input input-sm">
-            <option value="">All passages (${all.length})</option>
-            ${opts.map((c) => `<option value="${c.id}" ${filter === c.id ? 'selected' : ''}>${esc(c.label)} (${ops.usage(c.id, s, script.id)})</option>`).join('')}
-            ${all.some((g) => g.flag) ? `<option value="__flag" ${filter === '__flag' ? 'selected' : ''}>Flagged “doesn’t fit” (${all.filter((g) => g.flag).length})</option>` : ''}
-          </select>
-        </div>
-        ${list.length ? `<ol class="seg-list">${list.map(segRow).join('')}</ol>`
-          : `<div class="empty-side">
-              <p><strong>No passages yet</strong></p>
-              <p>Select a phrase or sentence in ${esc(script.participant)}’s answers. ${codes.length ? 'Then pick one of your codes, or type a new one.' : 'Then type a short label for them. That is your first code.'}</p>
-            </div>`}`;
-    } else {
-      side.innerHTML = `
-        ${codes.length ? '' : '<div class="empty-side"><p><strong>No codes yet</strong></p><p>Each code you make is listed here, so you can use it again.</p></div>'}
-        <ul class="code-list">
-          ${codes.map((c) => `
-            <li>
-              <button class="code-item" data-filter="${c.id}" title="Show passages coded ${esc(c.label)}">
-                <span class="swatch" style="background:${c.color}"></span>
-                <span class="code-item-label">${esc(c.label)}</span>
-                <span class="code-item-n">${ops.usage(c.id, s, script.id)}</span>
-              </button>
-              <p class="code-item-def">${esc(c.definition || '')}</p>
-            </li>`).join('')}
-        </ul>
-        <form class="quick-add">
-          <label for="qa" class="small">New code</label>
-          <div class="row"><input id="qa" class="input input-sm" placeholder="Short label" autocomplete="off"><button class="btn btn-sm">${icon('plus')} Add</button></div>
-        </form>
-        <p class="small muted">You rename, merge and define codes in <a href="#/step/1.4">1.4 Build your codebook</a>.</p>`;
-    }
-  }
-
-  const redraw = () => { drawText(); drawSide(); };
-  redraw();
-  hint();
-
-  function selectSegs(ids, scroll = 'side') {
-    selected = ids;
-    if (tab !== 'segments') { tab = 'segments'; }
-    if (filter && !ids.every((id) => segs().find((g) => g.id === id)?.codeIds.some((c) => store.resolveCode(c)?.id === filter))) filter = '';
-    redraw();
-    if (scroll === 'side') $(`[data-seg="${ids[0]}"]`, body)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    if (scroll === 'text') {
-      const m = $(`mark[data-segs~="${ids[0]}"]`, body);
-      m?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }
-  }
-
-  function pickerFor(sel, rect) {
-    const s = store.getState();
-    openPicker({
-      rect, codes: store.activeCodes(s), allowFlag: st.allowFlag,
-      title: `Code: “${sel.text.length > 48 ? sel.text.slice(0, 48) + '…' : sel.text}”`,
-      onPick: (cid) => { const id = ops.applyCode(script.id, sel, cid); window.getSelection().removeAllRanges(); selectSegs([id], 'none'); hint('Coded. Select more words to keep going.'); },
-      onCreate: (label) => {
-        const cid = ops.createCode({ label, type: 'Other', reason: `Created while coding ${script.title}` });
-        const id = ops.applyCode(script.id, sel, cid);
-        window.getSelection().removeAllRanges();
-        selectSegs([id], 'none');
-        const n = store.activeCodes().length;
-        hint(st.aim && n > st.aim[1]
-          ? `You now have ${n} codes. Before you make another, check whether one you have already fits.`
-          : `${label.toUpperCase()} is now one of your codes. Use it again wherever it fits.`, st.aim && n > st.aim[1] ? 'warn' : 'ok');
-      },
-      onFlag: () => { const id = ops.flagSelection(script.id, sel); window.getSelection().removeAllRanges(); selectSegs([id], 'none'); },
-    });
-  }
-
-  const tryOpen = () => {
-    const sel = readSelection($('.coder-transcript', body));
-    if (!sel) return;
-    if (sel.error) { hint(sel.error, 'warn'); return; }
-    hint();
-    pickerFor(sel, sel.rect);
-  };
-
+  const guideEl = $('.guide-text');
   const textEl = $('.coder-transcript', body);
-  textEl.addEventListener('mouseup', () => setTimeout(tryOpen, 0));
-  textEl.addEventListener('keyup', (e) => { if (e.shiftKey && e.key.startsWith('Arrow')) return; if (e.key === 'Shift') tryOpen(); });
+  const segs = () => store.getState().segments.filter((g) => g.scriptId === script.id && (!st.turns || st.turns.includes(g.turn)));
+  const codesOf = (g) => [...new Map(g.codeIds.map((id) => store.resolveCode(id)).filter(Boolean).map((c) => [c.id, c])).values()];
+
+  function setGuide(text, warn = false) {
+    if (guideEl.textContent !== text) guideEl.textContent = text;
+    guideEl.classList.toggle('is-warn', warn);
+    guideEl.classList.toggle('hi', !warn);
+  }
+
+  function draw() {
+    const list = segs();
+    textEl.innerHTML = renderTranscript({
+      script, state: store.getState(), segments: list, codeable: true, only: st.turns,
+      margin: (i) => list.filter((g) => g.turn === i).sort((x, y) => x.start - y.start).map((g) => {
+        const btn = (inner, style = '', cls = '') => `<button class="mcode mcode-btn${cls}" ${style} data-seg="${g.id}" aria-haspopup="dialog">${inner}</button>`;
+        const codes = codesOf(g);
+        return codes.map((c) => btn(esc(c.label), `style="--c:${c.color}"`)).join('')
+          + (g.flag ? btn(`${icon('flag')} doesn’t fit`, '', ' mcode-flag') : '')
+          + (!codes.length && !g.flag ? btn('No code') : '');
+      }).join(''),
+    });
+
+    const codes = store.activeCodes();
+    const side = $('.side-body', body);
+    if (side) {
+      side.innerHTML = codes.length
+        ? `<ul class="code-list">${codes.map((c) => `
+            <li><span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>${c.definition ? `<p class="code-def">${esc(c.definition)}</p>` : ''}</li>`).join('')}</ul>`
+        : '<p class="muted small">Codes you make are listed here.</p>';
+    }
+
+    const used = new Set(list.flatMap((g) => codesOf(g).map((c) => c.id))).size;
+    const passages = list.filter((g) => g.turn >= (st.newFrom || 0)).length;
+    const line = st.guide.filter((g) => used >= (g.codes || 0) && passages >= (g.passages || 0)).pop();
+    setGuide(line.text.replace('{n}', used));
+  }
+  draw();
+
+  const mark = (id) => $$(`mark[data-segs~="${id}"]`, body).forEach((m) => m.classList.add('is-selected'));
+  const newCode = (label) => ops.createCode({ label, reason: `Created while coding ${script.title}` });
+  const done = () => { window.getSelection().removeAllRanges(); draw(); };
+
+  function codeSelection(sel) {
+    openPicker({
+      rect: sel.rect, codes: store.activeCodes(), allowFlag: st.allowFlag, title: `“${sel.text}”`,
+      onPick: (cid) => { ops.applyCode(script.id, sel, cid); done(); },
+      onCreate: (label) => { ops.applyCode(script.id, sel, newCode(label)); done(); },
+      onFlag: () => { ops.flagSelection(script.id, sel); done(); },
+    });
+  }
+
+  function openPassage(segId, rect) {
+    const g = segs().find((x) => x.id === segId);
+    if (!g) return;
+    $$('mark.is-selected', body).forEach((m) => m.classList.remove('is-selected'));
+    mark(g.id);
+    const codes = codesOf(g);
+    const pick = (title, exclude, apply) => openPicker({
+      rect, codes: store.activeCodes(), title, exclude,
+      onPick: (cid) => { apply(cid); done(); },
+      onCreate: (label) => { apply(newCode(label)); done(); },
+    });
+    const on = {
+      change: (id) => pick(`Change ${store.codeById(id).label} to`, codes.map((c) => c.id), (cid) => { ops.changeCodeOnSeg(g.id, id, cid); ops.dropIfUnused(id); }),
+      remove: (id) => { ops.removeCodeFromSeg(g.id, id); ops.dropIfUnused(id); done(); },
+      add: () => pick('Add a code to this passage', codes.map((c) => c.id), (cid) => ops.addCodeToSeg(g.id, cid)),
+      del: () => { ops.deleteSeg(g.id); done(); },
+    };
+    if (st.allowFlag || g.flag) on.flag = () => { ops.toggleFlag(g.id); done(); };
+    openPassageMenu({ rect, text: g.text, codes, flagged: g.flag, on, onEscape: () => $(`[data-seg="${g.id}"]`, body)?.focus() });
+  }
+
+  const trySelection = () => {
+    const sel = readSelection(textEl);
+    if (!sel) return;
+    if (sel.error) { setGuide(sel.error, true); return; }
+    draw();
+    codeSelection(sel);
+  };
+  textEl.addEventListener('mouseup', () => setTimeout(trySelection, 0));
+  textEl.addEventListener('keyup', (e) => { if (e.key === 'Shift') trySelection(); });
   textEl.addEventListener('click', (e) => {
+    const code = e.target.closest('.mcode-btn');
+    if (code) { openPassage(code.dataset.seg, code.getBoundingClientRect()); return; }
     const m = e.target.closest('mark.hl');
     if (!m || !window.getSelection().isCollapsed) return;
-    selectSegs(m.dataset.segs.split(' '), 'side');
-  });
-
-  body.addEventListener('click', (e) => {
-    const t = e.target.closest('button, [data-filter]');
-    if (!t) return;
-    if (t.dataset.tab) { tab = t.dataset.tab; drawSide(); return; }
-    if (t.dataset.jump) { selectSegs([t.dataset.jump], 'text'); return; }
-    if (t.dataset.uncode) { const [g, c] = t.dataset.uncode.split('|'); ops.removeCodeFromSeg(g, c); redraw(); return; }
-    if (t.dataset.flag) { ops.toggleFlag(t.dataset.flag); redraw(); return; }
-    if (t.dataset.del) { ops.deleteSeg(t.dataset.del); selected = selected.filter((x) => x !== t.dataset.del); redraw(); return; }
-    if (t.dataset.filter) { filter = t.dataset.filter; tab = 'segments'; drawSide(); return; }
-    if (t.dataset.addcode) {
-      const g = segs().find((x) => x.id === t.dataset.addcode);
-      const s = store.getState();
-      openPicker({
-        rect: t.getBoundingClientRect(), codes: store.activeCodes(s), exclude: g.codeIds.map((id) => store.resolveCode(id)?.id),
-        title: 'Add a code to this passage',
-        onPick: (cid) => { ops.addCodeToSeg(g.id, cid); redraw(); },
-        onCreate: (label) => { const cid = ops.createCode({ label, reason: `Created while coding ${script.title}` }); ops.addCodeToSeg(g.id, cid); redraw(); },
-      });
-    }
-  });
-  body.addEventListener('change', (e) => { if (e.target.id === 'segfilter') { filter = e.target.value; drawSide(); } });
-  body.addEventListener('submit', (e) => {
-    if (!e.target.classList.contains('quick-add')) return;
-    e.preventDefault();
-    const v = $('#qa', body).value.trim();
-    if (!v) return;
-    if (ops.findByLabel(v)) { hint(`${v.toUpperCase()} is already in your codebook.`, 'warn'); return; }
-    ops.createCode({ label: v, reason: `Created while coding ${script.title}` });
-    drawSide();
-    $('#qa', body)?.focus();
+    // Where passages overlap, open the shortest one.
+    const ids = m.dataset.segs.split(' ');
+    const g = segs().filter((x) => ids.includes(x.id)).sort((x, y) => (x.end - x.start) - (y.end - y.start))[0];
+    if (g) openPassage(g.id, m.getBoundingClientRect());
   });
 
   return () => closePicker();
