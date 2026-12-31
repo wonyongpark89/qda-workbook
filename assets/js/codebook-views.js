@@ -45,7 +45,8 @@ export async function reviseView(body, st, shell) {
     const codes = byUse();
     const gone = store.getState().codebook.codes.filter((c) => c.status !== 'active');
     body.innerHTML = `
-      <ul class="tidy">
+      ${codes.length || gone.length ? '' : '<div class="empty-box"><p><strong>You haven’t made any codes yet.</strong> Start with <a href="#/step/1.1">First codes</a>, or add codes from your group here.</p></div>'}
+      <ul class="tidy" ${codes.length ? '' : 'hidden'}>
         ${codes.map((c) => {
           const segs = passages(c.id);
           const isOpen = open === c.id;
@@ -105,10 +106,6 @@ export async function reviseView(body, st, shell) {
   }
 
   function draw() {
-    if (!store.getState().codebook.codes.length) {
-      body.innerHTML = '<div class="empty-box"><p><strong>You haven’t made any codes yet.</strong> Start with <a href="#/step/1.1">First codes</a>. Everything you make there appears here.</p></div>';
-      return;
-    }
     if (page === 'define') drawDefine(); else drawTidy();
   }
   function go(p) { page = p; open = null; acting = ''; adding = false; draw(); window.scrollTo(0, 0); }
