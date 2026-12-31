@@ -67,7 +67,7 @@ export async function tutorView(root) {
             ${store.REMOTE ? `<td class="nowrap"><button class="btn btn-quiet btn-sm" data-pin="${i}">Reset PIN</button></td>` : ''}
           </tr>`).join('')}
         </tbody></table></div>
-      <p class="small muted">${W.length} student${W.length === 1 ? '' : 's'}. A tick means the student marked the step done; a dot marks the step they last opened.</p>`;
+      <p class="small muted">${W.length} student${W.length === 1 ? '' : 's'}. A tick means the student completed the step, which opens the next one; a dot marks the step they last opened.</p>`;
   }
 
   function overlayTab() {
@@ -175,7 +175,7 @@ export async function tutorView(root) {
   function locksTab() {
     const L = data.locks || {};
     return `
-      <p class="lede-sm">${store.REMOTE ? 'Choose which parts students can open. Changes apply the next time each student opens their dashboard.' : 'Part locks need the server. Without it, every part is open.'}</p>
+      <p class="lede-sm">${store.REMOTE ? 'Choose which parts students can open. Inside an open part, each step opens when the student completes the one before it. Changes apply the next time each student opens their dashboard.' : 'Part locks need the server. Without it, every part is open.'}</p>
       <ul class="locks">${content.steps.parts.map((p) => `
         <li><label class="lock-row">
           <input type="checkbox" data-lock="${p.id}" ${L[p.id] ? '' : 'checked'} ${store.REMOTE ? '' : 'disabled'}>

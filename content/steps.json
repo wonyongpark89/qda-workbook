@@ -63,6 +63,12 @@
               "codes": 2,
               "text": "You have {n} codes, so you can move on. Add another if something stands out."
             }
+          ],
+          "needs": [
+            {
+              "codes": 2,
+              "text": "Make at least two codes before you move on."
+            }
           ]
         },
         {
@@ -101,6 +107,12 @@
               "codes": 13,
               "text": "You have {n} codes. Before you make another, check whether one you have already fits."
             }
+          ],
+          "needs": [
+            {
+              "codes": 5,
+              "text": "You need at least five codes on Mina’s interview before you move on."
+            }
           ]
         },
         {
@@ -127,6 +139,12 @@
               "notes": 2,
               "text": "You have {n} notes, so you can move on when you’re both ready."
             }
+          ],
+          "needs": [
+            {
+              "notes": 1,
+              "text": "Add at least one note before you move on. No partner? Use the other coding on this page."
+            }
           ]
         },
         {
@@ -149,6 +167,12 @@
             {
               "page": 2,
               "text": "Say what this code means, so someone else could use it the way you do."
+            }
+          ],
+          "needs": [
+            {
+              "defined": 3,
+              "text": "Say what at least three of your codes mean before you move on."
             }
           ]
         },
@@ -173,6 +197,12 @@
             {
               "passages": 1,
               "text": "If something new comes up, make a code. If you can’t name it yet, choose “Doesn’t fit”."
+            }
+          ],
+          "needs": [
+            {
+              "passages": 5,
+              "text": "Code at least five passages in Karim’s interview before you move on."
             }
           ]
         }
@@ -227,6 +257,12 @@
               "themes": 3,
               "text": "You have {n} themes, so you can move on when you’re ready."
             }
+          ],
+          "needs": [
+            {
+              "themes": 2,
+              "text": "Name at least two themes, with their codes, before you move on."
+            }
           ]
         },
         {
@@ -247,6 +283,12 @@
             {
               "note": 1,
               "text": "When you’ve written one thing the table shows, move on."
+            }
+          ],
+          "needs": [
+            {
+              "note": 1,
+              "text": "Write one thing the table shows before you move on."
             }
           ]
         },
@@ -273,6 +315,12 @@
               "claim": 1,
               "evidence": 2,
               "text": "Swap with a partner. Can they find a passage that challenges your claim?"
+            }
+          ],
+          "needs": [
+            {
+              "ready": 1,
+              "text": "Write a claim and tick at least one passage that supports it before you move on."
             }
           ]
         },
@@ -305,6 +353,20 @@
               "decided": 1,
               "reason": 1,
               "text": "This claim is checked. Move on when you’re ready."
+            }
+          ],
+          "needs": [
+            {
+              "checks": 2,
+              "text": "Do at least two checks before you move on."
+            },
+            {
+              "decided": 1,
+              "text": "Decide whether to keep, change or drop your claim before you move on."
+            },
+            {
+              "reason": 1,
+              "text": "Say what you found before you move on."
             }
           ]
         }

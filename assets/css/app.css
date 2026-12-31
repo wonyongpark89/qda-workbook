@@ -77,6 +77,8 @@ kbd { font: 500 12px/16px var(--sans); border: 1px solid var(--line); border-rad
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn-primary:hover { background: #3a3a38; border-color: #3a3a38; }
+.btn-primary.is-waiting { background: none; border-color: var(--line-input); color: var(--muted); }
+.btn-primary.is-waiting:hover { border-color: var(--muted); }
 .btn-quiet { background: transparent; border-color: transparent; color: var(--ink-2); }
 .btn-quiet:hover { color: var(--ink); }
 .btn-sm { min-height: 32px; padding: 4px 12px; font-size: 14px; gap: 6px; }
@@ -190,6 +192,10 @@ input[type=radio], input[type=checkbox] { width: 16px; height: 16px; margin: 2px
 .step-list li { border-bottom: 1px solid var(--line); }
 .step-row { display: grid; grid-template-columns: 20px 28px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 8px; text-decoration: none; transition: background-color .15s var(--ease); }
 .step-row:hover { background: var(--raised); }
+.step-row.is-shut { color: var(--muted); cursor: default; }
+.step-row.is-shut:hover { background: none; }
+.is-shut .step-status { border: 0; }
+.is-shut .step-status .ico { width: 16px; height: 16px; }
 .step-status { width: 20px; height: 20px; border: 1.5px solid var(--line-input); border-radius: 50%; display: grid; place-items: center; }
 .step-row.is-done .step-status { background: var(--ink); border-color: var(--ink); color: #fff; }
 .step-row.is-done .step-status .ico { width: 12px; height: 12px; stroke-width: 3; }
