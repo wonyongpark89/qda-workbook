@@ -43,7 +43,7 @@ everything goes through functions that check the PIN or tutor password.
 | File | What it holds |
 |---|---|
 | `content/study.json` | Research questions, participants, the analysis model text |
-| `content/steps.json` | Parts, steps, phases, minutes, readings, instructions, `prompts`, and `turns` (which part of a transcript a step shows). A step with a `guide` uses the one-task layout: `guide` is the instruction line, which changes with the number of `codes` or `passages`, and `instructions` sits behind "Need help?" |
+| `content/steps.json` | Parts, steps, phases, minutes, readings, instructions, `prompts`, and `turns` (which part of a transcript a step shows). `guide` is the one instruction on the page: the last line whose numbers have all been reached is shown (each view passes its own counts, such as `codes`, `notes` or `evidence`). `instructions` sits behind "Need help?" |
 | `content/codebook.json` | Colour palette for students’ codes |
 | `content/tactics.json` | The four checks used in step 2.4 (condensed from Chapter 11) |
 | `content/scripts/1.json`, `2.json` | Transcripts: `turns` of `{ "s": "I" or "P", "t": "text" }` |

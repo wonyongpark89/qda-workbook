@@ -13,8 +13,13 @@
           "kind": "brief",
           "reading": "Ch. 1: The Nature of Qualitative Data",
           "instructions": [
-            "Read the two research questions and meet the two students. You will work with their interview transcripts across both sessions.",
-            "Then click each part of the diagram. Each part links to the steps where you will do that kind of work."
+            "You will work with both interview transcripts across the two sessions.",
+            "Each part of the diagram links to the steps where you do that kind of work."
+          ],
+          "guide": [
+            {
+              "text": "Meet the two students and the questions you will help answer."
+            }
           ]
         }
       ]
@@ -107,9 +112,21 @@
           "script": "1",
           "reading": "Ch. 4: Revising Codes",
           "instructions": [
-            "Sit with a partner and put your codings of Mina’s interview side by side. Your codes will have different names, and that is fine.",
-            "Ask each other: what did you notice that I didn’t? Write down two or three things in the table.",
-            "You can borrow an idea or a code name you like. No partner? Use the sample coding instead."
+            "Sit with a partner and put your screens side by side. Your codes will have different names, and that is fine.",
+            "The aim is to see more in the interview, not to agree. You can borrow an idea or a code name you like: you can add it in the next step."
+          ],
+          "guide": [
+            {
+              "text": "Ask each other: what did you notice that I didn’t? Add a note under that answer."
+            },
+            {
+              "notes": 1,
+              "text": "Find one or two more things that only one of you noticed."
+            },
+            {
+              "notes": 2,
+              "text": "You have {n} notes, so you can move on when you’re both ready."
+            }
           ]
         },
         {
@@ -120,8 +137,19 @@
           "kind": "revise",
           "reading": "Ch. 4: Definitions of Codes",
           "instructions": [
-            "A codebook is your list of codes with what each one means. Tidy the list first: merge codes that mean the same thing, split a code that is doing two jobs, and remove codes you don’t need. Give a short reason each time.",
-            "Then write a definition for each code you keep, and say when to use it and when not to."
+            "A codebook is your list of codes with what each one means. Tidy the list first, so you only define the codes you keep.",
+            "Say why each time you merge, split or remove a code. Your reasons are kept with your work, and you can bring a code back.",
+            "Short of time? Define your three most-used codes and leave the rest for later. They come first."
+          ],
+          "guide": [
+            {
+              "page": 1,
+              "text": "Merge codes that mean the same, split any doing two jobs, and remove any you don’t need."
+            },
+            {
+              "page": 2,
+              "text": "Say what this code means, so someone else could use it the way you do."
+            }
           ]
         },
         {
@@ -164,7 +192,34 @@
           "reading": "Ch. 4: Second Cycle Coding: Pattern Codes",
           "instructions": [
             "A theme pulls several of your codes together into a bigger idea. In a study of people new to a city, for example, the codes CHECKING THE MAP and ASKING STRANGERS might belong to a theme called FINDING MY WAY.",
-            "Look through your codes and make two or three themes. Give each a name, say in a sentence what it is about, and pick the codes that belong to it."
+            "Two or three themes are enough. A code can belong to more than one."
+          ],
+          "guide": [
+            {
+              "text": "Pick codes that belong together."
+            },
+            {
+              "codes": 1,
+              "text": "What bigger idea connects these codes? Give it a name."
+            },
+            {
+              "codes": 1,
+              "name": 1,
+              "text": "Now say in one sentence what this theme is about."
+            },
+            {
+              "codes": 1,
+              "name": 1,
+              "about": 1,
+              "text": "That’s a theme. Make one or two more."
+            },
+            {
+              "codes": 1,
+              "name": 1,
+              "about": 1,
+              "themes": 2,
+              "text": "You have {n} themes, so you can move on. Add another if you see one."
+            }
           ]
         },
         {
@@ -175,9 +230,17 @@
           "kind": "matrix",
           "reading": "Ch. 4: Within-Case and Cross-Case Analysis",
           "instructions": [
-            "This table is built from your own coding: the two students down the side, your themes across the top.",
-            "Switch between counts and quotes. Where are Mina and Karim alike? Where do they differ?",
-            "Write down one thing the table shows that you couldn’t see by reading one transcript at a time."
+            "The table is built from your own coding. Each box holds what that student said under any of the theme’s codes.",
+            "Read the quotes, not just the numbers. With two students the numbers are small."
+          ],
+          "guide": [
+            {
+              "text": "Compare the two rows. Where are Mina and Karim alike, and where do they differ?"
+            },
+            {
+              "note": 1,
+              "text": "When you’ve written one thing the table shows, move on."
+            }
           ]
         },
         {
@@ -188,9 +251,22 @@
           "kind": "assertions",
           "reading": "Ch. 4: Assertions and Propositions",
           "instructions": [
-            "A claim is one sentence saying what you think is going on, based on your themes.",
-            "Write one or two claims. For each, attach the coded passages that support it.",
-            "Then swap with a partner: can they find a passage that challenges yours?"
+            "A claim says what you think is going on, based on your themes. One or two claims are enough.",
+            "It should be possible for the interviews to prove it wrong. You check that in the next step."
+          ],
+          "guide": [
+            {
+              "text": "Write one sentence saying what you think is going on."
+            },
+            {
+              "claim": 1,
+              "text": "Tick the passages that support your claim."
+            },
+            {
+              "claim": 1,
+              "evidence": 2,
+              "text": "Swap with a partner. Can they find a passage that challenges your claim?"
+            }
           ]
         },
         {
@@ -201,8 +277,28 @@
           "kind": "testing",
           "reading": "Ch. 11: Tactics for Testing or Confirming Findings",
           "instructions": [
-            "Go back to both transcripts and test each claim. Use at least two of the four checks below.",
-            "Then decide: keep the claim, change it, or drop it. Give a reason. If you change it, write the new version. The old one is kept in your record."
+            "Look hardest for passages that don’t fit your claim.",
+            "Changing or dropping a claim is a good result: it means the check worked. The old version is kept in your record."
+          ],
+          "guide": [
+            {
+              "text": "Go back to both interviews and check your claim. Tick at least two checks as you do them."
+            },
+            {
+              "checks": 2,
+              "text": "Now decide: keep your claim, change it, or drop it."
+            },
+            {
+              "checks": 2,
+              "decided": 1,
+              "text": "Say what you found that led you to that decision."
+            },
+            {
+              "checks": 2,
+              "decided": 1,
+              "reason": 1,
+              "text": "This claim is checked. Move on when you’re ready."
+            }
           ]
         }
       ]

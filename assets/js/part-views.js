@@ -1,89 +1,133 @@
 // Session 2: themes, comparing the two students, claims, and checking a claim.
 import * as store from './store.js';
-import { esc, $, $$ } from './util.js';
+import { esc, $, $$, autosize } from './util.js';
 import { icon } from './icons.js';
 import { getContent } from './app.js';
-import { allScripts, participants, patternSupport, patternCodes, segsForCodes, SCRIPT_IDS } from './analysis.js';
+import { allScripts, participants, patternCodes, segsForCodes } from './analysis.js';
+import { renderTranscript } from './transcript.js';
 
-const chip = (c, extra = '') => `<span class="chip chip-sm" style="--c:${c.color}" ${extra}>${esc(c.label)}</span>`;
 const S = () => store.getState();
-const autosize = (el) => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
-const sizeAll = (root) => $$('textarea', root).forEach(autosize);
-const trunc = (t, n = 140) => (t.length > n ? t.slice(0, n) + '…' : t);
+const code = (c) => `<span class="mcode" style="--c:${c.color}">${esc(c.label)}</span>`;
 const emptyBox = (html) => `<div class="empty-box">${html}</div>`;
+const sizeAll = (root) => $$('textarea', root).forEach(autosize);
+
+// The list beside the page: what the student has made so far, and a way to start another.
+const sideList = (title, items, current, addLabel, blank) => `
+  <h2>${title}</h2>
+  <ul class="side-list">${items.map((x) => `<li><button data-show="${x.id}" class="${x.id === current ? 'is-current' : ''}" ${x.id === current ? 'aria-current="true"' : ''}>${esc(x.text) || `<span class="muted">${blank}</span>`}</button></li>`).join('')}</ul>
+  <button class="btn btn-sm" data-add>${icon('plus')} ${addLabel}</button>`;
 
 // ===== 2.1 Themes =========================================================
 
 const newPattern = () => ({ id: store.uid('pat'), name: '', kind: 'theme', description: '', codeIds: [] });
 
-function patterns(body) {
+function patterns(body, st, shell) {
+  if (!store.activeCodes().length) { body.innerHTML = emptyBox('<p><strong>Themes are built from your codes.</strong> Make some in <a href="#/step/1.2">Code Transcript 1</a> first.</p>'); return; }
   if (!S().patterns.length) store.update((s) => { s.patterns.push(newPattern()); }, { silent: true });
+  let at = (S().patterns.find((p) => !p.name) || S().patterns[0]).id;
+  const theme = (s = S()) => s.patterns.find((p) => p.id === at);
 
+  function drawSide() {
+    $('.coder-side', body).innerHTML = sideList('Your themes', S().patterns.map((p) => ({ id: p.id, text: p.name })), at, 'New theme', 'Not named yet');
+    const p = theme();
+    shell.guide({ codes: patternCodes(S(), p).length, name: p.name ? 1 : 0, about: p.description.trim() ? 1 : 0, themes: S().patterns.filter((x) => x.name).length, n: S().patterns.filter((x) => x.name).length });
+  }
   function draw() {
-    const s = S();
-    const active = store.activeCodes(s);
-    const groups = [{ name: 'Your codes', codes: active }];
-
+    const p = theme();
+    const on = new Set(patternCodes(S(), p));
     body.innerHTML = `
-      <ol class="pat-list">
-        ${s.patterns.map((p, n) => {
-          const sup = patternSupport(s, p);
-          const people = Object.values(sup).filter((x) => x.length).length;
-          const pc = new Set(patternCodes(s, p));
-          return `
-          <li class="pat" data-pat="${p.id}">
-            <div class="pat-top">
-              <span class="pat-n">${n + 1}</span>
-              <div class="field grow"><label for="pn-${p.id}">Theme name</label><input id="pn-${p.id}" class="input pat-name" data-pf="name" value="${esc(p.name)}" placeholder="A short name for the bigger idea"></div>
-              <button class="btn-icon pat-del" data-delpat="${p.id}" aria-label="Delete theme">${icon('trash')}</button>
-            </div>
-            <div class="field"><label for="pd-${p.id}">What is this theme about?</label><textarea id="pd-${p.id}" class="input" rows="2" data-pf="description" placeholder="One sentence">${esc(p.description)}</textarea></div>
-            <fieldset class="field"><legend>Codes that belong to it <span class="muted">(${pc.size} chosen · found in ${people} of ${SCRIPT_IDS.length} transcripts)</span></legend>
-              ${groups.map((g) => `<div class="pick-group">
-                <div class="pick-chips">${g.codes.map((c) => `<button type="button" class="pick${pc.has(c.id) ? ' is-on' : ''}" style="--c:${c.color}" data-toggle="${c.id}" aria-pressed="${pc.has(c.id)}">${pc.has(c.id) ? icon('check') : ''}${esc(c.label)}</button>`).join('')}</div></div>`).join('')}
-            </fieldset>
-          </li>`;
-        }).join('')}
-      </ol>
-      <button class="btn" data-addpat>${icon('plus')} Add a theme</button>`;
+      <div class="coder">
+        <section class="panel">
+          <fieldset class="field"><legend>Codes that belong together</legend>
+            <div class="pick-chips">${store.activeCodes().map((c) => `<button type="button" class="pick${on.has(c.id) ? ' is-on' : ''}" style="--c:${c.color}" data-toggle="${c.id}" aria-pressed="${on.has(c.id)}">${on.has(c.id) ? icon('check') : ''}${esc(c.label)}</button>`).join('')}</div>
+          </fieldset>
+          ${on.size || p.name || p.description ? `
+          <div class="field"><label for="pn">Theme name</label><input id="pn" class="input pat-name" value="${esc(p.name)}" autocomplete="off"></div>
+          <div class="field"><label for="pd">What is it about?</label><textarea id="pd" class="input" rows="2" placeholder="One sentence">${esc(p.description)}</textarea></div>` : ''}
+          ${S().patterns.length > 1 ? '<button class="btn btn-quiet btn-sm btn-danger panel-del" data-del>Delete this theme</button>' : ''}
+        </section>
+        <aside class="coder-side"></aside>
+      </div>`;
     sizeAll(body);
+    drawSide();
   }
   draw();
 
-  const pid = (el) => el.closest('[data-pat]')?.dataset.pat;
   body.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.hasAttribute('data-addpat')) { store.update((s) => { s.patterns.push(newPattern()); }); draw(); $$('.pat-name', body).at(-1)?.focus(); }
-    if (b.dataset.delpat) {
-      store.update((s) => { const p = s.patterns.find((x) => x.id === b.dataset.delpat); s.patterns = s.patterns.filter((x) => x !== p); if (p.name) store.logChange(s, 'pattern', p.id, `Removed theme ${p.name}`, ''); s.assertions.forEach((a) => { a.patternIds = a.patternIds.filter((x) => x !== p.id); }); });
+    if (b.dataset.show) { at = b.dataset.show; draw(); }
+    if (b.hasAttribute('data-add')) {
+      const blank = S().patterns.find((p) => !p.name && !p.codeIds.length);
+      if (blank) at = blank.id; else { const p = newPattern(); store.update((s) => { s.patterns.push(p); }); at = p.id; }
+      draw();
+      $('.pick', body)?.focus();
+    }
+    if (b.hasAttribute('data-del')) {
+      const p = theme();
+      store.update((s) => {
+        s.patterns = s.patterns.filter((x) => x.id !== p.id);
+        if (p.name) store.logChange(s, 'pattern', p.id, `Removed theme ${p.name}`, '');
+        s.assertions.forEach((a) => { a.patternIds = a.patternIds.filter((x) => x !== p.id); });
+      });
+      at = S().patterns[0].id;
       draw();
     }
     if (b.dataset.toggle) {
-      const id = pid(b);
       store.update((s) => {
-        const p = s.patterns.find((x) => x.id === id);
+        const p = theme(s);
         const cur = new Set(patternCodes(s, p));
-        if (cur.has(b.dataset.toggle)) cur.delete(b.dataset.toggle); else cur.add(b.dataset.toggle);
+        if (!cur.delete(b.dataset.toggle)) cur.add(b.dataset.toggle);
         p.codeIds = [...cur];
       });
       draw();
-      $(`[data-pat="${id}"] [data-toggle="${b.dataset.toggle}"]`, body)?.focus();
+      $(`[data-toggle="${b.dataset.toggle}"]`, body)?.focus();
     }
   });
   body.addEventListener('input', (e) => {
-    const f = e.target.dataset.pf;
-    if (!f) return;
-    if (e.target.tagName === 'TEXTAREA') autosize(e.target);
-    if (f === 'description') store.update((s) => { s.patterns.find((x) => x.id === pid(e.target)).description = e.target.value; }, { silent: true });
+    if (e.target.id !== 'pd') return;
+    autosize(e.target);
+    store.update((s) => { theme(s).description = e.target.value; }, { silent: true });
+    drawSide();
   });
   body.addEventListener('change', (e) => {
-    const f = e.target.dataset.pf;
-    if (f === 'name') {
-      const v = e.target.value.trim().toUpperCase();
-      e.target.value = v;
-      store.update((s) => { const p = s.patterns.find((x) => x.id === pid(e.target)); if (p.name !== v) { store.logChange(s, 'pattern', p.id, p.name ? `Theme ${p.name} renamed to ${v}` : `Named theme ${v}`, ''); p.name = v; } });
-    }
+    if (e.target.id !== 'pn') return;
+    const v = e.target.value.trim().toUpperCase();
+    e.target.value = v;
+    if (v === theme().name) return;
+    store.update((s) => { const p = theme(s); store.logChange(s, 'pattern', p.id, p.name ? `Theme ${p.name} renamed to ${v}` : `Named theme ${v}`, ''); p.name = v; });
+    // The click that ended this edit may be on the side list, so let it land before redrawing.
+    setTimeout(() => { if ($('.coder-side', body)) drawSide(); }, 200);
+  });
+}
+
+// ===== 2.2 Compare the two students ========================================================
+
+function matrix(body, st, shell) {
+  const s = S();
+  const pats = s.patterns.filter((p) => p.name);
+  if (!pats.length) { body.innerHTML = emptyBox('<p><strong>This table is built from your themes.</strong> Name at least one in <a href="#/step/2.1">Group codes into themes</a>.</p>'); return; }
+  const quotes = (segs) => segs.map((g) => `<p>“${esc(g.text)}”</p>`).join('');
+  const cell = (segs) => `<td class="mx-quote">${segs.length ? `<p class="mx-n">${segs.length} passage${segs.length === 1 ? '' : 's'}</p>${quotes(segs.slice(0, 2))}
+    ${segs.length > 2 ? `<details><summary>Show ${segs.length - 2} more</summary>${quotes(segs.slice(2))}</details>` : ''}` : '<p class="mx-n">Nothing coded</p>'}</td>`;
+  const guide = () => shell.guide({ note: S().notes.matrix?.trim() ? 1 : 0 });
+
+  body.innerHTML = `
+    <div class="table-scroll">
+      <table class="table mx">
+        <thead><tr><th scope="col"><span class="sr-only">Student</span></th>${pats.map((p) => `<th scope="col">${esc(p.name)}</th>`).join('')}</tr></thead>
+        <tbody>${participants().map((p) => `<tr><th scope="row">${esc(p.name)}</th>${pats.map((pt) => cell(segsForCodes(s, patternCodes(s, pt), p.script))).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="field note-block"><label for="mxnote">What does the table show that you couldn’t see one transcript at a time?</label>
+      <textarea id="mxnote" class="input" rows="3">${esc(s.notes.matrix || '')}</textarea></div>`;
+  sizeAll(body);
+  guide();
+  body.addEventListener('input', (e) => {
+    if (e.target.id !== 'mxnote') return;
+    autosize(e.target);
+    store.update((x) => { x.notes.matrix = e.target.value; }, { silent: true });
+    guide();
   });
 }
 
@@ -91,192 +135,154 @@ function patterns(body) {
 
 const newAssertion = () => ({ id: store.uid('as'), text: '', kind: 'Claim', patternIds: [], evidenceIds: [], test: { tactics: [], decision: '', reason: '', revised: '' } });
 
-async function assertions(body) {
+async function assertions(body, st, shell) {
   const scripts = await allScripts();
   if (!S().assertions.length) store.update((s) => { s.assertions.push(newAssertion()); }, { silent: true });
-  let picking = null;
-  let q = '';
+  let at = S().assertions[0].id;
+  const claim = (s = S()) => s.assertions.find((a) => a.id === at);
 
-  const segLabel = (g) => `${esc(scripts[g.scriptId]?.participant || g.scriptId)}, para ${g.turn + 1}`;
-
+  // Showing the evidence without a redraw keeps the cursor in the claim.
+  function sync() {
+    const a = claim();
+    $('.evidence', body).hidden = !a.text.trim() && !a.evidenceIds.length;
+    $('.coder-side', body).innerHTML = sideList('Your claims', S().assertions.map((x) => ({ id: x.id, text: x.text })), at, 'New claim', 'Not written yet');
+    shell.guide({ claim: a.text.trim() ? 1 : 0, evidence: a.evidenceIds.filter((id) => S().segments.some((g) => g.id === id)).length });
+  }
   function draw() {
-    const s = S();
+    const s = S(), a = claim();
+    const list = (sid) => s.segments.filter((g) => g.scriptId === sid).sort((x, y) => x.turn - y.turn || x.start - y.start);
     body.innerHTML = `
-      <ol class="as-list">
-        ${s.assertions.map((a, n) => {
-          const ev = a.evidenceIds.map((id) => s.segments.find((g) => g.id === id)).filter(Boolean);
-          const people = new Set(ev.map((g) => g.scriptId)).size;
-          return `
-          <li class="as" data-as="${a.id}">
-            <div class="as-top">
-              <span class="pat-n">${n + 1}</span>
-              <div class="field grow">
-                <label for="at-${a.id}">Claim</label>
-                <textarea id="at-${a.id}" class="input as-text" rows="2" data-af="text" placeholder="e.g. Both students stay quiet because the discussion moves faster than they can prepare in English.">${esc(a.text)}</textarea>
-              </div>
-              <button class="btn-icon pat-del" data-delas="${a.id}" aria-label="Delete">${icon('trash')}</button>
-            </div>
-            ${s.patterns.filter((p) => p.name).length ? `<div class="as-pats"><span class="small muted">Draws on</span> ${s.patterns.filter((p) => p.name).map((p) => `<button type="button" class="pick pick-plain${a.patternIds.includes(p.id) ? ' is-on' : ''}" data-pat="${p.id}" aria-pressed="${a.patternIds.includes(p.id)}">${a.patternIds.includes(p.id) ? icon('check') : ''}${esc(p.name)}</button>`).join('')}</div>` : ''}
-            <div class="as-ev">
-              <div class="as-ev-head"><h3>Evidence <span class="muted small">${ev.length} passage${ev.length === 1 ? '' : 's'} from ${people} of ${SCRIPT_IDS.length} students</span></h3>
-                <button class="btn btn-sm" data-pick="${a.id}" aria-expanded="${picking === a.id}">${picking === a.id ? 'Done' : `${icon('link')} Add evidence`}</button></div>
-              ${ev.length ? `<ul class="ev-list">${ev.map((g) => `<li><span class="ev-q">“${esc(trunc(g.text, 220))}”</span> <span class="muted small">${segLabel(g)}</span> <button class="btn-icon" data-unev="${g.id}" aria-label="Remove evidence">${icon('x')}</button></li>`).join('')}</ul>` : '<p class="muted small">No evidence attached yet.</p>'}
-              ${picking === a.id ? `
-                <div class="ev-picker">
-                  <label class="sr-only" for="evq">Search passages</label>
-                  <input id="evq" class="input input-sm" placeholder="Search text, code or student" value="${esc(q)}">
-                  <ul class="seg-picks">${s.segments.filter((g) => {
-                    if (!q) return true;
-                    const t = q.toLowerCase();
-                    return g.text.toLowerCase().includes(t) || (scripts[g.scriptId]?.participant || '').toLowerCase().includes(t)
-                      || g.codeIds.some((id) => (store.resolveCode(id, s)?.label || '').toLowerCase().includes(t));
-                  }).sort((x, y) => x.scriptId.localeCompare(y.scriptId) || x.turn - y.turn).map((g) => `
-                    <li class="seg-pick"><label><input type="checkbox" data-ev="${g.id}" ${a.evidenceIds.includes(g.id) ? 'checked' : ''}>
-                      <span class="seg-pick-body"><span class="seg-quote">“${esc(trunc(g.text))}”</span>
-                      <span class="seg-meta">${segLabel(g)} ${g.codeIds.map((id) => store.resolveCode(id, s)).filter(Boolean).map((c) => chip(c)).join('')}</span></span></label></li>`).join('') || '<li class="muted small">No passages match.</li>'}</ul>
-                </div>` : ''}
-            </div>
-          </li>`;
-        }).join('')}
-      </ol>
-      <button class="btn" data-addas>${icon('plus')} Add a claim</button>`;
+      <div class="coder">
+        <section class="panel">
+          <div class="field"><label for="at">Your claim</label><textarea id="at" class="input as-text" rows="2" placeholder="One sentence">${esc(a.text)}</textarea></div>
+          <div class="evidence" hidden>
+            ${Object.keys(scripts).filter((sid) => list(sid).length).map((sid) => `
+              <fieldset class="field"><legend>What ${esc(scripts[sid].participant)} said</legend>
+                <ul class="ex-list">${list(sid).map((g) => `
+                  <li><label class="choice"><input type="checkbox" data-ev="${g.id}" ${a.evidenceIds.includes(g.id) ? 'checked' : ''}>
+                    <span>“${esc(g.text)}” <span class="ev-codes">${g.codeIds.map((id) => store.resolveCode(id, s)).filter(Boolean).map(code).join('')}</span></span></label></li>`).join('')}</ul>
+              </fieldset>`).join('') || '<p class="muted">You haven’t coded any passages yet.</p>'}
+          </div>
+          ${s.assertions.length > 1 ? '<button class="btn btn-quiet btn-sm btn-danger panel-del" data-del>Delete this claim</button>' : ''}
+        </section>
+        <aside class="coder-side"></aside>
+      </div>`;
     sizeAll(body);
+    sync();
   }
   draw();
 
-  const aid = (el) => el.closest('[data-as]')?.dataset.as;
   body.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    const id = aid(b);
-    if (b.hasAttribute('data-addas')) { store.update((s) => { s.assertions.push(newAssertion()); }); draw(); $$('.as-text', body).at(-1)?.focus(); return; }
-    if (b.dataset.delas) { store.update((s) => { s.assertions = s.assertions.filter((x) => x.id !== b.dataset.delas); }); draw(); return; }
-    if (b.dataset.pick) { picking = picking === b.dataset.pick ? null : b.dataset.pick; q = ''; draw(); $('#evq', body)?.focus(); return; }
-    if (b.dataset.unev) { store.update((s) => { const a = s.assertions.find((x) => x.id === id); a.evidenceIds = a.evidenceIds.filter((x) => x !== b.dataset.unev); }); draw(); return; }
-    if (b.dataset.pat) { store.update((s) => { const a = s.assertions.find((x) => x.id === id); const k = a.patternIds.indexOf(b.dataset.pat); k < 0 ? a.patternIds.push(b.dataset.pat) : a.patternIds.splice(k, 1); }); draw(); }
+    if (b.dataset.show) { at = b.dataset.show; draw(); }
+    if (b.hasAttribute('data-add')) {
+      const blank = S().assertions.find((a) => !a.text.trim());
+      if (blank) at = blank.id; else { const a = newAssertion(); store.update((s) => { s.assertions.push(a); }); at = a.id; }
+      draw();
+      $('#at', body).focus();
+    }
+    if (b.hasAttribute('data-del')) { store.update((s) => { s.assertions = s.assertions.filter((x) => x.id !== at); }); at = S().assertions[0].id; draw(); }
   });
   body.addEventListener('input', (e) => {
-    if (e.target.tagName === 'TEXTAREA') autosize(e.target);
-    if (e.target.dataset.af === 'text') store.update((s) => { s.assertions.find((x) => x.id === aid(e.target)).text = e.target.value; }, { silent: true });
-    if (e.target.id === 'evq') {
-      q = e.target.value;
-      const pos = e.target.selectionStart;
-      draw();
-      const el = $('#evq', body); el.focus(); el.setSelectionRange(pos, pos);
-    }
+    if (e.target.id !== 'at') return;
+    autosize(e.target);
+    store.update((s) => { claim(s).text = e.target.value; }, { silent: true });
+    sync();
   });
   body.addEventListener('change', (e) => {
-    if (e.target.dataset.ev) {
-      store.update((s) => { const a = s.assertions.find((x) => x.id === aid(e.target)); const k = a.evidenceIds.indexOf(e.target.dataset.ev); if (e.target.checked && k < 0) a.evidenceIds.push(e.target.dataset.ev); if (!e.target.checked && k >= 0) a.evidenceIds.splice(k, 1); }, { silent: true });
-      const scrollY = $('.seg-picks', body)?.scrollTop;
-      draw();
-      const sp = $('.seg-picks', body); if (sp) sp.scrollTop = scrollY;
-    }
+    const id = e.target.dataset.ev;
+    if (!id) return;
+    store.update((s) => { const a = claim(s); a.evidenceIds = a.evidenceIds.filter((x) => x !== id); if (e.target.checked) a.evidenceIds.push(id); }, { silent: true });
+    sync();
   });
-}
-
-// ===== 2.2 Compare the two students ========================================================
-
-async function matrix(body) {
-  const scripts = await allScripts();
-  let mode = 'counts';
-
-  function draw() {
-    const s = S();
-    const pats = s.patterns.filter((p) => p.name);
-    if (!pats.length) { body.innerHTML = emptyBox(`<p><strong>This table is built from your themes.</strong> Name at least one in <a href="#/step/2.1">2.1 Group codes into themes</a>.</p>`); return; }
-    const people = participants();
-    const cells = people.map((p) => pats.map((pt) => segsForCodes(s, patternCodes(s, pt), p.script)));
-    const max = Math.max(1, ...cells.flat().map((c) => c.length));
-    const cell = (segs) => mode === 'counts'
-      ? `<td class="mx-count" style="--t:${segs.length / max}"><span>${segs.length || '·'}</span></td>`
-      : `<td class="mx-quote">${segs.length ? segs.slice(0, 2).map((g) => `<p>“${esc(trunc(g.text, 90))}” <span class="muted">${g.turn + 1}</span></p>`).join('') + (segs.length > 2 ? `<p class="muted small">+${segs.length - 2} more</p>` : '') : '<span class="muted">·</span>'}</td>`;
-
-    body.innerHTML = `
-      <div class="mx-controls">
-        <div class="seg-toggle" role="group" aria-label="Cell contents">Cells:
-          <button class="btn btn-sm${mode === 'counts' ? ' is-on' : ''}" data-mode="counts" aria-pressed="${mode === 'counts'}">Counts</button><button class="btn btn-sm${mode === 'quotes' ? ' is-on' : ''}" data-mode="quotes" aria-pressed="${mode === 'quotes'}">Quotes</button>
-        </div>
-      </div>
-      <div class="table-scroll">
-      <table class="table mx">
-        <thead><tr><th scope="col">Student</th>${pats.map((p) => `<th scope="col">${esc(p.name)}</th>`).join('')}</tr></thead>
-        <tbody>
-          ${people.map((p, i) => `<tr><th scope="row"><span class="script-tag sm">${p.script}</span> ${esc(p.name)}<div class="small muted">${esc(p.time)}</div></th>${cells[i].map(cell).join('')}</tr>`).join('')}
-        </tbody>
-      </table>
-      </div>
-      <p class="small muted">Built from your own coding: each cell holds that student’s passages that carry any of the theme’s codes.</p>
-      <section class="note-block">
-        <h2><label for="mxnote">One thing the table shows that you couldn’t see one transcript at a time</label></h2>
-        <textarea id="mxnote" class="input" rows="3">${esc(s.notes.matrix || '')}</textarea>
-      </section>`;
-    sizeAll(body);
-  }
-  draw();
-  body.addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) { mode = b.dataset.mode; draw(); } });
-  body.addEventListener('input', (e) => { if (e.target.id === 'mxnote') { autosize(e.target); store.update((s) => { s.notes.matrix = e.target.value; }, { silent: true }); } });
 }
 
 // ===== 2.4 Check your claim =====================================================
 
-function testing(body) {
-  if (!S().assertions.some((a) => a.text.trim())) {
-    body.innerHTML = emptyBox(`<p><strong>Write a claim first.</strong> Write at least one in <a href="#/step/2.3">2.3 Write a claim</a>, then come back to check it.</p>`);
-    return;
-  }
-  const T = getContent().tactics.testing;
+async function testing(body, st, shell) {
+  const scripts = await allScripts();
+  const ids = S().assertions.filter((a) => a.text.trim()).map((a) => a.id);
+  if (!ids.length) { body.innerHTML = emptyBox('<p><strong>Write a claim first.</strong> You do that in <a href="#/step/2.3">Write a claim</a>, then come back to check it.</p>'); return; }
+  const checks = getContent().tactics.testing;
+  const said = { Kept: 'Keep it', Revised: 'Change it', Dropped: 'Drop it' };
+  let i = 0;
+  const claim = (s = S()) => { const a = s.assertions.find((x) => x.id === ids[i]); a.test ||= {}; a.test.tactics ||= []; return a; };
 
+  function guide() {
+    const t = claim().test;
+    shell.guide({ checks: t.tactics.length, decided: t.decision ? 1 : 0, reason: t.reason?.trim() ? 1 : 0 });
+  }
   function draw() {
-    const s = S();
+    const a = claim(), t = a.test;
     body.innerHTML = `
-      <ol class="tactic-list checks">
-        ${T.map((x, i) => `<li class="tactic"><div class="tactic-head"><span class="tactic-n">${i + 1}</span><span><strong>${esc(x.title)}</strong><span class="tactic-desc">${esc(x.desc)}</span></span></div></li>`).join('')}
-      </ol>
-      <ol class="test-list">
-        ${s.assertions.filter((a) => a.text.trim()).map((a, n) => {
-          const t = a.test || {};
-          return `
-          <li class="test" data-as="${a.id}">
-            <p class="test-claim"><span class="pat-n">${n + 1}</span> ${esc(a.text)}</p>
-            <fieldset class="field"><legend>Checks you used</legend>
-              <div class="pick-chips">${T.map((x) => `<button type="button" class="pick pick-plain${(t.tactics || []).includes(x.id) ? ' is-on' : ''}" data-tt="${x.id}" aria-pressed="${(t.tactics || []).includes(x.id)}">${(t.tactics || []).includes(x.id) ? icon('check') : ''}${esc(x.title)}</button>`).join('')}</div>
-            </fieldset>
-            <fieldset class="field decision"><legend>Decision</legend>
-              ${['Kept', 'Revised', 'Dropped'].map((d) => `<label class="dec dec-${d.toLowerCase()}"><input type="radio" name="dec-${a.id}" value="${d}" ${t.decision === d ? 'checked' : ''} data-dec>${{ Kept: 'Keep it', Revised: 'Change it', Dropped: 'Drop it' }[d]}</label>`).join('')}
-            </fieldset>
-            <div class="field"><label for="tr-${a.id}">Reason</label><textarea id="tr-${a.id}" class="input" rows="2" data-tf="reason" placeholder="What did you find in the transcripts that led you here?">${esc(t.reason || '')}</textarea></div>
-            ${t.decision === 'Revised' ? `<div class="field"><label for="tv-${a.id}">New version of the claim</label><textarea id="tv-${a.id}" class="input" rows="2" data-tf="revised">${esc(t.revised || a.text)}</textarea></div>` : ''}
-          </li>`;
-        }).join('')}
-      </ol>`;
+      <div class="coder">
+        <section class="panel">
+          ${ids.length > 1 ? `<p class="define-n">Claim ${i + 1} of ${ids.length}</p>` : ''}
+          <p class="test-claim">${esc(a.text)}</p>
+          <fieldset class="field"><legend>Checks you have done</legend>
+            <ul class="check-list">${checks.map((x) => `<li><label class="choice"><input type="checkbox" data-tt="${x.id}" ${t.tactics.includes(x.id) ? 'checked' : ''}>
+              <span><strong>${esc(x.title)}</strong><span class="check-desc">${esc(x.desc)}</span></span></label></li>`).join('')}</ul>
+          </fieldset>
+          ${t.tactics.length > 1 || t.decision ? `
+          <fieldset class="field"><legend>Your decision</legend><div class="decision">
+            ${Object.entries(said).map(([d, label]) => `<label class="dec"><input type="radio" name="dec" value="${d}" ${t.decision === d ? 'checked' : ''}>${label}</label>`).join('')}</div>
+          </fieldset>` : ''}
+          ${t.decision === 'Revised' ? `<div class="field"><label for="tv">New version of the claim</label><textarea id="tv" class="input as-text" rows="2" data-tf="revised">${esc(t.revised || a.text)}</textarea></div>` : ''}
+          ${t.decision ? `<div class="field"><label for="tr">What did you find that led you here?</label><textarea id="tr" class="input" rows="2" data-tf="reason">${esc(t.reason || '')}</textarea></div>` : ''}
+        </section>
+        <aside class="coder-side"><h2>Go back to the interviews</h2>
+          <ul class="side-list">${Object.keys(scripts).map((sid) => `<li><button data-read="${sid}">${esc(scripts[sid].participant)}’s interview</button></li>`).join('')}</ul></aside>
+      </div>
+      <dialog class="reader" aria-label="Interview"></dialog>`;
     sizeAll(body);
+    guide();
+    shell.nav({
+      ...(i < ids.length - 1 ? { label: 'Next claim', next: () => show(i + 1) } : {}),
+      ...(i ? { back: () => show(i - 1) } : {}),
+    });
   }
-
+  const show = (n) => { i = n; draw(); window.scrollTo(0, 0); };
   draw();
-  const aid = (el) => el.closest('[data-as]')?.dataset.as;
+
   body.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-tt]');
-    if (!b) return;
-    store.update((s) => { const a = s.assertions.find((x) => x.id === aid(b)); a.test ||= {}; a.test.tactics ||= []; const k = a.test.tactics.indexOf(b.dataset.tt); k < 0 ? a.test.tactics.push(b.dataset.tt) : a.test.tactics.splice(k, 1); });
-    draw();
+    const dlg = $('.reader', body);
+    const b = e.target.closest('button');
+    if (e.target === dlg || b?.hasAttribute('data-close')) { dlg.close(); return; }
+    if (!b?.dataset.read) return;
+    const script = scripts[b.dataset.read];
+    const segments = S().segments.filter((g) => g.scriptId === script.id);
+    dlg.innerHTML = `<div class="reader-top"><p>${esc(claim().text)}</p><button class="btn btn-sm" data-close>Close</button></div>${renderTranscript({
+      script, state: S(), segments,
+      margin: (k) => [...new Map(segments.filter((g) => g.turn === k).flatMap((g) => g.codeIds.map((id) => store.resolveCode(id))).filter(Boolean).map((c) => [c.id, c])).values()].map(code).join(''),
+    })}`;
+    dlg.showModal();
+    dlg.scrollTop = 0;
   });
   body.addEventListener('change', (e) => {
-    if (!e.target.hasAttribute('data-dec')) return;
-    store.update((s) => {
-      const a = s.assertions.find((x) => x.id === aid(e.target));
-      a.test ||= {};
-      a.test.decision = e.target.value;
-      if (e.target.value === 'Revised' && !a.test.revised) a.test.revised = a.text;
-      store.logChange(s, 'assertion', a.id, `Claim ${{ Kept: 'kept', Revised: 'changed', Dropped: 'dropped' }[e.target.value]} after checking: “${trunc(a.text, 80)}”`, a.test.reason || '');
-    });
-    draw();
+    const el = e.target;
+    if (el.dataset.tt) {
+      store.update((s) => { const t = claim(s).test; t.tactics = t.tactics.filter((x) => x !== el.dataset.tt); if (el.checked) t.tactics.push(el.dataset.tt); });
+      draw();
+      $(`[data-tt="${el.dataset.tt}"]`, body).focus();
+    }
+    if (el.name === 'dec') {
+      store.update((s) => {
+        const a = claim(s);
+        a.test.decision = el.value;
+        if (el.value === 'Revised' && !a.test.revised) a.test.revised = a.text;
+        store.logChange(s, 'assertion', a.id, `Claim ${{ Kept: 'kept', Revised: 'changed', Dropped: 'dropped' }[el.value]} after checking: “${a.text.length > 80 ? a.text.slice(0, 80) + '…' : a.text}”`, a.test.reason || '');
+      });
+      draw();
+      $(`[name=dec][value=${el.value}]`, body).focus();
+    }
   });
   body.addEventListener('input', (e) => {
     const f = e.target.dataset.tf;
     if (!f) return;
     autosize(e.target);
-    store.update((s) => { const a = s.assertions.find((x) => x.id === aid(e.target)); a.test ||= {}; a.test[f] = e.target.value; }, { silent: true });
+    store.update((s) => { claim(s).test[f] = e.target.value; }, { silent: true });
+    guide();
   });
 }
 
