@@ -85,15 +85,15 @@
           "newFrom": 2,
           "guide": [
             {
-              "text": "Read the interview once. Then go back, select words and code them."
+              "text": "Read the interview once. Then go back and code it. Aim for around 10 codes."
             },
             {
               "passages": 1,
-              "text": "Use a code again when it fits, and make a new one when it doesn’t. Aim for 8 to 12."
+              "text": "Use a code again when it fits, and make a new one when it doesn’t. Aim for around 10."
             },
             {
               "passages": 1,
-              "codes": 8,
+              "codes": 9,
               "text": "You have {n} codes, which is about right. Keep using them to the end of the interview."
             },
             {
@@ -192,11 +192,11 @@
           "reading": "Ch. 4: Second Cycle Coding: Pattern Codes",
           "instructions": [
             "A theme pulls several of your codes together into a bigger idea. In a study of people new to a city, for example, the codes CHECKING THE MAP and ASKING STRANGERS might belong to a theme called FINDING MY WAY.",
-            "Two or three themes are enough. A code can belong to more than one."
+            "A code can belong to more than one."
           ],
           "guide": [
             {
-              "text": "Pick codes that belong together."
+              "text": "Pick codes that belong together. Aim for around 3 themes."
             },
             {
               "codes": 1,
@@ -211,14 +211,21 @@
               "codes": 1,
               "name": 1,
               "about": 1,
-              "text": "That’s a theme. Make one or two more."
+              "text": "That’s your first theme. Aim for around 3."
             },
             {
               "codes": 1,
               "name": 1,
               "about": 1,
               "themes": 2,
-              "text": "You have {n} themes, so you can move on. Add another if you see one."
+              "text": "You have {n} themes. Aim for around 3."
+            },
+            {
+              "codes": 1,
+              "name": 1,
+              "about": 1,
+              "themes": 3,
+              "text": "You have {n} themes, so you can move on when you’re ready."
             }
           ]
         },
