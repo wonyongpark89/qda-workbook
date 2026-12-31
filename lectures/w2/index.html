@@ -86,6 +86,13 @@ ul.b.sp li{margin-bottom:20px}
 .row{display:flex;gap:40px}
 .ctx{font-size:var(--t-sub);line-height:1.5;color:var(--ink2);max-width:1150px;margin:-14px 0 24px;text-wrap:pretty}
 .ctx b{color:var(--ink);font-weight:650}
+.lead{font-size:23px;line-height:1.45;color:var(--ink2);max-width:1150px;margin:-10px 0 22px;text-wrap:pretty}
+.lead b{color:var(--ink);font-weight:650}
+.exrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;background:var(--panel);border-radius:4px;padding:14px 20px 8px}
+.exrow .lb{font:600 17px/1 var(--sans);color:var(--ink2);margin:0 14px 6px 0}
+.exrow .to{font:400 26px/1 var(--serif);color:#9AA0B4;margin:0 12px 6px 6px}
+.mxcard table.tb.mx td.up{background:transparent}
+.slide:has(.hlx.on) .mxcard table.tb.mx td.up{background:var(--rust-t)}
 .vc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--vc-gap,34px);margin-bottom:var(--vc-mb,30px)}
 .colh{font:600 25px/1.25 var(--serif);color:var(--accent-d);margin:0 0 14px;text-wrap:balance}
 .colh.r{color:var(--rust-d)} .colh.g{color:#6B500E}
@@ -114,7 +121,7 @@ table.tb td:first-child{white-space:nowrap}
 .tlist dd b{color:var(--ink);font-weight:650}
 /* 2 × 2 */
 .quad{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.quad .pnl{padding:24px 30px 26px}
+.quad .pnl{padding:var(--qp,24px) 30px calc(var(--qp,24px) + 2px)}
 .quad h2{font:600 25px/1.25 var(--serif);margin:0 0 8px;color:var(--accent-d)}
 .quad .r h2{color:var(--rust-d)} .quad .g h2{color:#6B500E}
 .quad p{font-size:21px;line-height:1.45;color:var(--ink2)}
@@ -485,17 +492,18 @@ table.tb.plan td:first-child{font-weight:600}
 <!-- 6 -->
 <section class="frame"><div data-n="6" class="slide">
   <h1 class="t">What is a pattern code (a theme)?</h1>
-  <p class="ctx">First-cycle codes <b>summarise</b> chunks of data. Pattern codes <b>group those summaries</b> into a smaller number of categories, themes or constructs. They are a kind of meta-code: explanatory or inferential, not just descriptive.</p>
-  <div class="vc" style="--vc-gap:0px">
-  <div class="quad">
-    <div class="pnl t" data-s="1"><h2>Condense</h2><p>Large amounts of data become a <b>smaller number of analytic units</b>.</p></div>
-    <div class="pnl t" data-s="2"><h2>Focus</h2><p>They get you into analysis <b>during</b> data collection, so later fieldwork can be targeted.</p></div>
-    <div class="pnl r" data-s="3"><h2>Map</h2><p>They build a <b>cognitive map</b>: an evolving, integrated schema of what is going on.</p></div>
-    <div class="pnl r" data-s="4"><h2>Compare</h2><p>In multi-case studies, they lay the ground for <b>cross-case analysis</b> by surfacing common themes.</p></div>
+  <p class="lead">A first-cycle code labels <b>one chunk</b>. A pattern code groups <b>several codes</b> under one bigger idea: a theme, or an explanation of what is going on.</p>
+  <div class="vc" style="--vc-gap:18px">
+  <div class="exrow" data-s="1"><span class="lb">For example</span><span class="chip">REHEARSING</span><span class="chip">WAITING FOR A GAP</span><span class="chip iv">“MY POINT DOESN’T FIT”</span><span class="to">→</span><span class="chip r">OUT OF STEP WITH THE DISCUSSION</span></div>
+  <div class="quad" style="--qp:18px">
+    <div class="pnl t" data-s="2"><h2>Condense</h2><p>Many codes become <b>a few themes</b> you can work with.</p></div>
+    <div class="pnl t" data-s="3"><h2>Focus</h2><p>They tell you <b>what to look for</b> as you read further.</p></div>
+    <div class="pnl r" data-s="4"><h2>See the whole</h2><p>They build a picture of <b>what is going on</b> across the data, which you keep revising.</p></div>
+    <div class="pnl r" data-s="5"><h2>Compare</h2><p>With several people, they show <b>what is shared</b> and what differs.</p></div>
   </div>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 86–87.</p>
-  <aside class="notes">Miles et al. compare pattern coding to cluster analysis and factor analysis in statistics. Their example: if two or three participants independently say they resent a decision by their boss, that might point to a conflict, an organisational climate factor, or a disgruntled subgroup. Each reading is a possible pattern, and each suggests what to check next.</aside>
+  <aside class="notes">Plain-language version of what Miles et al. call a "meta-code": a code about codes. The example row is the move students make in step 2.1. Miles et al. compare pattern coding to cluster analysis and factor analysis in statistics. Their example: if two or three participants independently say they resent a decision by their boss, that might point to a conflict, an organisational climate factor, or a disgruntled subgroup. Each reading is a possible pattern, and each suggests what to check next.</aside>
 </div></section>
 
 <!-- 7 -->
@@ -595,7 +603,7 @@ table.tb.plan td:first-child{font-weight:600}
   <div class="row" style="gap:28px;align-items:stretch">
     <div class="pnl t" style="flex:1" data-s="1">
       <p class="colh">Within-case</p>
-      <p>Describe, understand and explain what has happened in <b>one bounded case</b>: a student, a seminar group, a programme. Each case is understood in its own terms first.</p>
+      <p>Understand <b>one case</b> on its own terms first: one student, one seminar group or one programme, with clear edges around it.</p>
     </div>
     <div class="pnl r" style="flex:1.2" data-s="2">
       <p class="colh r">Why go across cases?</p>
@@ -603,10 +611,10 @@ table.tb.plan td:first-child{font-weight:600}
       <p style="margin-top:12px"><b>Understanding and explanation:</b> find negative cases, pin down the conditions under which a finding holds, and build more general explanations.</p>
     </div>
   </div>
-  <div class="band" data-s="3">But simply adding up variables across cases can destroy each case’s local web of causes and leave generalisations that fit no case.</div>
+  <div class="band" data-s="3">But simply adding cases up can lose what explains each one. An “average” of Students K and N describes neither of them.</div>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 101–102.</p>
-  <aside class="notes">Miles et al.'s point: just adding cases is brute force. Multiple cases help only if they are sampled for a reason (typical? diverse? unusually effective?) and analysed carefully. Our two students were chosen to differ in first language and time in the UK, so that a comparison means something.</aside>
+  <aside class="notes">"One case with clear edges" is the book's "locally bounded case". Miles et al.'s point: just adding cases is brute force. Multiple cases help only if they are sampled for a reason (typical? diverse? unusually effective?) and analysed carefully. Our two students were chosen to differ in first language and time in the UK, so that a comparison means something.</aside>
 </div></section>
 
 <!-- 13 -->
@@ -614,14 +622,14 @@ table.tb.plan td:first-child{font-weight:600}
   <h1 class="t">Strategies for cross-case analysis</h1>
   <div class="vc" style="--vc-gap:22px">
   <div class="trio3">
-    <div class="pnl t" data-s="1"><h2>Case-oriented</h2><p><b>Replication</b> (Yin): study one case in depth, then test whether the pattern recurs. <b>Types or families</b>: sort cases into clusters that share a configuration.</p></div>
-    <div class="pnl r" data-s="2"><h2>Variable-oriented</h2><p>Look for <b>themes that cut across cases</b>; case dynamics are set aside. Cases can later be sorted into types by their themes.</p></div>
-    <div class="pnl g" data-s="3"><h2>Mixed</h2><p><b>Stacking comparable cases</b>: analyse each case with a similar display, then stack them into a <b>meta-matrix</b> and condense it.</p></div>
+    <div class="pnl t" data-s="1"><h2>Case by case</h2><p>Understand one student in depth, then check whether the same story <b>shows up in the next</b>. Or sort students into <b>types</b> that share a story.</p></div>
+    <div class="pnl r" data-s="2"><h2>Theme by theme</h2><p>Take one theme, such as SMALL GROUPS HELP, and look at it <b>across every student</b>. Later you can sort students by their themes.</p></div>
+    <div class="pnl g" data-s="3"><h2>Both: stack the tables</h2><p>Make the <b>same table</b> for each student, then put them together in <b>one big table</b>. The seminar’s students-by-themes table works like this.</p></div>
   </div>
-  <p class="note" data-s="4"><b>Caution:</b> displays help comparison but can become straitjackets, forcing different things into cells that only look comparable.</p>
+  <p class="note" data-s="4"><b>Caution:</b> tables make comparison easy, but they can squeeze different things into cells that only look alike.</p>
   </div>
   <p class="src">Miles, Huberman &amp; Saldaña (2014), pp. 102–103; Yin (2009); Denzin (2001); Ragin (1987).</p>
-  <aside class="notes">Other approaches mentioned: Denzin's multiple exemplars (interpretive synthesis), and metasummary, metasynthesis and meta-ethnography across separate studies. Pearsol (1985) coded 25 teachers' interviews on gender equity programmes, found cross-cutting themes, and then sorted the teachers into six types: a variable-oriented start that ends in case types. The seminar table (students by themes) is a simple stacked display.</aside>
+  <aside class="notes">Book terms, if students meet them in the reading: case by case = case-oriented (Yin's replication); theme by theme = variable-oriented; stacking the tables = a meta-matrix. Other approaches mentioned: Denzin's multiple exemplars (interpretive synthesis), and metasummary, metasynthesis and meta-ethnography across separate studies. Pearsol (1985) coded 25 teachers' interviews on gender equity programmes, found cross-cutting themes, and then sorted the teachers into six types: a variable-oriented start that ends in case types. The seminar table (students by themes) is a simple stacked display.</aside>
 </div></section>
 
 <!-- 14 -->
@@ -653,7 +661,7 @@ table.tb.plan td:first-child{font-weight:600}
     <div class="qs2">
       <p class="q">Write one claim this table supports.</p>
       <p class="q" data-s="1">Point to the cell that pushes hardest against it.</p>
-      <p class="q" data-s="2">How would you change the claim?</p>
+      <p class="q" data-s="2">How would you change the claim?</p><span class="hlx" data-s="2" aria-hidden="true"></span>
     </div>
     <div class="mxcard">
     <table class="tb mx">
@@ -668,7 +676,7 @@ table.tb.plan td:first-child{font-weight:600}
     <p class="lg">++ strong · + present · ± mixed · 0 no evidence · − evidence against</p>
     </div>
   </div>
-  <aside class="notes">The matrix stays on screen so students can point to a cell rather than work from memory. Likely claims: students in Year 1, Semester 1 feel more out of step and more reduced; small groups help. For the small-group claim, push them to M's updated cell: why would a group of three feel worse? For any claim about anxiety or cold-calling, N's row is the obvious check; and M's 0 for cold-calling tells us nothing either way. The time-in-the-UK split may also be hiding something else, such as personality or what students were used to at home; that is an "another explanation" question. Take one or two answers to the third question, then move to the next slide for one worked answer.</aside>
+  <aside class="notes">M's small-groups cell is highlighted only on the third click, after students have tried to find it themselves. The matrix stays on screen so students can point to a cell rather than work from memory. Likely claims: students in Year 1, Semester 1 feel more out of step and more reduced; small groups help. For the small-group claim, push them to M's updated cell: why would a group of three feel worse? For any claim about anxiety or cold-calling, N's row is the obvious check; and M's 0 for cold-calling tells us nothing either way. The time-in-the-UK split may also be hiding something else, such as personality or what students were used to at home; that is an "another explanation" question. Take one or two answers to the third question, then move to the next slide for one worked answer.</aside>
 </div></section>
 
 <!-- 16 -->
