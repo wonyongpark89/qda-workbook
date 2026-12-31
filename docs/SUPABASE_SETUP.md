@@ -31,7 +31,8 @@ on conflict (code) do update set tutor_hash = excluded.tutor_hash;
 - The tutor password opens the tutor page. Running the statement again with a
   new password changes it.
 - Part 2 (Session 2) starts locked. Open it from the tutor page when it's time.
-  Each student also has to complete step 1.5 before step 2.1 opens for them.
+  Each student also has to complete step 1.5 before step 2.1 opens for them,
+  unless you press "Let through" beside their name under Progress.
 - For a second class, run it again with another code.
 
 ## 4. Copy two values

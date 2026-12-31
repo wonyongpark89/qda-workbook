@@ -53,21 +53,32 @@ export async function tutorView(root) {
   }
 
   // ---- tabs -----------------------------------------------------------------------
+  const letIn = (w) => store.isLetThrough(data.locks, w.data);
+
+  // Change the class's locks, then redraw; msg is shown once saved.
+  async function editLocks(edit, msg, fail) {
+    try {
+      const r = await store.tutor.editLocks(auth.classCode, auth.pass, edit);
+      if (r.status === 'ok') { data.locks = r.locks; draw(); if (msg) notice(msg); } else notice(fail, 'error');
+    } catch { notice('The server can’t be reached.', 'error'); }
+  }
+
   function progressTab() {
     const W = data.workbooks;
     if (!W.length) return `<div class="empty-box"><p><strong>No workbooks yet.</strong> Students appear here after they sign in with class code ${esc(store.normClass(auth.classCode))}.</p></div>`;
     return `
       <div class="table-scroll"><table class="table prog">
-        <thead><tr><th scope="col">Student</th>${allSteps.map((s) => `<th scope="col" class="prog-step" title="${esc(s.title)}">${s.id}</th>`).join('')}<th scope="col" class="num">Passages</th><th scope="col">Last active</th>${store.REMOTE ? '<th scope="col"><span class="sr-only">Actions</span></th>' : ''}</tr></thead>
+        <thead><tr><th scope="col">Student</th>${allSteps.map((s) => `<th scope="col" class="prog-step" title="${esc(s.title)}">${s.id}</th>`).join('')}<th scope="col" class="num">Passages</th><th scope="col">Last active</th>${store.REMOTE ? '<th scope="col"><span class="sr-only">Let through</span></th><th scope="col"><span class="sr-only">PIN</span></th>' : ''}</tr></thead>
         <tbody>${W.map((w, i) => `
           <tr><th scope="row"><button class="linklike" data-who="${i}">${esc(nameOf(i))}</button></th>
             ${allSteps.map((s) => `<td class="prog-cell">${w.data.progress[s.id]?.done ? `<span class="tick" aria-label="done">${icon('check')}</span>` : (w.data.lastStep === s.id ? '<span class="here" title="Last opened">•</span>' : '')}</td>`).join('')}
             <td class="num">${w.data.segments.length}</td>
             <td class="nowrap small">${fmtTime(w.updated_at || w.data.updatedAt)}</td>
-            ${store.REMOTE ? `<td class="nowrap"><button class="btn btn-quiet btn-sm" data-pin="${i}">Reset PIN</button></td>` : ''}
+            ${store.REMOTE ? `<td class="nowrap prog-act"><button class="btn ${letIn(w) ? '' : 'btn-quiet '}btn-sm" data-let="${i}" aria-pressed="${letIn(w)}" aria-label="${letIn(w) ? 'Stop letting' : 'Let'} ${esc(nameOf(i))} through">${letIn(w) ? `${icon('check')} Let through` : 'Let through'}</button></td><td class="nowrap prog-act"><button class="btn btn-quiet btn-sm" data-pin="${i}">Reset PIN</button></td>` : ''}
           </tr>`).join('')}
         </tbody></table></div>
-      <p class="small muted">${W.length} student${W.length === 1 ? '' : 's'}. A tick means the student completed the step, which opens the next one; a dot marks the step they last opened.</p>`;
+      <p class="small muted">${W.length} student${W.length === 1 ? '' : 's'}. A tick means the student completed the step, which opens the next one; a dot marks the step they last opened.</p>
+      ${store.REMOTE ? '<p class="small muted">Use “Let through” for a student who missed a session. They can open the steps in any order, in the parts you have opened. Press it again to undo it.</p>' : ''}`;
   }
 
   function overlayTab() {
@@ -217,6 +228,13 @@ export async function tutorView(root) {
     if (b.hasAttribute('data-tlogout')) { sessionStorage.removeItem(SESSION_KEY); auth = null; data = null; location.hash = '#/'; }
     if (b.dataset.who != null && b.dataset.who !== undefined) { who = Number(b.dataset.who); tab = 'student'; draw(); }
     if (b.hasAttribute('data-big')) { big = !big; draw(); }
+    if (b.dataset.let) {
+      const w = data.workbooks[Number(b.dataset.let)], id = w.data.identity.studentId, on = !letIn(w), name = esc(nameOf(Number(b.dataset.let)));
+      b.disabled = true;
+      await editLocks((l) => { l[store.LET] = { ...l[store.LET] }; if (on) l[store.LET][id] = true; else delete l[store.LET][id]; },
+        on ? `${name} can now open the steps in any order. Ask them to reload the page.` : `${name} now takes the steps in order again.`, 'That could not be saved. Try again.');
+      b.disabled = false;
+    }
     if (b.dataset.pin) {
       const w = data.workbooks[Number(b.dataset.pin)];
       const cell = b.parentElement;
@@ -235,12 +253,8 @@ export async function tutorView(root) {
     if (e.target.hasAttribute('data-script')) { scriptSel = e.target.value; draw(); }
     if (e.target.hasAttribute('data-whosel')) { who = Number(e.target.value); draw(); }
     if (e.target.dataset.lock) {
-      const L = { ...(data.locks || {}) };
-      if (e.target.checked) delete L[e.target.dataset.lock]; else L[e.target.dataset.lock] = true;
-      try {
-        const r = await store.tutor.setLocks(auth.classCode, auth.pass, L);
-        if (r.status === 'ok') { data.locks = L; draw(); } else notice('Could not change part access.', 'error');
-      } catch { notice('The server can’t be reached.', 'error'); }
+      const { checked, dataset } = e.target;
+      await editLocks((l) => { if (checked) delete l[dataset.lock]; else l[dataset.lock] = true; }, '', 'Could not change part access.');
     }
   });
 

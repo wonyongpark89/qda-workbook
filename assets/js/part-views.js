@@ -22,13 +22,15 @@ const sideList = (title, items, current, addLabel, blank) => `
 const newPattern = () => ({ id: store.uid('pat'), name: '', kind: 'theme', description: '', codeIds: [] });
 
 function patterns(body, st, shell) {
-  if (!store.activeCodes().length) { body.innerHTML = emptyBox('<p><strong>Themes are built from your codes.</strong> Make some in <a href="#/step/1.2">Code Transcript 1</a> first.</p>'); return; }
+  if (!store.activeCodes().length) { body.innerHTML = emptyBox('<p><strong>Themes are built from your codes.</strong> Make some in <a href="#/step/1.2">Code Transcript 1</a>, or add your group’s codes in <a href="#/step/1.4">Build your codebook</a>.</p>'); return; }
   if (!S().patterns.length) store.update((s) => { s.patterns.push(newPattern()); }, { silent: true });
   let at = (S().patterns.find((p) => !p.name) || S().patterns[0]).id;
   const theme = (s = S()) => s.patterns.find((p) => p.id === at);
 
   function drawSide() {
     $('.coder-side', body).innerHTML = sideList('Your themes', S().patterns.map((p) => ({ id: p.id, text: p.name })), at, 'New theme', 'Not named yet');
+  }
+  function guide() {
     const p = theme();
     const n = S().patterns.filter((x) => x.name && patternCodes(S(), x).length).length;
     shell.guide({ codes: patternCodes(S(), p).length, name: p.name ? 1 : 0, about: p.description.trim() ? 1 : 0, themes: n, n });
@@ -51,6 +53,7 @@ function patterns(body, st, shell) {
       </div>`;
     sizeAll(body);
     drawSide();
+    guide();
   }
   draw();
 
@@ -89,7 +92,7 @@ function patterns(body, st, shell) {
     if (e.target.id !== 'pd') return;
     autosize(e.target);
     store.update((s) => { theme(s).description = e.target.value; }, { silent: true });
-    drawSide();
+    guide();
   });
   body.addEventListener('change', (e) => {
     if (e.target.id !== 'pn') return;
@@ -97,6 +100,7 @@ function patterns(body, st, shell) {
     e.target.value = v;
     if (v === theme().name) return;
     store.update((s) => { const p = theme(s); store.logChange(s, 'pattern', p.id, p.name ? `Theme ${p.name} renamed to ${v}` : `Named theme ${v}`, ''); p.name = v; });
+    guide();
     // The click that ended this edit may be on the side list, so let it land before redrawing.
     setTimeout(() => { if ($('.coder-side', body)) drawSide(); }, 200);
   });

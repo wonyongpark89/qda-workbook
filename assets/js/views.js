@@ -1,7 +1,7 @@
 import * as store from './store.js';
 import { esc, $, $$, fmtTime } from './util.js';
 import { icon } from './icons.js';
-import { getContent, notice } from './app.js';
+import { getContent, notice, route } from './app.js';
 import { coding, compare } from './coding-views.js';
 import { reviseView } from './codebook-views.js';
 import { partViews } from './part-views.js';
@@ -13,12 +13,13 @@ const phaseLabel = (p) => getContent().steps.phases[p] || p;
 const isDone = (id) => !!store.getState().progress[id]?.done;
 export const isLocked = (partId) => !!store.getLocks()[partId];
 // A step opens once the one before it is complete, in a part the tutor has opened.
+// The tutor can let a student through, who then takes the steps in any order.
 const isOpen = ({ id }) => {
   const all = getContent().allSteps;
   const i = all.findIndex((x) => x.id === id);
   const st = all[i], prev = all[i - 1];
   if (isLocked(st.part.id)) return false;
-  return !prev || isDone(prev.id) || isDone(st.id);
+  return !prev || isDone(prev.id) || isDone(st.id) || store.isLetThrough();
 };
 const stepName = (st) => (st.id === '0' ? '' : `${st.id} `) + st.title;
 
@@ -261,11 +262,19 @@ function focusShell(root, st, bodyHTML) {
   return { body: $('.step-body', root), shell };
 }
 
+// The tutor may have opened a closed step since this student's page loaded.
+function waitForTutor(st) {
+  if (!store.REMOTE) return;
+  const was = isLocked(st.part.id);
+  store.refreshLocks().then(() => { if ((isOpen(st) || isLocked(st.part.id) !== was) && location.hash === `#/step/${st.id}`) route(); });
+}
+
 function step(root, id) {
   const st = getContent().allSteps.find((x) => x.id === id);
   if (!st) { root.innerHTML = `<div class="empty"><h1>That step doesn’t exist</h1><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
-  if (isLocked(st.part.id)) { root.innerHTML = `<div class="empty"><h1>Part ${st.part.id} isn’t open yet</h1><p>Your tutor will open it when it’s time.</p><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
+  if (isLocked(st.part.id)) { waitForTutor(st); root.innerHTML = `<div class="empty"><h1>Part ${st.part.id} isn’t open yet</h1><p>Your tutor will open it when it’s time.</p><p><a class="btn" href="#/">Back to the dashboard</a></p></div>`; return; }
   if (!isOpen(st)) {
+    waitForTutor(st);
     const todo = getContent().allSteps.find((x) => !isDone(x.id) && isOpen(x));
     root.innerHTML = `<div class="empty"><h1>${esc(st.title)} isn’t open yet</h1><p>Each step opens when you complete the one before it. ${todo ? `Your next step is “${esc(stepName(todo))}”.` : ''}</p><p><a class="btn btn-primary" href="#/${todo ? `step/${todo.id}` : ''}">${todo ? "Go to your next step" : 'Back to the dashboard'}</a></p></div>`;
     return;

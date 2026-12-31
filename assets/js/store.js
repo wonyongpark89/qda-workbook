@@ -119,6 +119,10 @@ export const onStatus = (fn) => (statusListeners.add(fn), () => statusListeners.
 
 export const getState = () => state;
 export const getLocks = () => locks;
+// Students the tutor has let through can open steps in any order. They are kept beside the part
+// locks by the workbook's random id, because everyone in the class can read the locks.
+export const LET = 'letThrough';
+export const isLetThrough = (l = locks, s = state) => !!l[LET]?.[s?.identity.studentId];
 export const subscribe = (fn) => (listeners.add(fn), () => listeners.delete(fn));
 
 async function pushNow() {
@@ -240,6 +244,15 @@ export const tutor = {
     const r = await rpc('tutor_list', { p_class: normClass(classCode), p_pass: pass });
     if (r.status === 'ok') r.workbooks = (r.workbooks || []).map((w) => ({ ...w, data: ensureShape(w.data) }));
     return r;
+  },
+  // Changes the class's current locks, not the copy this page loaded earlier.
+  async editLocks(classCode, pass, edit) {
+    const cur = await rpc('class_locks', { p_class: normClass(classCode) });
+    if (cur.status !== 'ok') return cur;
+    const l = cur.locks || {};
+    edit(l);
+    const r = await tutor.setLocks(classCode, pass, l);
+    return { ...r, locks: l };
   },
   setLocks: (classCode, pass, l) => rpc('tutor_set_locks', { p_class: normClass(classCode), p_pass: pass, p_locks: l }),
   resetPin: (classCode, pass, name, newPin) => rpc('tutor_reset_pin', { p_class: normClass(classCode), p_pass: pass, p_name: name, p_new_pin: newPin }),

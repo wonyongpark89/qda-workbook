@@ -26,6 +26,12 @@ codes, 1.3 one note, 1.4 three codes defined, 1.5 five passages, 2.1 two themes,
 checks, a decision and a reason for every claim. The study brief only needs "Done".
 Part 2 also stays closed until the tutor opens it. A completed step stays open.
 
+For a student who missed a session, the tutor presses "Let through" beside their
+name under Progress. They can then open steps in any order, in the parts that are
+open. A step still only gets its tick when it is complete. This is saved with the
+part locks in `classes.locks` under `letThrough`, by the workbook's random id, so
+no names are visible to the class and the database needs no change.
+
 The two students are Mina (first language Japanese, first semester) and Karim
 (first language Arabic, second semester). Transcript 2 (Karim) partly complicates the obvious claim that students stay
 quiet because of their English. That is what step 2.4 works on.
@@ -34,8 +40,8 @@ Print view (`#/print`) turns everything into a portfolio; use the browser's "Sav
 
 Tutor view (`#/tutor`): class progress, everyone's codes overlaid on each
 transcript, one student's work for projecting (with "Hide names" and a projector
-size), pooled codebook, class matrix, students' themes, PIN resets, and
-part locks.
+size), pooled codebook, class matrix, students' themes, PIN resets,
+"Let through" for students who missed a session, and part locks.
 
 ## Saving and the server
 - **Without a server** (`assets/js/config.js` empty): work is saved in each
